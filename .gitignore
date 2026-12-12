@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+/data/checkpoints/
+/data/logs/
+/data/datasets/.building-*/
+/data/**/*.tmp
+/.local-backup/
+/EXPORT_MANIFEST.json
+/reports/hust_progress/
+*.log
+.ipynb_checkpoints/
+.env
+.env.*
