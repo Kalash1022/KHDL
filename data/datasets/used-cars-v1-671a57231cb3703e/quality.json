@@ -1,0 +1,325 @@
+{
+  "accepted": 13,
+  "coverage": {
+    "body_type": {
+      "hatchback": 2,
+      "minivan (mpv)": 1,
+      "suv": 7,
+      "unknown": 3
+    },
+    "brand": {
+      "Ford": 1,
+      "Honda": 1,
+      "Isuzu": 1,
+      "Kia": 1,
+      "Mazda": 1,
+      "Mercedes Benz": 1,
+      "Mitsubishi": 2,
+      "Nissan": 1,
+      "Toyota": 2,
+      "VinFast": 2
+    },
+    "fuel": {
+      "diesel": 2,
+      "electric": 1,
+      "gasoline": 10
+    },
+    "location": {
+      "Hà Nội": 1,
+      "Khánh Hòa": 1,
+      "Lâm Đồng": 1,
+      "TP Hồ Chí Minh": 9,
+      "Đắk Lắk": 1
+    },
+    "model": {
+      "C Class": 1,
+      "CR V": 1,
+      "CX 5": 1,
+      "EcoSport": 1,
+      "Fortuner": 1,
+      "Lux A2.0": 1,
+      "Morning": 1,
+      "Mu X": 1,
+      "Terra": 1,
+      "VF3": 1,
+      "Wigo": 1,
+      "Xpander Cross": 2
+    },
+    "seats": {
+      "4": 2,
+      "5": 6,
+      "7": 5
+    },
+    "seller_type": {
+      "dealer": 9,
+      "unknown": 4
+    },
+    "source": {
+      "chotot": 13
+    },
+    "year": {
+      "2008": 1,
+      "2015": 1,
+      "2016": 2,
+      "2019": 2,
+      "2021": 1,
+      "2022": 1,
+      "2023": 1,
+      "2024": 1,
+      "2025": 3
+    }
+  },
+  "dataset_id": "used-cars-v1-671a57231cb3703e",
+  "distinct_groups": 13,
+  "distinct_listings": 13,
+  "excluded": 11,
+  "excluded_by_reason": {
+    "not_used": 5,
+    "seats_out_of_scope": 2,
+    "seats_unknown": 5
+  },
+  "input_missingness": {
+    "body_type": {
+      "count": 9,
+      "fraction": 0.375
+    },
+    "brand": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "condition": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "crawl_time": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "engine_capacity_l": {
+      "count": 24,
+      "fraction": 1.0
+    },
+    "fuel": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "image": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "listing_id": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "location": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "mileage": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "model": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "origin": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "posted_at": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "price": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "seats": {
+      "count": 5,
+      "fraction": 0.20833333333333334
+    },
+    "seller_type": {
+      "count": 6,
+      "fraction": 0.25
+    },
+    "source": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "title": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "transmission": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "trim": {
+      "count": 24,
+      "fraction": 1.0
+    },
+    "url": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "year": {
+      "count": 0,
+      "fraction": 0.0
+    }
+  },
+  "input_observations": 24,
+  "inputs_archived": true,
+  "limitations": [
+    "Dataset preparation only: no model has been trained or evaluated.",
+    "Groups identify source/listing IDs; cross-listing vehicle matching is not implemented.",
+    "Data-quality summaries are not evidence of model accuracy or market coverage.",
+    "Electric engine capacity is not applicable, although its CSV cell is empty."
+  ],
+  "missingness": {
+    "body_type": {
+      "count": 3,
+      "fraction": 0.23076923076923078
+    },
+    "brand": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "condition": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "crawl_time": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "engine_capacity_l": {
+      "count": 13,
+      "fraction": 1.0
+    },
+    "fuel": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "image": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "listing_id": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "location": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "mileage": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "model": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "origin": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "posted_at": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "price": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "seats": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "seller_type": {
+      "count": 4,
+      "fraction": 0.3076923076923077
+    },
+    "source": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "title": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "transmission": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "trim": {
+      "count": 13,
+      "fraction": 1.0
+    },
+    "url": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "year": {
+      "count": 0,
+      "fraction": 0.0
+    }
+  },
+  "numeric_summary": {
+    "car_age": {
+      "count": 13,
+      "max": 18.0,
+      "mean": 6.153846153846154,
+      "median": 5.0,
+      "min": 1.0
+    },
+    "engine_capacity_l": {
+      "count": 0
+    },
+    "mileage": {
+      "count": 13,
+      "max": 118268.0,
+      "mean": 54813.692307692305,
+      "median": 43000.0,
+      "min": 110.0
+    },
+    "price": {
+      "count": 13,
+      "max": 1700000000.0,
+      "mean": 493769230.7692308,
+      "median": 430000000.0,
+      "min": 110000000.0
+    },
+    "seats": {
+      "count": 13,
+      "max": 7.0,
+      "mean": 5.615384615384615,
+      "median": 5.0,
+      "min": 4.0
+    },
+    "year": {
+      "count": 13,
+      "max": 2025.0,
+      "mean": 2019.8461538461538,
+      "median": 2021.0,
+      "min": 2008.0
+    }
+  },
+  "observation_time": {
+    "max": "2026-11-30T12:22:37.837067+07:00",
+    "min": "2026-11-30T12:22:03.820862+07:00"
+  },
+  "policy": {
+    "condition": "used",
+    "deduplication": "latest_eligible_observation_per_source_listing",
+    "low_mileage_below_km": 1000,
+    "low_mileage_min_age": 2,
+    "max_seats": 9,
+    "min_seats": 4,
+    "timezone": "UTC+07:00"
+  },
+  "review_flags": {
+    "older_vehicle_low_mileage": 1
+  }
+}

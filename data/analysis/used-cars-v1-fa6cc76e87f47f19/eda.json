@@ -1,0 +1,62 @@
+{
+  "dataset_id": "used-cars-v1-fa6cc76e87f47f19",
+  "note": "Descriptive analysis only. No causal inference, fitting or price prediction. Missing values are not replaced.",
+  "numeric_summary": [
+    {
+      "field": "price",
+      "max": 12990000000.0,
+      "mean": 1185778481.012658,
+      "median": 665500000.0,
+      "min": 39000000.0,
+      "missing": 0,
+      "present": 790
+    },
+    {
+      "field": "year",
+      "max": 2026.0,
+      "mean": 2019.8481012658228,
+      "median": 2021.0,
+      "min": 1995.0,
+      "missing": 0,
+      "present": 790
+    },
+    {
+      "field": "car_age",
+      "max": 31.0,
+      "mean": 6.151898734177215,
+      "median": 5.0,
+      "min": 0.0,
+      "missing": 0,
+      "present": 790
+    },
+    {
+      "field": "mileage",
+      "max": 2000000.0,
+      "mean": 61353.57341772152,
+      "median": 54000.0,
+      "min": 0.0,
+      "missing": 0,
+      "present": 790
+    },
+    {
+      "field": "engine_capacity_l",
+      "max": 6.8,
+      "mean": 2.249209486166008,
+      "median": 2.0,
+      "min": 1.0,
+      "missing": 31,
+      "present": 759
+    },
+    {
+      "field": "seats",
+      "max": 8.0,
+      "mean": 5.629113924050633,
+      "median": 5.0,
+      "min": 4.0,
+      "missing": 0,
+      "present": 790
+    }
+  ],
+  "output_dir": "D:\\DATA\\data\\analysis\\used-cars-v1-fa6cc76e87f47f19",
+  "rows": 790
+}

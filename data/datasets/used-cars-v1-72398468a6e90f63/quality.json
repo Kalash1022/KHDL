@@ -1,0 +1,244 @@
+{
+  "accepted": 0,
+  "coverage": {
+    "body_type": {},
+    "brand": {},
+    "fuel": {},
+    "location": {},
+    "model": {},
+    "seats": {},
+    "seller_type": {},
+    "source": {},
+    "year": {}
+  },
+  "dataset_id": "used-cars-v1-72398468a6e90f63",
+  "distinct_groups": 0,
+  "distinct_listings": 0,
+  "excluded": 90,
+  "excluded_by_reason": {
+    "not_used": 8,
+    "seats_unknown": 90
+  },
+  "input_missingness": {
+    "body_type": {
+      "count": 22,
+      "fraction": 0.24444444444444444
+    },
+    "brand": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "condition": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "crawl_time": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "engine_capacity_l": {
+      "count": 90,
+      "fraction": 1.0
+    },
+    "fuel": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "image": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "listing_id": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "location": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "mileage": {
+      "count": 1,
+      "fraction": 0.011111111111111112
+    },
+    "model": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "origin": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "posted_at": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "price": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "seats": {
+      "count": 90,
+      "fraction": 1.0
+    },
+    "seller_type": {
+      "count": 29,
+      "fraction": 0.32222222222222224
+    },
+    "source": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "title": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "transmission": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "trim": {
+      "count": 90,
+      "fraction": 1.0
+    },
+    "url": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "year": {
+      "count": 0,
+      "fraction": 0.0
+    }
+  },
+  "input_observations": 90,
+  "inputs_archived": true,
+  "limitations": [
+    "Dataset preparation only: no model has been trained or evaluated.",
+    "Groups identify source/listing IDs; cross-listing vehicle matching is not implemented.",
+    "Data-quality summaries are not evidence of model accuracy or market coverage.",
+    "Electric engine capacity is not applicable, although its CSV cell is empty."
+  ],
+  "missingness": {
+    "body_type": {
+      "count": 0,
+      "fraction": null
+    },
+    "brand": {
+      "count": 0,
+      "fraction": null
+    },
+    "condition": {
+      "count": 0,
+      "fraction": null
+    },
+    "crawl_time": {
+      "count": 0,
+      "fraction": null
+    },
+    "engine_capacity_l": {
+      "count": 0,
+      "fraction": null
+    },
+    "fuel": {
+      "count": 0,
+      "fraction": null
+    },
+    "image": {
+      "count": 0,
+      "fraction": null
+    },
+    "listing_id": {
+      "count": 0,
+      "fraction": null
+    },
+    "location": {
+      "count": 0,
+      "fraction": null
+    },
+    "mileage": {
+      "count": 0,
+      "fraction": null
+    },
+    "model": {
+      "count": 0,
+      "fraction": null
+    },
+    "origin": {
+      "count": 0,
+      "fraction": null
+    },
+    "posted_at": {
+      "count": 0,
+      "fraction": null
+    },
+    "price": {
+      "count": 0,
+      "fraction": null
+    },
+    "seats": {
+      "count": 0,
+      "fraction": null
+    },
+    "seller_type": {
+      "count": 0,
+      "fraction": null
+    },
+    "source": {
+      "count": 0,
+      "fraction": null
+    },
+    "title": {
+      "count": 0,
+      "fraction": null
+    },
+    "transmission": {
+      "count": 0,
+      "fraction": null
+    },
+    "trim": {
+      "count": 0,
+      "fraction": null
+    },
+    "url": {
+      "count": 0,
+      "fraction": null
+    },
+    "year": {
+      "count": 0,
+      "fraction": null
+    }
+  },
+  "numeric_summary": {
+    "car_age": {
+      "count": 0
+    },
+    "engine_capacity_l": {
+      "count": 0
+    },
+    "mileage": {
+      "count": 0
+    },
+    "price": {
+      "count": 0
+    },
+    "seats": {
+      "count": 0
+    },
+    "year": {
+      "count": 0
+    }
+  },
+  "observation_time": {
+    "max": null,
+    "min": null
+  },
+  "policy": {
+    "condition": "used",
+    "deduplication": "latest_eligible_observation_per_source_listing",
+    "low_mileage_below_km": 1000,
+    "low_mileage_min_age": 2,
+    "max_seats": 9,
+    "min_seats": 4,
+    "timezone": "UTC+07:00"
+  },
+  "review_flags": {}
+}
