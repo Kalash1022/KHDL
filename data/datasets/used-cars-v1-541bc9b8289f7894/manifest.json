@@ -1,0 +1,36 @@
+{
+  "accepted": 75,
+  "artifacts": {
+    "excluded.csv": "b29d74974a2ba66ad8316d1dcf8f02d6d2afa8fa6944b8fb9c36c14de3e5b459",
+    "observations.csv": "1d2983bcb7dbb0aa1d6ee18ac53852dd072ac23f6e85bcc9174b902b704315e9"
+  },
+  "crawler_schema_version": 2,
+  "dataset_id": "used-cars-v1-541bc9b8289f7894",
+  "excluded": 15,
+  "fingerprint": "541bc9b8289f7894758ead956763e75012ed0ca05b62ff0c31d45cfc047e9503",
+  "git_commit": "ffacf00cbc2d8264520965fa406b0373945c95cb",
+  "implementation_sha256": "db1de5caedde70e12a78f12f3a69f32897d43c3c23811439d0496981272e6d5d",
+  "input_observations": 90,
+  "inputs": [
+    {
+      "archived_path": "inputs/raw/chotot_20261129_140122_110854_a340ab.csv",
+      "bytes": 183510,
+      "path": "raw/chotot_20261129_140122_110854_a340ab.csv",
+      "sha256": "b76b8641cc263683ced70067c21ca87a16391c8f0af8de722b1a901c33a27649"
+    }
+  ],
+  "ml_schema_version": 1,
+  "pipeline_version": 2,
+  "policy": {
+    "condition": "used",
+    "deduplication": "latest_eligible_observation_per_source_listing",
+    "low_mileage_below_km": 1000,
+    "low_mileage_min_age": 2,
+    "max_seats": 9,
+    "min_seats": 4,
+    "timezone": "UTC+07:00"
+  },
+  "snapshot_ids": [
+    "20261129_140122_110854_a340ab"
+  ]
+}

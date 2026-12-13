@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-12-10T03:17:44.476061+00:00",
+  "dataset_id": "used-cars-v1-7162f99c40f68a4c",
+  "deleted_files": [
+    "bonbanh_20261110_232123_763260_59e0ae.csv",
+    "bonbanh_20261112_010517_775899_ede5eb.csv",
+    "bonbanh_20261112_011153_645081_f4dfba.csv",
+    "bonbanh_20261112_014050_107560_45ee9f.csv",
+    "bonbanh_20261123_140434_436221_b2524f.csv",
+    "bonbanh_20261208_132008_515545_89df1c.csv",
+    "chotot_20261123_141927_569256_e338c1.csv",
+    "chotot_20261123_194410_641025_3c6aee.csv",
+    "chotot_20261123_195539_270279_f04ffb.csv",
+    "chotot_20261129_140122_110854_a340ab.csv",
+    "chotot_20261130_122143_309738_1512ce.csv",
+    "chotot_20261208_132452_367884_ffd6f9.csv",
+    "oto_20261130_234920_339030_59e5e8.csv",
+    "oto_20261208_133337_806722_c7b7d1.csv",
+    "oto_20261209_231849_512790_708f1b.csv"
+  ],
+  "duplicates_removed": 1392,
+  "eligible_fallbacks": 2,
+  "input_files": 15,
+  "input_rows": 65893,
+  "originals_archived_in": "datasets/used-cars-v1-7162f99c40f68a4c/inputs/raw",
+  "output": "raw/all_sources.csv",
+  "output_bytes": 157847473,
+  "output_rows": 64501,
+  "policy": "latest_eligible_observation_else_latest_raw_per_source_listing",
+  "sha256": "9e94e4c47f0b6537488f3288492826050899d7fff3ed8111188395a24d1a8f0a",
+  "status": "completed",
+  "verification": {
+    "dataset_artifacts": true,
+    "html_archives_rehashed": false,
+    "raw_csv_archives": true
+  }
+}

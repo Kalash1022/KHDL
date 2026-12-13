@@ -1,0 +1,36 @@
+{
+  "accepted": 25,
+  "artifacts": {
+    "excluded.csv": "f3ad2f68deff5c76a58f190800d957b2657d665729abc5f0de011d8aea61b8a2",
+    "observations.csv": "dbdd74ef033354b09564f6fc726d41a814a0968f96895b3731c6a887cf5d503c"
+  },
+  "crawler_schema_version": 2,
+  "dataset_id": "used-cars-v1-22e8fc5d268f12c1",
+  "excluded": 3,
+  "fingerprint": "22e8fc5d268f12c1a8233dda6480d1b27491d17df2486d57f37b357537e0af45",
+  "git_commit": "5ed690930b8141b934e479eb9b58fce3c4b53442",
+  "implementation_sha256": "db1de5caedde70e12a78f12f3a69f32897d43c3c23811439d0496981272e6d5d",
+  "input_observations": 28,
+  "inputs": [
+    {
+      "archived_path": "inputs/raw/oto_20261130_234920_339030_59e5e8.csv",
+      "bytes": 44390,
+      "path": "raw/oto_20261130_234920_339030_59e5e8.csv",
+      "sha256": "faec2979363a1d64031eab88f40813cc7373676020adc1046fa7fac0e51bb42a"
+    }
+  ],
+  "ml_schema_version": 1,
+  "pipeline_version": 2,
+  "policy": {
+    "condition": "used",
+    "deduplication": "latest_eligible_observation_per_source_listing",
+    "low_mileage_below_km": 1000,
+    "low_mileage_min_age": 2,
+    "max_seats": 9,
+    "min_seats": 4,
+    "timezone": "UTC+07:00"
+  },
+  "snapshot_ids": [
+    "20261130_234920_339030_59e5e8"
+  ]
+}
