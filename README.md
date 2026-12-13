@@ -12,3 +12,7 @@ python -m venv .venv
 ```
 
 Dự án sử dụng Git LFS cho một phần dữ liệu. Sau khi dữ liệu được đưa lên repository, cài Git LFS và chạy `git lfs pull` để tải các tệp LFS.
+
+## Khám phá dữ liệu (EDA)
+
+Xem [hướng dẫn EDA](docs/EDA.md) để kiểm tra dataset, xuất thống kê và biểu đồ, hoặc chạy notebook. Các báo cáo tiến độ nằm trong `reports/`.

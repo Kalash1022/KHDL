@@ -17,8 +17,20 @@ def main(argv=None):
     dashboard.add_argument("--output-dir", type=Path)
     dashboard.add_argument("--port", type=int, default=8501)
     dashboard.add_argument("--export-only", action="store_true")
+    eda = commands.add_parser("eda", help="Export descriptive statistics and plots for a verified dataset")
+    eda.add_argument("--data-dir", type=Path, default=Path("data"))
+    eda.add_argument("--dataset-id", required=True)
     args = parser.parse_args(argv)
     try:
+        if args.command == "eda":
+            from car_data.data import SAFE_ID
+            from car_data.eda import explore
+
+            if not SAFE_ID.fullmatch(args.dataset_id):
+                raise ValueError("Invalid dataset ID")
+            folder = args.data_dir.resolve() / "datasets" / args.dataset_id
+            print(json.dumps(explore(folder, args.data_dir / "analysis"), ensure_ascii=False, indent=2))
+            return 0
         from car_data.dashboard import DEFAULT_OUTPUT_DIR, export_dashboard, prepare_dashboard_startup, serve_dashboard
 
         if not 1 <= args.port <= 65535:
