@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#073563">
+  <meta name="description" content="Khám phá dữ liệu tin rao ô tô: tổng quan dataset, bộ lọc, phân tích EDA và kiểm tra chất lượng. Đồ án Khoa học dữ liệu · Nhóm 16.">
+  <title>Car Data Lab · Đồ án Khoa học dữ liệu</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./bootstrap.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#page-content">Đến nội dung chính</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+      <a class="brand" href="#overview" aria-label="Car Data Lab, trang tổng quan">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M7 25V16m9 9V10m9 15V19m8 6V6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M7 32h26" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
+        <span class="brand-copy"><strong>Car Data Lab</strong><span>Khoa học dữ liệu</span></span>
+      </a>
+      <div class="sidebar-section-label">KHÔNG GIAN PHÂN TÍCH</div>
+      <nav class="main-nav">
+        <a class="nav-link" href="#overview" data-page="overview"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Tổng quan</span></a>
+        <a class="nav-link" href="#explore" data-page="explore"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/></svg><span>Khám phá dữ liệu</span></a>
+        <a class="nav-link" href="#eda" data-page="eda"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 3v17h17M8 15l4-5 4 3 5-7"/><circle cx="8" cy="15" r="1"/><circle cx="12" cy="10" r="1"/><circle cx="16" cy="13" r="1"/></svg><span>Phân tích EDA</span></a>
+        <a class="nav-link" href="#quality" data-page="quality"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8 3v6c0 4-4.5 7.5-8 9-3.5-1.5-8-5-8-9V6l8-3zM8 12l3 3 5-6"/></svg><span>Chất lượng dữ liệu</span></a>
+        <a class="nav-link" href="#crawl" data-page="crawl"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m-4-4l4 4 4-4M4 15v5h16v-5M4 4h4m8 0h4"/></svg><span>Thu thập dữ liệu</span></a>
+      </nav>
+      <div class="sidebar-context"><span class="sidebar-section-label">VỀ DỮ LIỆU</span><p>Tin rao bán ô tô đã qua sử dụng, từ 4 đến 9 chỗ.</p><span class="scope-badge">Giá rao bán · VND</span></div>
+      <div class="sidebar-footer"><span class="group-badge">NHÓM 16</span><strong>Đồ án Khoa học dữ liệu</strong><span>Thu thập · Xử lý · Khám phá</span><button class="button button-ghost sidebar-about" type="button" data-action="about">Thông tin & phương pháp</button></div>
+    </aside>
+    <button class="sidebar-scrim" type="button" aria-label="Đóng điều hướng" data-action="close-nav"></button>
+    <main class="main-shell" id="main">
+      <header class="topbar">
+        <button type="button" class="icon-button mobile-menu-button" data-action="toggle-nav" aria-label="Mở điều hướng" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div class="mobile-brand">Car Data Lab</div>
+        <div class="topbar-title"><span>ĐỒ ÁN KHOA HỌC DỮ LIỆU</span><strong id="current-page-label">Tổng quan</strong></div>
+        <div class="header-controls"><div class="dataset-control"><label for="dataset-select">Phiên bản dataset</label><select class="dataset-select" id="dataset-select" disabled><option>Đang tải dataset…</option></select></div><button class="button button-secondary export-button" type="button" data-action="export-csv" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m-4-4l4 4 4-4M4 16v4h16v-4"/></svg>Xuất CSV</button></div>
+      </header>
+      <div class="workspace">
+        <div id="dataset-meta" class="dataset-meta"></div>
+        <section class="filter-panel" id="filter-panel" aria-label="Bộ lọc dữ liệu" hidden></section>
+        <div id="page-content" tabindex="-1" aria-live="polite"><div class="loading-state"><div class="loading-spinner" aria-hidden="true"></div><h1>Đang mở không gian dữ liệu</h1><p>Đọc các phiên bản dataset và báo cáo chất lượng…</p></div></div>
+        <footer class="workspace-footer"><span>Car Data Lab · Nhóm 16</span><span>Phân tích mô tả từ tin rao bán; kết quả phụ thuộc vào độ phủ của mẫu.</span></footer>
+      </div>
+    </main>
+  </div>
+  <div id="drawer-root"></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript><p class="callout">Bật JavaScript để chọn dataset, lọc dữ liệu và xem biểu đồ tương tác.</p></noscript>
+</body>
+</html>
