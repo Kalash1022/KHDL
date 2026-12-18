@@ -1,0 +1,7 @@
+qa/
+node_modules/
+*.log
+.sites-runtime/
+.sites-checkout*/
+.openai/
+__pycache__/
