@@ -22,6 +22,8 @@ def explore(dataset_dir, output_root):
     fields = ("price", "year", "car_age", "mileage", "engine_capacity_l", "seats")
     numeric = {field: np.array([float(row[field]) if row.get(field) not in (None, "")
                                else np.nan for row in rows]) for field in fields}
+    if "mileage_for_analysis" in rows[0]:
+        numeric["mileage"] = np.array([float(row["mileage_for_analysis"]) if row.get("mileage_for_analysis") not in (None, "") else np.nan for row in rows])
     statistics = []
     for field, values in numeric.items():
         present = values[np.isfinite(values)]
@@ -53,6 +55,6 @@ def explore(dataset_dir, output_root):
     plt.close(figure)
     report = {"dataset_id": manifest["dataset_id"], "rows": len(rows),
               "output_dir": str(destination), "numeric_summary": statistics,
-              "note": "Descriptive analysis only. No causal inference, fitting or price prediction. Missing values are not replaced."}
+              "note": "Descriptive analysis only. Mileage uses observed values passing review; missing and estimated values are not substituted."}
     write_json(destination / "eda.json", report)
     return report

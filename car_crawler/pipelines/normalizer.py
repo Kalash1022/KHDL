@@ -1,11 +1,12 @@
 from datetime import datetime, timezone
-from decimal import Decimal, InvalidOperation
 import re
 
 from car_crawler.utils.text import clean_text, fold
 from car_crawler.utils.url import normalize_url
 from car_crawler.pipelines.vehicle import vehicle_fields
 from car_crawler.pipelines.description import recover_description_fields
+from car_crawler.pipelines.price import assess_price
+from car_crawler.utils.quantity import decimal_number, quantity
 
 
 SCHEMA_VERSION = 2
@@ -22,50 +23,6 @@ BRANDS = {fold(name): name for name in (
     "Volkswagen", "Peugeot", "Subaru", "Land Rover", "Porsche", "Volvo", "MG", "BYD",
 )}
 BRANDS.update({"mercedes-benz": "Mercedes Benz", "landrover": "Land Rover"})
-
-
-def decimal_number(text):
-    if re.fullmatch(r"[+-]?\d{1,3}(?:[.,]\d{3})+", text):
-        text = text.replace(",", "").replace(".", "")
-    elif "," in text and "." in text:
-        if text.rfind(",") > text.rfind("."):
-            text = text.replace(".", "").replace(",", ".")
-        else:
-            text = text.replace(",", "")
-    else:
-        text = text.replace(",", ".")
-    return Decimal(text)
-
-
-def quantity(value, kind):
-    if value is None or isinstance(value, bool):
-        return None
-    if isinstance(value, (int, float, Decimal)):
-        try:
-            result = Decimal(str(value))
-            return int(result) if result.is_finite() and result == result.to_integral_value() else None
-        except (ValueError, InvalidOperation, OverflowError):
-            return None
-    text = fold(value).strip()
-    text = re.sub(r"(?:vnd|dong|₫|đ|km)\b|₫", "", text).strip()
-    text = re.sub(r"\s+d$", "", text).strip()
-    scales = {"ty": 1_000_000_000, "ti": 1_000_000_000, "trieu": 1_000_000, "tr": 1_000_000,
-              "van": 10000, "nghin": 1000, "ngan": 1000, "k": 1000}
-    units = r"ty|ti|trieu|tr|nghin|ngan|k" if kind == "price" else r"van|nghin|ngan|k"
-    pattern = re.compile(r"([+-]?\d+(?:[.,]\d+)*)\s*(" + units + r")\b")
-    try:
-        matches = list(pattern.finditer(text))
-        if matches:
-            if pattern.sub("", text).strip():
-                return None
-            result = sum((decimal_number(match[1]) * scales[match[2]] for match in matches), Decimal(0))
-        else:
-            if not re.fullmatch(r"[+-]?\d+(?:[.,]\d+)*", text):
-                return None
-            result = decimal_number(text)
-        return int(result) if result.is_finite() and result == result.to_integral_value() else None
-    except (InvalidOperation, ValueError, OverflowError):
-        return None
 
 
 def categorical(value, mapping, contains=False):
@@ -118,12 +75,12 @@ def normalize_item(raw):
     item["fuel"] = categorical(raw.get("fuel"), {"hybrid": "hybrid", "dien": "electric", "electric": "electric",
                                              "diesel": "diesel", "dau": "diesel", "xang": "gasoline", "gasoline": "gasoline"}, contains=True)
     item["transmission"] = categorical(raw.get("transmission"), {
-        "ban tu dong": "semi_automatic", "semi-automatic": "semi_automatic", "tu dong": "automatic", "so tu dong": "automatic",
+        "ban tu dong": "semi_automatic", "semi-automatic": "semi_automatic", "cvt": "cvt", "dct": "dct", "tu dong": "automatic", "so tu dong": "automatic",
         "automatic": "automatic", "at": "automatic", "so tay": "manual", "so san": "manual", "manual": "manual", "mt": "manual",
         "cvt": "cvt", "dct": "dct",
     }, contains=True)
     item["body_type"] = categorical(raw.get("body_type"), {"sedan": "sedan", "suv / cross over": "suv", "suv / crossover": "suv",
-                                                          "suv": "suv", "hatchback": "hatchback", "pick-up (ban tai)": "pickup", "mpv": "mpv"})
+                                                          "suv": "suv", "hatchback": "hatchback", "pick-up (ban tai)": "pickup", "ban tai / pickup": "pickup", "ban tai": "pickup", "pickup": "pickup", "minivan (mpv)": "mpv", "mpv": "mpv"})
     item["origin"] = categorical(raw.get("origin"), {"lap rap trong nuoc": "domestic", "nhap khau": "imported"})
     item["seller_type"] = categorical(raw.get("seller_type"), {"ca nhan": "individual", "salon": "dealer", "dealer": "dealer"})
     item["posted_at"] = posted_date(raw.get("posted_at"))
@@ -132,4 +89,5 @@ def normalize_item(raw):
     item["crawl_time"] = raw.get("crawl_time") or datetime.now(timezone.utc).isoformat()
     item.update(vehicle_fields(raw, fuel=item["fuel"]))
     item["_description_audit"] = recover_description_fields(item, raw)
+    item["price"], item["_price_flags"], item["_price_requires_review"], item["_price_audit"] = assess_price(raw, item["price"])
     return item

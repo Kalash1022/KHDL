@@ -15,12 +15,13 @@ from urllib.parse import urlsplit
 
 from car_crawler.pipelines.normalizer import SCHEMA
 from car_crawler.pipelines.description import description_summary
-from car_data.data import ML_FIELDS, ML_SCHEMA_VERSION, SAFE_ID, fingerprint, observed_time, sha256_file
+from car_crawler.pipelines.price import price_summary
+from car_data.data import EDA_FIELDS, ML_FIELDS, ML_SCHEMA_VERSION, SAFE_ID, fingerprint, observed_time, sha256_file
 
 
 DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parent.parent / "dashboard" / "dist"
-INTEGER_FIELDS = {"year", "price", "mileage", "seats", "car_age", "mileage_missing", "source_row"}
-FLOAT_FIELDS = {"engine_capacity_l", "mileage_per_year"}
+INTEGER_FIELDS = {"year", "price", "mileage", "seats", "car_age", "mileage_missing", "source_row", "mileage_original", "mileage_description", "mileage_for_analysis", "mileage_estimate_n", "new_car_reference_price"}
+FLOAT_FIELDS = {"engine_capacity_l", "mileage_per_year", "mileage_estimated"}
 LIST_FIELDS = {"quality_flags", "reasons", "validation_errors"}
 EXPORT_FIELDS = tuple(field for field in ML_FIELDS if field != "image")
 RECIPE_KEYS = ("ml_schema_version", "crawler_schema_version", "pipeline_version",
@@ -52,9 +53,9 @@ def _read_typed_rows(path, excluded=False):
     fields = (*ML_FIELDS, "reasons", "validation_errors") if excluded else ML_FIELDS
     with Path(path).open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
-        if not reader.fieldnames or not set(fields).issubset(reader.fieldnames):
+        if not reader.fieldnames or not (set(fields) - set(EDA_FIELDS)).issubset(reader.fieldnames):
             raise ValueError(f"Missing dataset columns in {path.name}")
-        return [{field: typed_value(field, row[field]) for field in fields} for row in reader]
+        return [{field: typed_value(field, row.get(field)) for field in fields} for row in reader]
 
 
 def _verify_artifacts(folder):
@@ -76,9 +77,10 @@ def _verify_artifacts(folder):
         expected = manifest.get("artifacts", {}).get(name)
         if not expected or sha256_file(folder / name) != expected:
             raise ValueError(f"Dataset artifact hash mismatch: {name}")
-    if "description_audit.csv" in manifest.get("artifacts", {}):
-        if sha256_file(folder / "description_audit.csv") != manifest["artifacts"]["description_audit.csv"]:
-            raise ValueError("Dataset artifact hash mismatch: description_audit.csv")
+    for name in ("description_audit.csv", "price_audit.csv", "new_car_specs.csv"):
+        if name in manifest.get("artifacts", {}):
+            if sha256_file(folder / name) != manifest["artifacts"][name]:
+                raise ValueError(f"Dataset artifact hash mismatch: {name}")
     return manifest
 
 
@@ -96,7 +98,8 @@ def _missingness(rows):
 def _quality(manifest, rows, excluded):
     summaries = {}
     for field in ("price", "mileage", "year", "car_age", "engine_capacity_l", "seats"):
-        values = [row[field] for row in rows if row.get(field) is not None]
+        effective = "mileage_for_analysis" if field == "mileage" and rows and any(row.get("mileage_status") for row in rows) else field
+        values = [row[effective] for row in rows if row.get(effective) is not None]
         summaries[field] = ({"count": len(values), "min": min(values), "max": max(values),
                              "mean": statistics.mean(values), "median": statistics.median(values)}
                             if values else {"count": 0})
@@ -107,8 +110,11 @@ def _quality(manifest, rows, excluded):
             "distinct_listings": len({(row["source"], row["listing_id"]) for row in rows}),
             "distinct_groups": len({row["group_id"] for row in rows}),
             "excluded_by_reason": dict(sorted(Counter(reason for row in excluded for reason in row["reasons"]).items())),
-            "review_flags": dict(sorted(Counter(flag for row in rows for flag in row["quality_flags"] if not flag.startswith("description_filled_")).items())),
+            "review_flags": dict(sorted(Counter(flag for row in rows for flag in row["quality_flags"] if not flag.startswith(("description_filled_", "price_corrected_"))).items())),
             "description_recovery": description_summary(rows),
+            "mileage_review": {"status": _counts(rows, "mileage_status"),
+                               "estimated": sum(row.get("mileage_estimated") is not None for row in rows)},
+            "price_checks": price_summary(rows + excluded),
             "missingness": _missingness(rows), "input_missingness": _missingness(rows + excluded),
             "coverage": {field: _counts(rows, field) for field in
                          ("source", "brand", "model", "year", "location", "body_type", "seats", "fuel", "seller_type")},
@@ -157,6 +163,7 @@ def _summary(dataset):
     quality, manifest = dataset["quality"], dataset["manifest"]
     return {"id": dataset["id"], "accepted": quality["accepted"],
             "input_observations": quality["input_observations"], "excluded": quality["excluded"],
+            "mileage_screening": "mileage_high_annual_review_km" in manifest.get("policy", {}),
             "snapshot_count": len(manifest["snapshot_ids"]), "snapshot_ids": manifest["snapshot_ids"],
             "observation_time": quality["observation_time"], "sources": list(quality["coverage"]["source"]),
             "brand_count": len([key for key in quality["coverage"]["brand"] if key != "unknown"]),
@@ -207,7 +214,7 @@ def export_dashboard(data_dir=Path("data"), output_dir=DEFAULT_OUTPUT_DIR):
     # Validate every dataset before changing any previously exported file.
     datasets = [load_dataset(folder) for folder in folders]
     summaries = [_summary(dataset) for dataset in datasets]
-    summaries.sort(key=lambda item: (item["observation_time"]["max"] or "", item["snapshot_count"],
+    summaries.sort(key=lambda item: (item["observation_time"]["max"] or "", item["snapshot_count"], item["mileage_screening"],
                                      item["input_observations"], item["id"]), reverse=True)
     index = {"schema_version": 1, "default_dataset_id": summaries[0]["id"], "datasets": summaries}
     destination = output_root / "data"
@@ -231,7 +238,7 @@ def _bundle_object(path):
 
 def _validate_bundle_row(row, excluded=False):
     fields = {*EXPORT_FIELDS, "reasons", "validation_errors"} if excluded else set(EXPORT_FIELDS)
-    if not isinstance(row, dict) or set(row) != fields:
+    if not isinstance(row, dict) or not (fields - set(EDA_FIELDS)).issubset(row) or not set(row).issubset(fields):
         raise ValueError("Packaged snapshot has missing or unexpected row fields")
     for field, value in row.items():
         if field in LIST_FIELDS:
