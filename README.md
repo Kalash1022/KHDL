@@ -111,6 +111,10 @@ Crawler lưu mô tả của Bonbanh, Chợ Tốt và Oto.com.vn trong `raw_json.
 
 `prepare-data` cũng đọc mô tả từ HTML/JSON đã lưu nếu raw cũ chưa có mô tả. Chỉ dùng bản lưu cùng URL và thời điểm quan sát; các tệp này được đóng băng và ghi hash trong manifest. Dataset mới có `description_audit.csv`: ID quan sát, trường dữ liệu, giá trị trước/sau, đoạn mô tả và nguồn đối chiếu. Dashboard hiển thị ghi chú **Bổ sung từ mô tả**, **Mâu thuẫn với mô tả** hoặc **Mô tả có nhiều giá trị** trong chi tiết tin. Bổ sung thành công không được tính là một lỗi cần rà soát. Dataset cũ giữ nguyên; chạy lại `prepare-data` hoặc **Xử lý dữ liệu** để áp dụng vào phiên bản mới.
 
+Rà soát giá được thực hiện trong `car_crawler/pipelines/price.py` qua hàm `assess_price()`, áp dụng cho cả crawler mới và `prepare-data`. Giá dưới 10 triệu hoặc trên 100 tỷ VND cần xác minh; đây là ngưỡng kiểm tra của đồ án, không phải giới hạn thị trường. Chỉ sửa tự động khi một mô tả ghi rõ duy nhất một giá bán tổng phù hợp. Giá cọc, trả góp, tiền thuê theo tháng và chi phí phụ kiện không được coi là giá bán xe. Giá chưa xác minh được giữ trong raw và `excluded.csv` với lý do `price_needs_review`; xe hỏng/bán xác giá thấp rõ ràng được giữ và gắn cờ. Giá trong ngưỡng mâu thuẫn với mô tả được giữ nguyên và gắn cờ để đối chiếu.
+
+Dataset mới có `price_audit.csv`: giá trước/sau, giá ghi nguyên bản, đoạn bằng chứng, lý do và nguồn quan sát. Tệp này được ghi hash trong manifest; dashboard hiển thị nhãn tiếng Việt cho các cờ giá và ghi chú khi giá được sửa từ mô tả. Khi website đã sửa giá, lưu một quan sát crawl mới cho đúng ID tin và xử lý lại; các dataset và bằng chứng cũ được giữ để truy vết.
+
 ## 5. Thống kê và biểu đồ
 
 ```powershell
@@ -169,6 +173,13 @@ Các chức năng:
 - Chọn dataset; lọc hãng, dòng xe, khu vực, nhiên liệu, năm sản xuất và giá theo triệu đồng.
 - Thống kê cập nhật theo phần đang lọc; bảng hỗ trợ tìm kiếm không dấu, sắp xếp, phân trang và xem chi tiết.
 - Histogram giá, biểu đồ phân tán tuổi/kilomet và giá, boxplot giá theo nhóm, biểu đồ độ phủ.
+- Dataset tạo mới lưu `mileage_original`, `mileage_description`, trạng thái và `mileage_for_analysis`; 0 km chưa xác minh, kilomet mâu thuẫn hoặc có cờ rà soát không được tự dùng trong thống kê kilomet. Kilomet ước lượng chỉ lưu riêng cho giá trị thiếu/0, lấy trung vị nhóm cùng hãng, dòng, năm, nhiên liệu, hộp số với tối thiểu 10 tin đạt sàng lọc; không thay số nguồn và không tự đưa vào EDA. Tuổi 0–1 được xét riêng. Các ngưỡng 100.000 km/năm (tuổi ≥ 2) và 500.000 km (tuổi 0–1) là ngưỡng rà soát, không tự khẳng định dữ liệu lỗi.
+- Số mẫu của trung vị là số tin, chưa xác minh một tin tương đương một xe; các tin đăng trên nhiều nguồn có thể khiến kết quả ước lượng bị lệch. Các giá trị ước lượng là tham khảo và không được xem là số kilomet đã xác nhận.
+- Nhóm tham chiếu hiện loại các kilomet được đánh dấu cần rà soát, nhưng chưa loại mọi tin có cờ mâu thuẫn về năm, nhiên liệu hoặc hộp số. Cần kiểm tra thêm các cờ này nếu dùng giá trị ước lượng trong phân tích quan trọng.
+- Trung vị thí điểm ghép cùng năm sản xuất; nếu bổ sung các đợt crawl từ những năm quan sát khác nhau, cần đánh giá lại và có thể nhóm theo tuổi xe tại thời điểm quan sát để tránh trộn những xe đã sử dụng trong thời gian khác nhau.
+- Giá xe mới và thông số tham khảo được lưu trong `car_data/reference/new_car_specs.csv` và đóng băng trong dataset; nguồn thí điểm gồm một số phiên bản Toyota Vios, Veloz và Mitsubishi Xpander 2026. Chỉ đối chiếu khi hãng, dòng, phiên bản và năm khớp chính xác và ngày quan sát cách ngày tham khảo không quá 30 ngày. Giá cao hơn giá tham khảo chỉ được gắn cờ; không tự sửa. Bảng này chưa bao phủ các dòng xe còn lại.
+- Tin có giá dưới 50 triệu được gắn cờ để kiểm tra tiền trả trước, xe hỏng hoặc giá thực; ngưỡng này không tự loại tin và không khẳng định giá sai.
+- Tương tác biểu đồ: nút **+ / −**, **Ctrl + cuộn chuột**, kéo để di chuyển sau khi phóng, **Đặt lại** để khôi phục; **Mở rộng** để xem trong khung lớn. Histogram, scatter và boxplot giữ nhãn trục khi phóng; có thể chọn giãn riêng trục ngang/dọc. Khi biểu đồ được chọn bằng bàn phím, dùng `+`, `-`, phím mũi tên, `0` và `F`. PNG tải về giữ khung nhìn hiện tại; dữ liệu và thống kê không thay đổi theo thao tác phóng.
 - Tải CSV của phần đang lọc và tải biểu đồ PNG.
 - Xem lý do loại, trường bị trống, cờ kilomet thấp và các quan sát bị loại.
 - Bắt đầu/tiếp tục/dừng crawl, theo dõi tiến độ và xử lý dữ liệu trực tiếp trên máy.

@@ -12,6 +12,8 @@ def validate_item(item, raw=None, *, reference_year=None):
         errors.append("url must be HTTP/HTTPS")
     if item.get("price") is None or item["price"] <= 0:
         errors.append("price must be > 0 VND")
+    if item.get("_price_requires_review"):
+        errors.append("asking price requires source verification")
     reference_year = reference_year if reference_year is not None else datetime.now(timezone.utc).year
     if item.get("year") is None or not 1886 <= item["year"] <= reference_year + 1:
         errors.append("year is missing or outside valid range")

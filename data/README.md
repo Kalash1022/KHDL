@@ -17,6 +17,7 @@ Checkpoint SQLite, tệp khóa và log chạy chương trình được loại kh
 
 | Dataset ID | Quan sát đầu vào | Tin được giữ | Quan sát bị loại |
 | --- | ---: | ---: | ---: |
+| `used-cars-v1-4019fae3059409d7` | 64.502 | 48.664 | 15.838 |
 | `used-cars-v1-7162f99c40f68a4c` | 65.893 | 48.690 | 17.203 |
 | `used-cars-v1-d803ce41bc150544` | 1.023 | 719 | 304 |
 | `used-cars-v1-48cd25409c633d8a` | 1.112 | 790 | 322 |
@@ -31,6 +32,8 @@ Phiên bản `72398468a6e90f63` được giữ làm lịch sử của lỗi đ�
 Sau khi tạo và xác minh dataset `7162f99c40f68a4c`, các CSV raw riêng lẻ đã được gộp thành `raw/all_sources.csv`: 64.501 bản ghi duy nhất theo `(source, listing_id)`, loại 1.392 dòng trùng. File gộp được lưu bằng Git LFS; chạy `git lfs install` trước khi clone và `git lfs pull` từ thư mục repo để tải đủ nội dung. Các CSV raw đầu vào vẫn được đóng băng trong `datasets/used-cars-v1-7162f99c40f68a4c/inputs/raw/`; HTML/JSON phản hồi cũng được giữ để đối chiếu. Báo cáo gộp nằm ở `processed/raw_consolidation.json`.
 
 ## Dùng sau khi clone
+
+Dataset `4019fae3059409d7` áp dụng rà soát giá và bổ sung lần kiểm tra nguồn ngày 10/12/2026 cho tin Mazda 626 mã `7113886`: giá hiện tại là 52 triệu VND. Tin Mazda 626 đời 2003 mã `7115124` là một tin khác, giá 57 triệu VND. Bảng đối chiếu lần kiểm tra nguồn nằm ở `processed/price_source_updates.csv`; các trường hợp sửa từ mô tả, mâu thuẫn và giá cần xác minh nằm trong `price_audit.csv` của dataset. Raw sau gộp tiếp tục giữ 64.501 khóa `(source, listing_id)` duy nhất; bộ đầu vào đóng băng có thêm một quan sát kiểm tra lại của cùng tin Mazda nên gồm 64.502 dòng.
 
 Từ thư mục gốc, sau khi cài `requirements.txt`:
 

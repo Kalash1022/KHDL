@@ -92,6 +92,12 @@ def recover_description_fields(item, raw):
             continue
         values = list(dict.fromkeys(candidate["value"] for candidate in candidates))
         original = item.get(field)
+        # Retain the explicit claim but never silently fill an implausible engine size.
+        if field == "engine_capacity_l" and any(value > 8 or value < 0.5 for value in values):
+            events.append({"field": field, "action": "suspicious", "reported_value": original,
+                           "description_value": values[0] if len(values) == 1 else values,
+                           "result_value": original, "excerpt": " | ".join(dict.fromkeys(c["excerpt"] for c in candidates))})
+            continue
         zero_placeholder = field == "mileage" and original == 0 and item.get("condition") == "used"
         if len(values) != 1:
             action = "ambiguous"

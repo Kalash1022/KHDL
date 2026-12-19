@@ -1,8 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {median,mean,quantile,filterRows,sortRows,summarize,histogram,buildCsv,csvCell,safeUrl} from '../dist/data-utils.js';
+import {median,mean,quantile,filterRows,sortRows,summarize,histogram,buildCsv,csvCell,safeUrl,numericValues} from '../dist/data-utils.js';
 import {reviewFlags,qualityFlagLabel} from '../dist/data-utils.js';
+
+test('mileage summaries use screened observations, never silently substitute estimates',()=>{
+ const rows=[{mileage:0,mileage_status:'zero_unverified',mileage_for_analysis:null,mileage_estimated:50000},
+             {mileage:60000,mileage_status:'observed',mileage_for_analysis:60000},
+             {mileage:70000}];
+ assert.deepEqual(numericValues(rows,'mileage'),[60000,70000]);
+});
+
+test('verified price corrections are informational while unresolved prices require review',()=>{
+ assert.deepEqual(reviewFlags({quality_flags:['price_corrected_from_description','price_conflict_description']}),['price_conflict_description']);
+ assert.equal(qualityFlagLabel('price_out_of_range_high'),'Giá cao cần xác minh');
+});
 
 test('description recovery is informational while conflicts require review',()=>{
  const recovered={quality_flags:['description_filled_mileage']};

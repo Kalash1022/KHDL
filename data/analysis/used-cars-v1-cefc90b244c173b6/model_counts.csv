@@ -1,0 +1,687 @@
+﻿model,count
+Innova,1942
+Ranger,1834
+Fortuner,1552
+Everest,1387
+Vios,1281
+Xpander,1230
+Camry,1131
+GLC,888
+Carnival,887
+Morning,869
+Accent,739
+3,726
+C class,603
+Tucson,554
+SantaFe,510
+Santa Fe,503
+Corolla Cross,498
+S class,480
+City,464
+RX,463
+Attrage,449
+Grand i10,445
+VF8,440
+Civic,440
+i10,428
+VF3,409
+Cerato,394
+Sorento,384
+Dòng khác,382
+Sedona,378
+Land Cruiser,363
+CX5,362
+E class,348
+C Class,343
+Triton,340
+EcoSport,326
+CRV,322
+Fadil,321
+Wigo,308
+Veloz Cross,301
+LX,295
+Territory,295
+3 Series,288
+Macan,286
+Spark,276
+Yaris,272
+Elantra,271
+Range Rover,270
+Corolla Altis,262
+Stargazer,260
+Sonet,254
+Outlander,245
+Seltos,244
+Carens,237
+CX 5,236
+K3,233
+Raize,226
+CR V,221
+VF6,211
+Focus,210
+Xpander Cross,210
+2,203
+Pajero Sport,203
+Prado,201
+Veloz,201
+Xforce,198
+Navara,193
+Cruze,191
+Ertiga,188
+Kona,187
+6,182
+Corolla altis,181
+Cayenne,180
+Custin,179
+Creta,179
+CX8,178
+VF5,170
+GLS,169
+CX-5,168
+Hilux,167
+Captiva,166
+3008,165
+Viloran,161
+Sportage,158
+Aveo,153
+VF9,151
+E Class,151
+XL 7,150
+Soluto,148
+Yaris Cross,147
+Swift,145
+Mazda 3,139
+Colorado,137
+5 Series,136
+Panamera,135
+Explorer,135
+CX 8,135
+GLC 300,133
+Lux A 2.0,131
+Lux SA 2.0,130
+Lux A2.0,130
+Escape,129
+ES,127
+CR-V,124
+Zace,120
+Limo Green,120
+XC60,119
+Avanza Premio,113
+Innova Cross,113
+5008,107
+VF7,107
+Lacetti,105
+Jolie,105
+7 Series,103
+GX,98
+Transit,98
+S Class,97
+GLC Class,97
+Rondo,96
+Q5,95
+Fiesta,93
+Sienna,92
+5,89
+Matiz,89
+C200,86
+XL7,85
+GLC 200,84
+2008,83
+Grandis,83
+Brio,82
+Rio,81
+Lux SA2.0,80
+C300,79
+Pajero,78
+VF5 Plus,76
+MG5,76
+X3,74
+BT50,74
+Rush,74
+Cooper,73
+Trailblazer,73
+Land Cruiser Prado,71
+Forester,70
+Range Rover Evoque,69
+X5,68
+HRV,68
+Gentra,68
+Grand Starex,67
+Getz,67
+CX-8,67
+Alphard,66
+Tourneo,66
+K5,66
+Starex,64
+HR-V,64
+NX,63
+S450,62
+4 Series,61
+Venza,60
+Teramont,59
+Terra,59
+BT 50,59
+Accord,58
+X6,57
+Avante,56
+Q7,55
+A4,55
+Laser,55
+Hiace,54
+Avanza,54
+i30,53
+ZS,53
+LS,52
+E200,52
+BR-V,51
+Dmax,50
+Forte,50
+A6,49
+X7,49
+MG4,49
+RX 350,49
+G class,48
+GLE Class,47
+Sunny,47
+320i,47
+Cooper S,45
+Corolla,43
+GLK Class,43
+Venue,43
+Destinator,42
+Mazda 6,42
+Wrangler,41
+CX 30,41
+Range Rover Sport,40
+X trail,40
+Almera,40
+Peugeot 3008,39
+XC90,38
+Mirage,38
+Mondeo,38
+Flying Spur,37
+Palisade,37
+408,37
+LX 570,37
+Tiguan,36
+LM,35
+Kicks,35
+i20,35
+Jazz,35
+Maybach S450,35
+VF 3,34
+V class,33
+Sonata,33
+Hi lander,33
+LUX A2.0,33
+Sprinter,32
+HS,31
+Teana,31
+CX3,31
+Celerio,31
+Lanos,31
+X Trail,31
+Q3,30
+C250,30
+GL,29
+BR V,29
+CX-30,29
+E300,29
+X4,27
+Vivant,27
+EQS,27
+GLB,27
+Orlando,27
+GLC 250,27
+Range Rover Velar,26
+S90,26
+Teramont X,26
+Vitara,26
+S450L,26
+Escalade,25
+MU-X,25
+Lancer,25
+Mu X,25
+Mazda 2,25
+TT,24
+Nubira,24
+Maybach,23
+Optima,23
+Ciaz,23
+Polo,23
+Zinger,23
+VF e34,23
+MGZS,23
+GLS 450,23
+CLA class,22
+XF,22
+Q8,22
+1 Series,21
+Picanto,21
+CLA Class,21
+ES 250,21
+RAV4,20
+G50,20
+Mustang,19
+GL Class,19
+V Class,19
+CX 3,19
+RX 300,19
+LUX SA2.0,19
+626,18
+IS,18
+Ghost,18
+Defender,18
+Pride,18
+Minio Green,18
+Spectra,18
+VFe34,18
+BT-50,18
+MG 5,18
+Levante,17
+C5,17
+LX 600,17
+Peugeot 5008,17
+A5,16
+Monjaro,16
+GLS Class,16
+520i,16
+430i,16
+Passat,15
+GS,15
+RX5,15
+2 Series,15
+MPV 7,15
+New Beetle,14
+Mulsanne,14
+Touareg,14
+Odyssey,14
+VF2,14
+Peugeot 2008,14
+GX 460,14
+C43,14
+Phantom,13
+Q2,13
+Continental,13
+A class,13
+Veloster,13
+Discovery Sport,13
+GLA Class,13
+GLB 200,13
+D-Max,13
+Crown,12
+GLA class,12
+MDX,12
+A7,12
+Premacy,12
+X1,12
+06,12
+323,12
+Peugeot 408,12
+T-Cross,11
+Super Carry Van,11
+Clubman,11
+Scirocco,11
+Corona,11
+Verna,11
+Seal,11
+CD5,11
+AMG G63,11
+730Li,11
+i8,10
+XJ series,10
+A1,10
+Highlander,10
+M6,10
+E180,10
+Maybach GLS 480,10
+Aygo,9
+EQB,9
+ML Class,9
+Cressida,9
+XC40,9
+911,9
+4 Runner,9
+Terrano,9
+A8,9
+Beetle,9
+Slavia,9
+Grand vitara,9
+AMG GT,9
+Beijing X7,9
+Magnus,9
+Land Cruiser LC300,9
+GLE 450,9
+508,8
+Vito,8
+Genesis,8
+Fronx,8
+U7,8
+Kushaq,8
+Sealion 6,8
+AMG,8
+Grand Livina,8
+CX-3,8
+V250,8
+C180,8
+S400,8
+F-Pace,7
+Taycan,7
+Jimny,7
+QX60,7
+Cullinan,7
+EC40,7
+QX80,7
+Bentayga,7
+VF MPV 7,7
+01,7
+Siena,7
+Coolray,7
+Atto 3,7
+M7,7
+Outback,7
+Golf,7
+A8L,7
+Cerato Koup,7
+RX 350h,7
+Discovery,6
+Soul,6
+President,6
+F150,6
+Outlander Sport,6
+Trax,6
+Trooper,6
+Livina,6
+Citivan,6
+XL 7 Hybrid,6
+528i,6
+Navigator,5
+Countryman,5
+CLS class,5
+M4,5
+Tiida,5
+Sharan,5
+Juke,5
+MB,5
+Han,5
+Convertible,5
+Grand livina,5
+Seal 5,5
+J7,5
+Terios,5
+Bluebird,5
+Pick up,5
+DS3,5
+Albea,5
+E250,5
+mu-X,5
+A3,4
+Camaro,4
+Fj cruiser,4
+Stavic,4
+6 Series,4
+Urus,4
+Tivoli,4
+Rexton,4
+M8,4
+Click,4
+300C,4
+Bingo,4
+Freelander,4
+Rogue,4
+Musso,4
+F0,4
+208,4
+R Class,4
+A Class,4
+Ray,4
+GentraX,4
+F 150,4
+Tribeca,4
+G Class,4
+S63,4
+530i,4
+735i,4
+LS 500,4
+CLA 250,4
+500,3
+IQ,3
+Doblo,3
+Equus,3
+XLV,3
+DB11,3
+R class,3
+Grecale,3
+Qashqai,3
+T300,3
+Veracruz,3
+ZDX,3
+DB X30,3
+Ghibli,3
+Pronto,3
+Previa,3
+Khác,3
+620,3
+V5,3
+Wagon R+,3
+Traveller,3
+1500,3
+M3,3
+NewMG5,3
+Terracan,3
+SM3,3
+Herio Green,3
+Fj Cruiser,3
+APV,3
+CX 9,3
+QQ3,3
+Murano,3
+EC VAN,3
+Premio,3
+NX 300,3
+AMG GLB 35,3
+AMG GLE 53,3
+AMG GT 53,3
+CLA 200,3
+GLA 250,3
+GLS 400,3
+NX 200T,3
+Maybach S400,3
+Megane,2
+Routan,2
+A2,2
+Tundra,2
+Wraith,2
+RC,2
+XG,2
+Pilot,2
+TSX,2
+Granvia,2
+Patrol,2
+Sealion 8,2
+WRX,2
+Ioniq 5,2
+X2,2
+CX9,2
+08,2
+CJ,2
+Crosstrek,2
+SC,2
+XE,2
+Altima,2
+Omoda C5,2
+Eos,2
+5 Door,2
+Leganza,2
+MG7,2
+Jaecoo J7,2
+Cherokee,2
+Journey,2
+Eon,2
+Hongguang Mini EV,2
+Mustang Mach-E,2
+Legacy,2
+ML 350,2
+S60,2
+GLA 200,2
+Mini EV,2
+LM 300h,2
+F-150,2
+GLK 280,2
+GL 550,2
+GLE 53,2
+ES 300h,2
+G580 EQ,2
+GT53,2
+RX 350L,2
+740Li,2
+CX-9,2
+Trajet,1
+Azera,1
+Imax,1
+Centennial,1
+8 Series,1
+Gladiator,1
+Wish,1
+EQE,1
+Jetta,1
+Van,1
+Prius,1
+Xiaoma,1
+Z8,1
+Quattroporte,1
+86,1
+Xd,1
+B class,1
+Tera-V,1
+Tacoma,1
+Xb,1
+Grand cherokee,1
+E-tron GT,1
+L300,1
+S5,1
+GranCabrio,1
+SRM 868,1
+Opirus,1
+Solati,1
+7,1
+SRM X30,1
+Prelude,1
+SM5,1
+G37,1
+Publica,1
+QX70,1
+XV,1
+Punto,1
+Savana,1
+Sentra,1
+1.116,1
+CLS Class,1
+LX570,1
+Grand Voyager,1
+T700,1
+Maxima,1
+Cefiro,1
+Mini EV LV2,1
+Vaneo,1
+LM500h,1
+SL Class,1
+E Pace,1
+Libero,1
+Quattro,1
+Q45,1
+GT,1
+Grand Caravan,1
+Savrin,1
+Acononline,1
+Y Plus,1
+CL,1
+Nerio Green,1
+QM5,1
+GS8,1
+VF8 Lux,1
+Allion,1
+Latitude,1
+Fluence,1
+M6 Pro,1
+M Class,1
+EQS SUV,1
+Rasheen,1
+Range Rover Vogue,1
+Kyron,1
+Huge,1
+EX5,1
+7X,1
+E Vitara,1
+Dolphin,1
+Tribute,1
+Windstar,1
+H 1,1
+Liteace,1
+Kodiaq,1
+Vesta,1
+Vista,1
+iX,1
+MPV,1
+H2,1
+307,1
+CLK Class,1
+Clarus,1
+405,1
+J7 PHEV,1
+Tempra,1
+RDX,1
+Gold,1
+Cayman,1
+GT Coupe,1
+Grand Cherokee,1
+Chevyvan,1
+S500,1
+330i,1
+Tiguan Allspace,1
+EX,1
+GLK 300,1
+Fiat 5008,1
+GLB 35,1
+IS 300,1
+GLK 220,1
+VF MPV7,1
+RX 450h,1
+RX 500h,1
+GLK 250,1
+AMG CLA 45,1
+RX 400,1
+LS 600,1
+A35,1
+G63,1
+F-Pace Prestigate,1
+S500L,1
+CLS 350,1
+SRX,1
+V300,1
+Maybach GLS 600,1
+GS 300,1
+V220,1
+Porsche 911,1
+Xe cổ,1
+Grand Cheroke,1
+GL 500,1
+NX 350,1
+RX 200T,1
+GLS 600,1
+EXR,1
+County,1
+A7 Sportback,1
+CLK 300,1
+QKR,1
+E280,1
+GX 470,1
+118i,1
+Peugeot 208,1
+Maybach GLS 450,1
+MB 100,1
+523i,1
+Teramont President,1
+Hi Lander,1
+Lynk & Co 06,1
+C230,1

@@ -1,9 +1,12 @@
 """Build immutable, content-addressed ML datasets from crawler raw snapshots."""
 
 import csv
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import hashlib
+from itertools import islice
 import json
+import logging
 from pathlib import Path
 import re
 import shutil
@@ -18,7 +21,10 @@ from car_crawler.pipelines.description import AUDIT_FIELDS
 from car_crawler.pipelines.csv_writer import atomic_csv
 from car_crawler.pipelines.normalizer import SCHEMA, SCHEMA_VERSION, normalize_item
 from car_crawler.pipelines.validator import validate_item
+from car_crawler.pipelines.price import PRICE_AUDIT_FIELDS
 from car_crawler.utils.url import normalize_url
+from car_crawler.utils.quantity import quantity
+from car_data.eda_cleaning import assess_mileage, add_mileage_estimates, add_reference, load_references, REFERENCE_PATH
 from car_data.raw_snapshots import COMBINED_RAW_NAME, raw_snapshot_id
 
 
@@ -26,14 +32,19 @@ ML_SCHEMA_VERSION = 1
 PIPELINE_VERSION = 2
 LOCAL_TIMEZONE = timezone(timedelta(hours=7))
 SAFE_ID = re.compile(r"[A-Za-z0-9_-]+")
-ML_FIELDS = (*SCHEMA, "snapshot_id", "observation_id", "group_id", "first_seen_at",
+EDA_FIELDS = ("mileage_original", "mileage_description", "mileage_status", "mileage_for_analysis",
+              "mileage_estimated", "mileage_estimate_n", "mileage_estimate_method",
+              "new_car_reference_price", "new_car_reference_date", "new_car_reference_url", "new_car_reference_trim")
+ML_FIELDS = (*SCHEMA, *EDA_FIELDS, "snapshot_id", "observation_id", "group_id", "first_seen_at",
              "car_age", "mileage_per_year", "mileage_missing", "engine_capacity_status",
              "source_file", "source_row", "response_file", "quality_flags")
 EXCLUDED_FIELDS = (*ML_FIELDS, "reasons", "validation_errors")
 POLICY = {"condition": "used", "min_seats": 4, "max_seats": 9,
           "deduplication": "latest_eligible_observation_per_source_listing",
           "timezone": "UTC+07:00", "low_mileage_min_age": 2,
-          "low_mileage_below_km": 1000}
+          "low_mileage_below_km": 1000, "mileage_high_annual_review_km": 100000,
+          "mileage_high_young_review_km": 500000, "mileage_estimate_min_group": 10,
+          "new_car_reference_max_age_days": 30, "price_low_review_vnd": 50000000}
 
 
 def canonical_json(value):
@@ -88,7 +99,9 @@ def implementation_hash():
              "car_crawler/parsers/common.py", "car_crawler/core/response.py",
              "car_crawler/utils/text.py", "car_crawler/utils/url.py")
     names += ("car_data/raw_snapshots.py", "car_crawler/parsers/description.py", "car_crawler/pipelines/description.py",
-              "car_crawler/parsers/oto_parser.py", "car_crawler/parsers/chotot_parser.py")
+              "car_crawler/parsers/oto_parser.py", "car_crawler/parsers/chotot_parser.py",
+              "car_crawler/pipelines/price.py", "car_crawler/utils/quantity.py",
+              "car_data/eda_cleaning.py", "car_data/reference/new_car_specs.csv")
     # Git can change LF/CRLF on Windows without changing Python's source semantics.
     return fingerprint({name: hashlib.sha256((root / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
                         for name in names})
@@ -223,9 +236,19 @@ def normalized_record(raw, provenance, reasons, details):
             item[key] = str(raw[key]) if raw.get(key) is not None else None
         reasons.append("normalization_error")
     item.update(provenance)
+    item["quality_flags"].extend(item.get("_price_flags", []))
+    if item.get("_price_requires_review"):
+        reasons.append("price_needs_review")
+    if item.get("price") is not None and 0 < item["price"] < POLICY["price_low_review_vnd"]:
+        item["quality_flags"].append("price_low_review")
     for event in item.get("_description_audit", []):
         action = "filled" if event["action"] == "filled_zero" else event["action"]
         item["quality_flags"].append(f'description_{action}_{event["field"]}')
+    supplied = raw.get("mileage") if raw.get("mileage") is not None else raw.get("mileage_raw")
+    item["mileage_original"] = quantity(supplied, "mileage")
+    mileage_claims = [event.get("description_value") for event in item.get("_description_audit", [])
+                      if event.get("field") == "mileage" and isinstance(event.get("description_value"), int)]
+    item["mileage_description"] = mileage_claims[0] if len(set(mileage_claims)) == 1 else None
     item["observation_id"] = fingerprint([item["snapshot_id"], item.get("source"), str(item.get("listing_id")),
                                            item["source_file"], item["source_row"]])
     item["group_id"] = fingerprint([item.get("source"), str(item.get("listing_id"))]) if item.get("listing_id") else None
@@ -243,6 +266,14 @@ def normalized_record(raw, provenance, reasons, details):
             if (item["car_age"] >= POLICY["low_mileage_min_age"] and item.get("mileage") is not None
                     and item["mileage"] < POLICY["low_mileage_below_km"]):
                 item["quality_flags"].append("older_vehicle_low_mileage")
+    item["mileage_status"] = assess_mileage(item)
+    if item["mileage_status"] == "zero_unverified":
+        item["quality_flags"].append("mileage_zero_unverified")
+    if item["mileage_status"] in ("high_annual_review", "high_young_review"):
+        item["quality_flags"].append("mileage_high_review")
+    if item.get("engine_capacity_l") is not None and not 0.5 <= item["engine_capacity_l"] <= 8:
+        item["quality_flags"].append("engine_capacity_review")
+    item["mileage_for_analysis"] = item.get("mileage") if item["mileage_status"] in ("observed", "observed_young") else None
     item["reasons"] = list(dict.fromkeys(reasons))
     item["validation_errors"] = details
     return item, observed
@@ -269,27 +300,41 @@ def verify_dataset(folder, *, raw_archives_only=False):
         expected = manifest.get("artifacts", {}).get(name)
         if not expected or sha256_file(folder / name) != expected:
             raise ValueError(f"Dataset artifact hash mismatch: {name}")
-    if "description_audit.csv" in manifest.get("artifacts", {}):
-        if sha256_file(folder / "description_audit.csv") != manifest["artifacts"]["description_audit.csv"]:
-            raise ValueError("Dataset artifact hash mismatch: description_audit.csv")
+    for name in ("description_audit.csv", "price_audit.csv", "new_car_specs.csv"):
+        if name in manifest.get("artifacts", {}):
+            if sha256_file(folder / name) != manifest["artifacts"][name]:
+                raise ValueError(f"Dataset artifact hash mismatch: {name}")
     resolved_folder = folder.resolve()
-    for source in manifest["inputs"]:
-        if raw_archives_only and not (source["path"].startswith("raw/") and source["path"].endswith(".csv")):
-            continue
-        if source.get("archived_path"):
-            archive = (resolved_folder / source["archived_path"]).resolve()
-            archive.relative_to(resolved_folder)
-            if sha256_file(archive) != source["sha256"]:
-                raise ValueError(f"Archived input hash mismatch: {source['path']}")
+    def archived_inputs():
+        for source in manifest["inputs"]:
+            if raw_archives_only and not (source["path"].startswith("raw/") and source["path"].endswith(".csv")):
+                continue
+            if source.get("archived_path"):
+                yield source
+
+    def check_archive(source):
+        archive = (resolved_folder / source["archived_path"]).resolve()
+        archive.relative_to(resolved_folder)
+        if sha256_file(archive) != source["sha256"]:
+            raise ValueError(f"Archived input hash mismatch: {source['path']}")
+
+    # Limit outstanding work so large crawls do not allocate a future per input.
+    sources = iter(archived_inputs())
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        while batch := list(islice(sources, 256)):
+            list(pool.map(check_archive, batch))
     return manifest
 
 
 def prepare_data(data_dir=Path("data"), run_ids=None):
+    logger = logging.getLogger(__name__)
     reader = RawReader(data_dir)
     observations, first_seen = [], {}
     for raw, provenance, reasons, details in reader.records(run_ids):
         item, observed = normalized_record(raw, provenance, reasons, details)
         observations.append((item, observed))
+        if len(observations) % 5000 == 0:
+            logger.info("Prepared %s raw observations", len(observations))
         if observed and item["group_id"]:
             key = item["group_id"]
             first = observed_time(item["first_seen_at"]) if item.get("first_seen_at") else observed
@@ -307,7 +352,12 @@ def prepare_data(data_dir=Path("data"), run_ids=None):
                 selected[item["group_id"]] = item
     accepted = sorted(selected.values(), key=lambda item: (item["source"], item["listing_id"]))
     excluded = sorted((item for item, _ in observations if item["reasons"]), key=lambda item: item["observation_id"])
+    add_mileage_estimates(accepted)
+    references = load_references()
+    for item in accepted:
+        add_reference(item, references)
     sources = sorted(reader.inputs.values(), key=lambda item: item["path"])
+    logger.info("Normalized %s observations; checking %s inputs", len(observations), len(sources))
     # Refuse to publish a dataset assembled while a crawler rewrote its raw exports.
     for source in sources:
         if sha256_file(reader.root / source["path"]) != source["sha256"]:
@@ -330,12 +380,14 @@ def prepare_data(data_dir=Path("data"), run_ids=None):
     with tempfile.TemporaryDirectory(prefix=".building-", dir=output_root) as temporary:
         staging = Path(temporary)
         # Crawler exports can grow on resume. Freeze exactly the inputs used by this version.
-        for source in sources:
+        for archive_index, source in enumerate(sources, start=1):
             archive = staging / source["archived_path"]
             archive.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(reader.root / source["path"], archive)
             if sha256_file(archive) != source["sha256"]:
                 raise ValueError(f"Input changed while archiving: {source['path']}; retry after crawling finishes")
+            if archive_index % 2000 == 0:
+                logger.info("Archived and verified %s/%s inputs", archive_index, len(sources))
         atomic_csv(staging / "observations.csv", ML_FIELDS, accepted)
         atomic_csv(staging / "excluded.csv", EXCLUDED_FIELDS, excluded)
         audit = ({"observation_id": item["observation_id"], "source": item.get("source"),
@@ -343,11 +395,18 @@ def prepare_data(data_dir=Path("data"), run_ids=None):
                   "response_file": item.get("response_file"), **event}
                  for item, _ in observations for event in item.get("_description_audit", []))
         atomic_csv(staging / "description_audit.csv", AUDIT_FIELDS, audit)
+        price_audit = ({"observation_id": item["observation_id"], "source": item.get("source"),
+                        "listing_id": item.get("listing_id"), "source_file": item.get("source_file"),
+                        "response_file": item.get("response_file"), **event}
+                       for item, _ in observations for event in item.get("_price_audit", []))
+        atomic_csv(staging / "price_audit.csv", PRICE_AUDIT_FIELDS, price_audit)
+        shutil.copyfile(REFERENCE_PATH, staging / "new_car_specs.csv")
         manifest = {**recipe, "dataset_id": dataset_id, "fingerprint": digest, "git_commit": git_commit(),
                     "input_observations": len(observations), "accepted": len(accepted), "excluded": len(excluded),
                     "snapshot_ids": sorted({item["snapshot_id"] for item, _ in observations}),
-                    "artifacts": {name: sha256_file(staging / name) for name in ("observations.csv", "excluded.csv", "description_audit.csv")}}
+                    "artifacts": {name: sha256_file(staging / name) for name in ("observations.csv", "excluded.csv", "description_audit.csv", "price_audit.csv", "new_car_specs.csv")}}
         write_json(staging / "manifest.json", manifest)
+        logger.info("Verifying completed dataset: %s accepted, %s excluded", len(accepted), len(excluded))
         from car_data.quality import write_quality
         write_quality(staging)
         staging.rename(destination)
