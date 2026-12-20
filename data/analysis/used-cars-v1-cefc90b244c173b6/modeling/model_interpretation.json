@@ -1,0 +1,128 @@
+{
+  "sample_size": 2000,
+  "permutation_importance": [
+    {
+      "feature": "age_mileage",
+      "mae_increase_million_vnd": 232.6290775819184
+    },
+    {
+      "feature": "brand_model",
+      "mae_increase_million_vnd": 347.5181193409688
+    },
+    {
+      "feature": "fuel",
+      "mae_increase_million_vnd": 15.935968073075278
+    },
+    {
+      "feature": "transmission",
+      "mae_increase_million_vnd": 46.915374847938686
+    },
+    {
+      "feature": "body_type",
+      "mae_increase_million_vnd": 58.79106525115372
+    },
+    {
+      "feature": "origin",
+      "mae_increase_million_vnd": 36.06593196057096
+    }
+  ],
+  "partial_dependence": {
+    "car_age": [
+      {
+        "value": 1.0,
+        "mean_prediction_vnd": 942615594.9970773
+      },
+      {
+        "value": 2.0,
+        "mean_prediction_vnd": 955715292.1836956
+      },
+      {
+        "value": 3.0,
+        "mean_prediction_vnd": 950828243.0365788
+      },
+      {
+        "value": 4.0,
+        "mean_prediction_vnd": 899944984.2220001
+      },
+      {
+        "value": 5.0,
+        "mean_prediction_vnd": 847249566.1380653
+      },
+      {
+        "value": 6.0,
+        "mean_prediction_vnd": 807110623.7201889
+      },
+      {
+        "value": 7.0,
+        "mean_prediction_vnd": 724847859.43179
+      },
+      {
+        "value": 9.0,
+        "mean_prediction_vnd": 578849583.8730013
+      },
+      {
+        "value": 10.0,
+        "mean_prediction_vnd": 521344618.8236734
+      },
+      {
+        "value": 13.0,
+        "mean_prediction_vnd": 371109596.7272639
+      },
+      {
+        "value": 18.0,
+        "mean_prediction_vnd": 215138778.04769754
+      }
+    ],
+    "mileage_for_analysis": [
+      {
+        "value": 8290.000000000004,
+        "mean_prediction_vnd": 775182996.1715829
+      },
+      {
+        "value": 17000.0,
+        "mean_prediction_vnd": 776971220.7129663
+      },
+      {
+        "value": 28000.0,
+        "mean_prediction_vnd": 776231967.6992824
+      },
+      {
+        "value": 38000.0,
+        "mean_prediction_vnd": 769593490.7920271
+      },
+      {
+        "value": 49000.0,
+        "mean_prediction_vnd": 743589294.1556017
+      },
+      {
+        "value": 59000.0,
+        "mean_prediction_vnd": 711256779.4176021
+      },
+      {
+        "value": 70000.0,
+        "mean_prediction_vnd": 686187150.8572391
+      },
+      {
+        "value": 80000.0,
+        "mean_prediction_vnd": 680645331.5336229
+      },
+      {
+        "value": 90000.0,
+        "mean_prediction_vnd": 670400144.2297702
+      },
+      {
+        "value": 100000.0,
+        "mean_prediction_vnd": 656469340.1775
+      },
+      {
+        "value": 120000.0,
+        "mean_prediction_vnd": 654794054.7572232
+      },
+      {
+        "value": 160000.0,
+        "mean_prediction_vnd": 635355374.710795
+      }
+    ]
+  },
+  "note": "Model-dependent associations, not causal effects. Correlated features may distort importance and PDP."
+}

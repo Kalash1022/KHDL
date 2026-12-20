@@ -1,0 +1,244 @@
+{
+  "dataset_id": "used-cars-v1-cefc90b244c173b6",
+  "dataset_sha256": "8485e7f57efce5b7163676631ad3347f2fc27cc8f69c1f578a38d1b170a65044",
+  "original_split_sha256": "1a7121e15757af69ea681e9cf9835f3656b5202301940b30455372a37b90b572",
+  "original_results_sha256": "be97273da2c6c795e595f4e74da6eee9259b47ada9cfaa731289d5683a02c5f2",
+  "code_sha256": "7edba0edfacf363015f5b5c1a4d8bf903538ffe7918402ff9e8b0e7022c230c8",
+  "python": "3.11.9",
+  "versions": {
+    "pandas": "3.1.2",
+    "numpy": "2.4.6",
+    "statsmodels": "0.15.0",
+    "scikit_learn": "1.9.1"
+  },
+  "train_rows_all": 38907,
+  "ols_rows": 31666,
+  "description_age_scope": "All original train rows; each age has >=30 listings; ages 0–25.",
+  "ols_main": {
+    "beta_age": -0.07720299172477614,
+    "association_pct": -7.429807529718957,
+    "confidence_interval_pct": [
+      -7.603176249886401,
+      -7.256113509266138
+    ],
+    "r2": 0.7700535763893714,
+    "drop_age_and_mileage_r2": 0.16627733176326098,
+    "drop_groups": [
+      {
+        "feature": "age",
+        "delta_r2": 0.12975282809526434
+      },
+      {
+        "feature": "mileage",
+        "delta_r2": 0.00033652788330340577
+      },
+      {
+        "feature": "brand",
+        "delta_r2": 0.20688767800809682
+      },
+      {
+        "feature": "fuel",
+        "delta_r2": 0.009401659678257013
+      },
+      {
+        "feature": "transmission",
+        "delta_r2": 0.017916130935968
+      },
+      {
+        "feature": "body_type",
+        "delta_r2": 0.03688955738861088
+      },
+      {
+        "feature": "origin",
+        "delta_r2": 0.013718291192380438
+      }
+    ],
+    "brand_slopes": [
+      {
+        "brand": "Toyota",
+        "n": 6559,
+        "beta": -0.0509545659240769,
+        "association_pct": -4.967815345348427,
+        "confidence_interval_pct": [
+          -5.1990880532253545,
+          -4.735978433348244
+        ]
+      },
+      {
+        "brand": "Ford",
+        "n": 3285,
+        "beta": -0.08375654088674772,
+        "association_pct": -8.034487273593763,
+        "confidence_interval_pct": [
+          -8.816428303760006,
+          -7.245840739757467
+        ]
+      },
+      {
+        "brand": "Hyundai",
+        "n": 3130,
+        "beta": -0.07659668051689004,
+        "association_pct": -7.373664166052644,
+        "confidence_interval_pct": [
+          -7.717198822016839,
+          -7.028850657925945
+        ]
+      },
+      {
+        "brand": "Mercedes Benz",
+        "n": 3092,
+        "beta": -0.13732306127472704,
+        "association_pct": -12.831142818241826,
+        "confidence_interval_pct": [
+          -13.1872639935931,
+          -12.473560770933643
+        ]
+      },
+      {
+        "brand": "Kia",
+        "n": 3036,
+        "beta": -0.08945173686699405,
+        "association_pct": -8.556760256826351,
+        "confidence_interval_pct": [
+          -8.879162860176171,
+          -8.233216932628157
+        ]
+      }
+    ]
+  },
+  "nonlinearity": {
+    "rows": 31499,
+    "age_range": [
+      0,
+      25
+    ],
+    "knots": [
+      5,
+      15
+    ],
+    "fold_grouping": "original candidate groups plus 33 strong-evidence reviewed pairs",
+    "linear_r2_in_sample": 0.7674786708249636,
+    "piecewise_r2_in_sample": 0.7718701432570947,
+    "piecewise_slopes": [
+      {
+        "age_interval": "0–5",
+        "beta": -0.027442129283473334,
+        "association_pct": -2.706901486245626,
+        "confidence_interval_pct": [
+          -3.19013893835331,
+          -2.221251899335159
+        ]
+      },
+      {
+        "age_interval": "5–15",
+        "beta": -0.08825320155455404,
+        "association_pct": -8.447096600155266,
+        "confidence_interval_pct": [
+          -8.642464425652937,
+          -8.251310981128036
+        ]
+      },
+      {
+        "age_interval": "15–25",
+        "beta": -0.0905153655273783,
+        "association_pct": -8.65397020060992,
+        "confidence_interval_pct": [
+          -9.211549844534115,
+          -8.09296616670235
+        ]
+      }
+    ],
+    "group_cross_validation": {
+      "folds": [
+        {
+          "fold": 1,
+          "train_n": 25199,
+          "validation_n": 6300,
+          "linear_mae_log": 0.2835733513983029,
+          "linear_rmse_log": 0.40777522697103724,
+          "piecewise_mae_log": 0.2821248773165588,
+          "piecewise_rmse_log": 0.4046525012312947
+        },
+        {
+          "fold": 2,
+          "train_n": 25199,
+          "validation_n": 6300,
+          "linear_mae_log": 0.28589632003206944,
+          "linear_rmse_log": 0.4066609408321748,
+          "piecewise_mae_log": 0.2833674454539626,
+          "piecewise_rmse_log": 0.40226554599600706
+        },
+        {
+          "fold": 3,
+          "train_n": 25199,
+          "validation_n": 6300,
+          "linear_mae_log": 0.28177456946390267,
+          "linear_rmse_log": 0.4008988321480982,
+          "piecewise_mae_log": 0.27914236360859035,
+          "piecewise_rmse_log": 0.3964085867558848
+        },
+        {
+          "fold": 4,
+          "train_n": 25199,
+          "validation_n": 6300,
+          "linear_mae_log": 0.29144462757145806,
+          "linear_rmse_log": 0.4201883887270248,
+          "piecewise_mae_log": 0.28862173119345463,
+          "piecewise_rmse_log": 0.4166471138016101
+        },
+        {
+          "fold": 5,
+          "train_n": 25200,
+          "validation_n": 6299,
+          "linear_mae_log": 0.2863379637178499,
+          "linear_rmse_log": 0.417779401318605,
+          "piecewise_mae_log": 0.2838785978717049,
+          "piecewise_rmse_log": 0.4141088848996208
+        }
+      ],
+      "mean_linear_mae_log": 0.28580536643671667,
+      "mean_piecewise_mae_log": 0.28342700308885427,
+      "mean_linear_rmse_log": 0.41066055799938794,
+      "mean_piecewise_rmse_log": 0.4068165265368835
+    },
+    "note": "Exploratory; knots chosen after viewing data. Same rows/controls/folds; metrics are on log prices, not VND. Original test was not used for this comparison."
+  },
+  "model_importance": {
+    "selected_model": "hist_gradient_boosting",
+    "test_sample_size": 2000,
+    "permutation_repeats": 3,
+    "permutation_importance": [
+      {
+        "feature": "age_mileage",
+        "mae_increase_million_vnd": 232.6290775819184
+      },
+      {
+        "feature": "brand_model",
+        "mae_increase_million_vnd": 347.5181193409688
+      },
+      {
+        "feature": "fuel",
+        "mae_increase_million_vnd": 15.935968073075278
+      },
+      {
+        "feature": "transmission",
+        "mae_increase_million_vnd": 46.915374847938686
+      },
+      {
+        "feature": "body_type",
+        "mae_increase_million_vnd": 58.79106525115372
+      },
+      {
+        "feature": "origin",
+        "mae_increase_million_vnd": 36.06593196057096
+      }
+    ]
+  },
+  "limitations": [
+    "Cross-sectional asking prices, not vehicle depreciation or causal effects.",
+    "Original train data and variable choices were already analyzed; knots are exploratory.",
+    "Brands, models, age and mileage are correlated; permutation and OLS drop groups have different definitions and scales.",
+    "OLS HC3 addresses heteroscedasticity, not repeated vehicles or sample-selection bias.",
+    "Unmatched duplicates can remain; reviewed links for fold grouping were selected after examining the old split."
+  ]
+}

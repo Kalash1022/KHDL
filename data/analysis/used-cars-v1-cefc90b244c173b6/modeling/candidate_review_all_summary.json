@@ -1,0 +1,18 @@
+{
+  "dataset_id": "used-cars-v1-cefc90b244c173b6",
+  "observations_sha256": "8485e7f57efce5b7163676631ad3347f2fc27cc8f69c1f578a38d1b170a65044",
+  "raw_sha256": "27ad5e5a76c609d3ace8ecfa5eba7a3deff1283739daf602c470cb97e4d1fe1c",
+  "model_eligible_rows": 48664,
+  "candidate_groups": 220,
+  "candidate_rows": 578,
+  "candidate_pairs": 707,
+  "pair_classification": {
+    "mo_ta_tuong_dong_cao_can_xac_minh": 233,
+    "chua_du_bang_chung_tu_mo_ta": 356,
+    "mo_ta_co_doan_tuong_dong_can_xem": 118
+  },
+  "pairs_with_cautions": 186,
+  "rows_without_description": 7,
+  "previous_sample_groups": 50,
+  "previous_pairs_found": 39
+}

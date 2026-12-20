@@ -1,6 +1,6 @@
 # Car Data Lab — Đồ án Khoa học dữ liệu
 
-Đồ án môn **Khoa học dữ liệu** của Nhóm 16, HUST: thu thập tin rao ô tô, chuẩn hóa, kiểm tra chất lượng và khám phá dữ liệu bằng dashboard tiếng Việt. Dự án dùng Python, Requests, Beautiful Soup, SQLite, NumPy, Matplotlib và HTML/CSS/JavaScript; không chứa mô hình dự đoán giá.
+Đồ án môn **Khoa học dữ liệu** của Nhóm 16, HUST: thu thập tin rao ô tô, chuẩn hóa, kiểm tra chất lượng, khám phá dữ liệu và thử nghiệm mô hình dự đoán giá rao bằng dashboard tiếng Việt. Giá dự đoán chỉ dùng tham khảo và không phải giá giao dịch.
 
 ## Chạy sau khi clone
 
@@ -133,7 +133,11 @@ Nếu sau này dùng cho một bài toán học máy, phải chia tập rồi m�
 
 ## 7. Giao diện trực quan Car Data Lab
 
-Dashboard có năm trang: **Tổng quan**, **Khám phá dữ liệu**, **Phân tích EDA**, **Chất lượng dữ liệu** và **Thu thập dữ liệu**. Giao diện dùng dữ liệu thật từ các thư mục `data/datasets/`, không cần cài thêm thư viện frontend.
+Dashboard có sáu trang: **Tổng quan**, **Khám phá dữ liệu**, **Phân tích EDA**, **Chất lượng dữ liệu**, **Mô hình và kết quả** và **Thu thập dữ liệu**. Giao diện dùng dữ liệu thật từ các thư mục `data/datasets/`, không cần cài thêm thư viện frontend.
+
+Trong **Mô hình và kết quả**, chọn dataset có báo cáo để xem RQ1 mở rộng, các khoảng tin cậy và kiểm tra độ nhạy với tin nghi trùng. Phần so sánh trên cùng tập test gốc và phần chia tập lại được trình bày riêng; chức năng ước lượng vẫn dùng mô hình gốc. Báo cáo bổ sung chỉ được hiển thị nếu thông tin dataset, tập chia và các tệp liên quan khớp với kết quả gốc. Biểu đồ của mô hình có nút phóng to, thu nhỏ và mở rộng.
+
+Phần RQ2 bổ sung phân tích sai số theo giá, tuổi, hãng, nguồn và kilomet, kèm sàng lọc tiêu đề nghi giá thuê/trả trước; các cờ cần kiểm tra thủ công. Xem [báo cáo RQ2](reports/BAO_CAO_RQ2.md). Có thể tạo lại báo cáo từ các dự đoán gốc bằng `python -m car_data rq2-review --dataset-id <dataset_id>`; lệnh kiểm tra dữ liệu, mô hình và dự đoán trước khi phân tích, không huấn luyện lại.
 
 Chạy từ thư mục dự án:
 
@@ -214,3 +218,35 @@ EXPORT_MANIFEST.json  # Nguồn và hash các file đã sao chép
 ```
 
 Môi trường `.venv`, model, experiments, báo cáo BTL và lịch sử Git của dự án ML không được sao chép. Các lần crawl/xử lý tại D:\DATA chỉ ghi trong bản này, trừ khi bạn chủ động truyền `--data-dir` sang thư mục khác.
+
+## Phân tích giá rao và mô hình
+
+Cài các thư viện trong `requirements.txt`, rồi dùng dataset đã xử lý; không cần crawl lại. Chạy từ thư mục dự án:
+
+```powershell
+& '.\.venv\Scripts\python.exe' -m car_data model-analysis --dataset-id used-cars-v1-cefc90b244c173b6 --device cuda
+& '.\.venv\Scripts\python.exe' -m car_data model-review --dataset-id used-cars-v1-cefc90b244c173b6
+& '.\.venv\Scripts\python.exe' -m car_data rq1-review --dataset-id used-cars-v1-cefc90b244c173b6
+& '.\.venv\Scripts\python.exe' -m car_data dashboard
+```
+
+Nếu máy không có GPU NVIDIA tương thích, thay `--device cuda` bằng `--device cpu`. CUDA chỉ áp dụng cho XGBoost; Ridge và HistGradientBoosting chạy CPU. XGBoost có thể cần driver NVIDIA phù hợp. Mô hình được chọn bằng MAE trung bình trên 5 fold, không nhất thiết là mô hình dùng GPU.
+
+Pipeline kiểm tra hash của `observations.csv`, tách train/test với seed cố định, nhóm bảo thủ một số tin nghi trùng giữa nguồn, xử lý thiếu trong từng fold, so sánh baseline/Ridge/HistGradientBoosting/XGBoost, và đánh giá mô hình được chọn trên test. Kiểm tra nhạy cảm loại giá cực trị từ train và phép chia thời gian là phân tích thăm dò bổ sung, không dùng chọn lại mô hình. Các nhóm nghi trùng không chứng minh cùng một xe.
+
+Mở `http://127.0.0.1:8501/#model` để xem kết quả và form ước lượng. File xuất nằm tại `data/analysis/<dataset_id>/modeling/`: `results.json`, `review_metrics.json`, `split.json`, mô hình `model.joblib`, các biểu đồ và mẫu `candidate_review_random.csv`. Mẫu nghi trùng **cần kiểm tra thủ công**, chưa phải nhãn xác minh. Chỉ nạp mô hình do dự án tạo hoặc từ nguồn tin cậy.
+
+```powershell
+& '.\.venv\Scripts\python.exe' -m car_data rq1 --dataset-id used-cars-v1-cefc90b244c173b6
+& '.\.venv\Scripts\python.exe' -m car_data rq2 --dataset-id used-cars-v1-cefc90b244c173b6
+```
+
+Hai lệnh `rq1` và `rq2` đọc kết quả đã tạo; muốn huấn luyện lại chạy `model-analysis`. Lệnh `rq1-review` tính phần kiểm tra thăm dò dạng đường tuổi, khoảng tin cậy theo hãng và ghi kết quả tại `data/analysis/<dataset_id>/rq1_extended/`. Xem `reports/BAO_CAO_RQ1.md` và `reports/BAO_CAO_PHAN_TICH_MO_HINH.md`; notebook đọc kết quả là `notebooks/02_Price_Analysis_Modeling.ipynb`. Mức chênh giá theo tuổi là mối liên hệ trong mẫu, không phải khấu hao nhân quả; giá ước lượng không được dùng làm giá giao dịch hay quyết định mua bán.
+
+Để chạy thí nghiệm cách ly các cặp tin có bằng chứng nghi trùng mạnh và so sánh trên cùng test cũ cùng một tập chia mới:
+
+```powershell
+& '.\.venv\Scripts\python.exe' -m car_data duplicate-sensitivity --dataset-id used-cars-v1-cefc90b244c173b6 --device cuda
+```
+
+Mỗi lần chạy có thư mục riêng dưới `data/analysis/<dataset_id>/duplicate_group_sensitivity/`; không thay thế dataset, mô hình hay kết quả cũ của dashboard. Các cặp được rà soát sau khi biết tập chia cũ nên đây là phân tích thăm dò; xem `reports/BAO_CAO_SO_SANH_TACH_TRUNG.md`.

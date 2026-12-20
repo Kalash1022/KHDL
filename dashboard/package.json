@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Vietnamese data science dashboard with local crawling and versioned car listing datasets",
   "scripts": {
-    "test": "node --test tests/data-utils.test.mjs tests/data-loader.test.mjs tests/chart-interactions.test.mjs",
-    "check": "node --check dist/bootstrap.js && node --check dist/app.js && node --check dist/charts.js && node --check dist/chart-interactions.js && node --check dist/data-utils.js && node --check dist/data-loader.js && node --check dist/crawler-ui.js"
+    "test": "node --test tests/data-utils.test.mjs tests/data-loader.test.mjs tests/chart-interactions.test.mjs tests/model-ui.test.mjs",
+    "check": "node --check dist/bootstrap.js && node --check dist/app.js && node --check dist/charts.js && node --check dist/chart-interactions.js && node --check dist/data-utils.js && node --check dist/data-loader.js && node --check dist/crawler-ui.js && node --check dist/model-ui.js"
   }
 }

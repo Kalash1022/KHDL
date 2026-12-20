@@ -1,0 +1,78 @@
+{
+  "n": 31666,
+  "beta_age": -0.07720299172477618,
+  "confidence_interval_beta": [
+    -0.07907758293005729,
+    -0.07532840051949508
+  ],
+  "association_pct_per_year": -7.429807529718957,
+  "confidence_interval_pct": [
+    -7.603176249886401,
+    -7.256113509266138
+  ],
+  "r2": 0.7700535763893714,
+  "standard_errors": "HC3",
+  "brand_slopes": [
+    {
+      "brand": "Toyota",
+      "n": 6559,
+      "slope": -0.050954565924076434,
+      "association_pct": -4.967815345348381
+    },
+    {
+      "brand": "Ford",
+      "n": 3285,
+      "slope": -0.08375654088674978,
+      "association_pct": -8.03448727359395
+    },
+    {
+      "brand": "Hyundai",
+      "n": 3130,
+      "slope": -0.07659668051689295,
+      "association_pct": -7.373664166052918
+    },
+    {
+      "brand": "Mercedes Benz",
+      "n": 3092,
+      "slope": -0.13732306127473137,
+      "association_pct": -12.831142818242203
+    },
+    {
+      "brand": "Kia",
+      "n": 3036,
+      "slope": -0.08945173686699448,
+      "association_pct": -8.55676025682639
+    }
+  ],
+  "drop_group_r2": [
+    {
+      "feature": "age",
+      "delta_r2": 0.12975282809526434
+    },
+    {
+      "feature": "mileage",
+      "delta_r2": 0.00033652788330340577
+    },
+    {
+      "feature": "brand",
+      "delta_r2": 0.20688767800809682
+    },
+    {
+      "feature": "fuel",
+      "delta_r2": 0.009401659678257013
+    },
+    {
+      "feature": "transmission",
+      "delta_r2": 0.017916130935968
+    },
+    {
+      "feature": "body_type",
+      "delta_r2": 0.03688955738861088
+    },
+    {
+      "feature": "origin",
+      "delta_r2": 0.013718291192380438
+    }
+  ],
+  "interpretation": "Conditional association in asking prices, not causal depreciation; complete-mileage training observations only."
+}

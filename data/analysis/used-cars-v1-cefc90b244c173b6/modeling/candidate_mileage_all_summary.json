@@ -1,0 +1,20 @@
+{
+  "dataset_id": "used-cars-v1-cefc90b244c173b6",
+  "observations_sha256": "8485e7f57efce5b7163676631ad3347f2fc27cc8f69c1f578a38d1b170a65044",
+  "rows_total": 48664,
+  "rows_comparable": 40916,
+  "rows_not_comparable": 7748,
+  "pairs": 24847,
+  "match_type_counts": {
+    "same_mileage_rounded_1000": 16462,
+    "near_mileage": 7035,
+    "same_mileage_nonrounded": 1350
+  },
+  "same_source_pairs": 16623,
+  "cross_source_pairs": 8224,
+  "rows_in_pairs": 17982,
+  "pairs_in_original_candidate_group": 707,
+  "pairs_crossing_train_test": 7737,
+  "method": "Same normalized brand/model/year/location; positive mileage equal or within both 1,000 km and 3% of smaller reading; all sources; no price filter.",
+  "limitation": "Every result is an unconfirmed candidate. Common rounded or placeholder odometers, model/location collisions, listing errors and mileage changes create false matches; missing or conflicting fields can hide duplicates."
+}
