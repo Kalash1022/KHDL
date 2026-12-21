@@ -45,6 +45,16 @@ def main(argv=None):
     rq2_review = commands.add_parser("rq2-review", help="Analyze saved prediction errors without retraining")
     rq2_review.add_argument("--data-dir", type=Path, default=Path("data"))
     rq2_review.add_argument("--dataset-id", required=True)
+    alternatives = commands.add_parser("fit-alternatives", help="Fit Ridge and XGBoost on the original training split")
+    alternatives.add_argument("--data-dir", type=Path, default=Path("data"))
+    alternatives.add_argument("--dataset-id", required=True)
+    alternatives.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    price_policy = commands.add_parser("price-policy-preview", help="Preview reviewed price decisions without changing a dataset")
+    price_policy.add_argument("--data-dir", type=Path, default=Path("data"))
+    price_policy.add_argument("--dataset-id", required=True)
+    price_apply = commands.add_parser("price-policy-apply", help="Create an immutable filtered CSV from reviewed price decisions")
+    price_apply.add_argument("--data-dir", type=Path, default=Path("data"))
+    price_apply.add_argument("--dataset-id", required=True)
     compact = commands.add_parser("compact-raw", help="Consolidate raw CSVs after preparing and verifying all inputs")
     compact.add_argument("--data-dir", type=Path, default=Path("data"))
     compact.add_argument("--dataset-id", required=True)
@@ -70,6 +80,18 @@ def main(argv=None):
             from car_data.rq2_review import run_rq2_review
             path, result = run_rq2_review(args.data_dir, args.dataset_id)
             print(json.dumps({"output_dir": str(path), "results": result}, ensure_ascii=False, indent=2), flush=True)
+            return 0
+        if args.command == "fit-alternatives":
+            from car_data.alternative_models import fit_alternatives
+            print(json.dumps(fit_alternatives(args.data_dir, args.dataset_id, args.device), ensure_ascii=False, indent=2), flush=True)
+            return 0
+        if args.command == "price-policy-preview":
+            from car_data.price_policy import preview_price_policy
+            print(json.dumps(preview_price_policy(args.data_dir, args.dataset_id), ensure_ascii=False, indent=2), flush=True)
+            return 0
+        if args.command == "price-policy-apply":
+            from car_data.price_policy import apply_price_policy
+            print(json.dumps(apply_price_policy(args.data_dir, args.dataset_id), ensure_ascii=False, indent=2), flush=True)
             return 0
         if args.command == "model-analysis":
             from car_data.modeling import run_analysis

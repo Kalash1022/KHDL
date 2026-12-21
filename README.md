@@ -139,6 +139,8 @@ Trong **Mô hình và kết quả**, chọn dataset có báo cáo để xem RQ1 
 
 Phần RQ2 bổ sung phân tích sai số theo giá, tuổi, hãng, nguồn và kilomet, kèm sàng lọc tiêu đề nghi giá thuê/trả trước; các cờ cần kiểm tra thủ công. Xem [báo cáo RQ2](reports/BAO_CAO_RQ2.md). Có thể tạo lại báo cáo từ các dự đoán gốc bằng `python -m car_data rq2-review --dataset-id <dataset_id>`; lệnh kiểm tra dữ liệu, mô hình và dự đoán trước khi phân tích, không huấn luyện lại.
 
+Form ước lượng cho phép chọn mô hình được chọn ban đầu hoặc Ridge và XGBoost nếu hai mô hình này đã được huấn luyện lại cho đúng dataset. Có thể tạo lại bằng `python -m car_data fit-alternatives --dataset-id <dataset_id> --device cuda` (hoặc `--device cpu`). Lệnh dùng đúng tập train, cấu hình và phiên bản thư viện gốc; không đánh giá lại trên test hay thay thế mô hình gốc. XGBoost lưu với thiết bị dự đoán CPU để có thể dùng trên máy không có GPU. Bảng cross-validation là kết quả so sánh cũ; chỉ mô hình gốc có chỉ số test trong báo cáo.
+
 Chạy từ thư mục dự án:
 
 ```powershell

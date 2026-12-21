@@ -1,0 +1,32 @@
+{
+  "artifacts": {
+    "exclusions.csv": "e31f8c4432391309958193ed5428643f533c1d04378f3b1f2cebb51bf0a114b6",
+    "observations.csv": "5cf03423f45e833544ef163a036fa210cbbd24d77a2e78c81af8cfa189e01ae0"
+  },
+  "candidates_sha256": "905b3c814bb7e71affab9086cb5e283c5fc51ffeffab2f2ffe4db2e01a34db19",
+  "dataset_id": "used-cars-v1-cefc90b244c173b6",
+  "excluded_rows": 57,
+  "exclusion_reasons": {
+    "ambiguous_rental_or_installment": 2,
+    "ambiguous_sale_or_rental": 5,
+    "down_payment_or_debt": 4,
+    "not_a_car_sale": 2,
+    "rental_listing": 17,
+    "sale_price_conflict": 27
+  },
+  "input_rows": 48664,
+  "limitations": [
+    "This view is not a prepared dataset, split, or model.",
+    "Undetermined keyword matches remain and require review.",
+    "Rows are removed only from the exact input observations; no older version is substituted."
+  ],
+  "observations_sha256": "8485e7f57efce5b7163676631ad3347f2fc27cc8f69c1f578a38d1b170a65044",
+  "output_dir": "D:\\DATA\\data\\analysis\\used-cars-v1-cefc90b244c173b6\\price_policy_versions\\price-policy-v1-29aa9dcabe7fe87e",
+  "policy_sha256": "4f8efe8659a45aa82b4c4e316bf8ec947f0ee4a74921e8ba72e8bb07881be76b",
+  "policy_version": 1,
+  "preview_decisions_sha256": "970f9c6c682d271d9c768019115170ce44c49a94e9a28127cf8e654229153d15",
+  "retained_rows": 48607,
+  "review_queue_retained": 6599,
+  "review_sha256": "5a83689a7881efe6ab2b64632a8297623973a613e465d2c6aa5914c51a0df64d",
+  "view_id": "price-policy-v1-29aa9dcabe7fe87e"
+}

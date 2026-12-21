@@ -26,6 +26,15 @@ try{
     form.requestSubmit();
   });
   await browser.waitFor(()=>document.querySelector('#model-prediction')?.innerText.includes('Giá rao ước lượng'),30000);
+  for (const [kind, name] of [['ridge','Ridge'],['xgboost','XGBoost']]) {
+    const options=await browser.evaluate(()=>[...document.querySelector('[name=model_kind]').options].map(o=>o.value));
+    assert.ok(options.includes(kind), `missing model ${kind}`);
+    await browser.evaluate(kind=>{
+      const form=document.querySelector('#model-predict-form');
+      form.elements.model_kind.value=kind;form.requestSubmit();
+    }, kind);
+    await browser.waitFor(`document.querySelector('#model-prediction')?.innerText.includes(${JSON.stringify('('+name+')')})`,30000);
+  }
   assert.deepEqual(browser.events.filter(event=>event.method==='Runtime.exceptionThrown'),[]);
   await browser.screenshot('model-desktop.png');
   await browser.screenshot('model-mobile.png',{width:390,height:844,mobile:true});

@@ -31,6 +31,29 @@ COMPACT_MANIFEST_FIELDS = ("dataset_id", "accepted", "excluded", "input_observat
                            "policy", "ml_schema_version", "pipeline_version", "fingerprint", "artifacts")
 
 
+def _available_alternative_models(result_path, dataset_id, report):
+    """Only expose fixed-name models tied to the original training artifacts."""
+    meta = report.get("metadata", {})
+    folder = result_path.parent.parent / "alternative_models"
+    available = {}
+    for kind in ("ridge", "xgboost"):
+        try:
+            info = json.loads((folder / f"{kind}.json").read_text(encoding="utf-8"))
+            path = folder / f"{kind}.joblib"
+            split = result_path.with_name("split.json")
+            if (info["dataset_id"] == dataset_id and info["model_kind"] == kind
+                    and info["dataset_sha256"] == meta["dataset_observations_sha256"]
+                    and info["split_sha256"] == meta["split_sha256"] == sha256_file(split)
+                    and info["original_results_sha256"] == sha256_file(result_path)
+                    and info["original_code_sha256"] == meta["code_sha256"]
+                    and info["train_rows"] == meta["train"]
+                    and info["model_sha256"] == sha256_file(path)):
+                available[kind] = {"training_device": info["training_device"], "train_rows": info["train_rows"]}
+        except (OSError, ValueError, TypeError, KeyError):
+            continue
+    return available
+
+
 def _supplemental_model_reports(result_path, dataset_id, report):
     """Load optional reports only when their provenance matches the displayed model."""
     root = result_path.parent.parent
@@ -472,6 +495,7 @@ class DashboardHandler(SimpleHTTPRequestHandler):
                 if review.is_file():
                     report["review"] = json.loads(review.read_text(encoding="utf-8"))
                 report.update(_supplemental_model_reports(result, dataset_id, report))
+                report["available_alternative_models"] = _available_alternative_models(result, dataset_id, report)
                 return self._json(200, report)
             except (OSError, ValueError) as exc:
                 return self._json(400, {"error": str(exc)})
@@ -516,6 +540,13 @@ class DashboardHandler(SimpleHTTPRequestHandler):
                 result = json.loads(result_path.read_text(encoding="utf-8"))
                 if result.get("metadata", {}).get("model_sha256") != sha256_file(model_path):
                     raise ValueError("Mô hình không khớp với kết quả huấn luyện.")
+                model_kind = payload.get("model_kind", "selected")
+                if model_kind != "selected":
+                    if not isinstance(model_kind, str) or model_kind not in ("ridge", "xgboost"):
+                        raise ValueError("Mô hình không hợp lệ.")
+                    if model_kind not in _available_alternative_models(result_path, dataset_id, result):
+                        raise ValueError("Mô hình chưa sẵn sàng hoặc không khớp với dataset.")
+                    model_path = result_path.parent.parent / "alternative_models" / f"{model_kind}.joblib"
                 from car_data.modeling import predict_vehicle
                 return self._json(200, predict_vehicle(model_path, payload))
             job = action(payload)

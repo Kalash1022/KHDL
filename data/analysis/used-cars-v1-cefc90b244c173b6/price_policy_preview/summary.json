@@ -1,0 +1,28 @@
+{
+  "candidates_sha256": "905b3c814bb7e71affab9086cb5e283c5fc51ffeffab2f2ffe4db2e01a34db19",
+  "dataset_id": "used-cars-v1-cefc90b244c173b6",
+  "decisions": {
+    "needs_review": 6599,
+    "proposed_exclude": 57,
+    "retain_unverified": 42008
+  },
+  "decisions_sha256": "970f9c6c682d271d9c768019115170ce44c49a94e9a28127cf8e654229153d15",
+  "limitations": [
+    "Preview only: no dataset, train/test split or model is modified.",
+    "Only manually reviewed observations and missing/nonpositive prices are proposed for exclusion.",
+    "Keyword matches require review; records without a signal are not verified clean.",
+    "Decisions apply only to the exact archived observations, not newer versions of listings."
+  ],
+  "observations_sha256": "8485e7f57efce5b7163676631ad3347f2fc27cc8f69c1f578a38d1b170a65044",
+  "output_dir": "D:\\DATA\\data\\analysis\\used-cars-v1-cefc90b244c173b6\\price_policy_preview",
+  "proposed_exclusion_reasons": {
+    "ambiguous_rental_or_installment": 2,
+    "ambiguous_sale_or_rental": 5,
+    "down_payment_or_debt": 4,
+    "not_a_car_sale": 2,
+    "rental_listing": 17,
+    "sale_price_conflict": 27
+  },
+  "review_sha256": "5a83689a7881efe6ab2b64632a8297623973a613e465d2c6aa5914c51a0df64d",
+  "total": 48664
+}
