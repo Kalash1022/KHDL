@@ -4,6 +4,7 @@ import {CrawlerUI} from './crawler-ui.js';
 import {fetchJson} from './data-loader.js';
 import {reviewFlags,qualityFlagLabel} from './data-utils.js';
 import {mountChartInteractions} from './chart-interactions.js';
+import {ModelUI} from './model-ui.js';
 
 const $=s=>document.querySelector(s);
 const nf=new Intl.NumberFormat('vi-VN',{maximumFractionDigits:1}),integer=new Intl.NumberFormat('vi-VN',{maximumFractionDigits:0});
@@ -13,7 +14,8 @@ const pct=(n,total)=>total?`${num(n/total*100)}%`:'—';
 const money=v=>isPresent(v)?`${num(v/1e6)} triệu`:'Chưa có giá';
 const date=v=>{if(!v)return 'Chưa xác định';const d=new Date(v);return Number.isNaN(+d)?'Chưa xác định':new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Bangkok',day:'2-digit',month:'2-digit',year:'numeric'}).format(d);};
 const datetime=v=>{if(!v)return 'Chưa xác định';const d=new Date(v);return Number.isNaN(+d)?'Chưa xác định':new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Bangkok',dateStyle:'short',timeStyle:'short'}).format(d)+' (UTC+7)';};
-const labels={overview:'Tổng quan',explore:'Khám phá dữ liệu',eda:'Phân tích EDA',quality:'Chất lượng dữ liệu',crawl:'Thu thập dữ liệu'};
+const labels={overview:'Tổng quan',explore:'Khám phá dữ liệu',eda:'Phân tích EDA',quality:'Chất lượng dữ liệu',model:'Mô hình và kết quả',crawl:'Thu thập dữ liệu'};
+const modelUI=new ModelUI();
 const initialFilters=()=>({brand:'',model:'',location:'',fuel:'',yearFrom:'',yearTo:'',priceMin:'',priceMax:'',q:''});
 const state={page:labels[location.hash.slice(1)]?location.hash.slice(1):'overview',index:null,data:null,filters:initialFilters(),filtersExpanded:!window.matchMedia('(max-width: 600px)').matches,sort:'price',direction:'asc',tablePage:1,pageSize:12,qualityTab:'review',excludedPage:1,excludedReason:'',edaTab:'price',scatterField:'car_age',boxField:'brand',priceFocus:false,drawer:null,loading:false};
 const cache=new Map();let loadSequence=0,toastTimer,inputTimer,lastFocus=null,datasetController=null,disposeCharts=()=>{};
@@ -103,9 +105,9 @@ function emptyDatasetNotice(){
  return `<section class="panel"><div class="panel-body" id="empty-dataset-notice" role="status"><h2>Dataset chưa có tin hợp lệ</h2><p>Đã xử lý ${int(m.input_observations)} quan sát đầu vào, giữ ${int(m.accepted)} tin và loại ${int(m.excluded)} quan sát. Chưa có mẫu đáp ứng điều kiện xe cũ 4–9 chỗ để tính thống kê hoặc vẽ biểu đồ.</p>${reasons.length?`<p>${reasons.map(([key,count])=>`${e(REASON_LABELS[key]||key)}: ${int(count)}`).join(' · ')}. Một quan sát có thể có nhiều lý do loại.</p>`:''}<p>Bạn có thể xem bản ghi bị loại, chọn dataset khác ở đầu trang hoặc xử lý thêm dữ liệu thô.</p><button class="button button-secondary" type="button" data-action="go-excluded">Xem ${int(m.excluded)} quan sát bị loại</button></div></section>`;
 }
 function render(){
- if(!state.data||state.loading)return;const focus=saveFocus(),rows=currentRows();crawlerUI.setVisible(state.page==='crawl');$('#dataset-meta').hidden=state.page==='crawl';if(state.page==='crawl')$('#filter-panel').hidden=true;else{renderFilters(rows);renderMeta();}$('#current-page-label').textContent=labels[state.page];
+ if(!state.data||state.loading)return;const focus=saveFocus(),rows=currentRows();crawlerUI.setVisible(state.page==='crawl');$('#dataset-meta').hidden=state.page==='crawl';if(state.page==='crawl'||state.page==='model')$('#filter-panel').hidden=true;else{renderFilters(rows);renderMeta();}$('#current-page-label').textContent=labels[state.page];
  document.querySelectorAll('[data-page]').forEach(el=>{if(el.dataset.page===state.page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
- disposeCharts();$('#page-content').innerHTML=state.page==='crawl'?crawlerUI.render():!state.data.rows.length?(state.page==='quality'?emptyDatasetNotice()+renderQuality(rows):emptyDatasetNotice()):state.page==='overview'?renderOverview(rows):state.page==='explore'?renderExplore(rows):state.page==='eda'?renderEda(rows):renderQuality(rows);
+ disposeCharts();$('#page-content').innerHTML=state.page==='crawl'?crawlerUI.render():state.page==='model'?modelUI.render(state.data.id,state.data.rows):!state.data.rows.length?(state.page==='quality'?emptyDatasetNotice()+renderQuality(rows):emptyDatasetNotice()):state.page==='overview'?renderOverview(rows):state.page==='explore'?renderExplore(rows):state.page==='eda'?renderEda(rows):renderQuality(rows);
  disposeCharts=mountChartInteractions($('#page-content'));
  if(state.page==='crawl')crawlerUI.updateDom();document.querySelectorAll('[data-action="export-csv"]').forEach(b=>{b.disabled=!rows.length;b.hidden=state.page==='crawl';});restoreFocus(focus);
 }
@@ -220,5 +222,7 @@ document.addEventListener('change',event=>{
 document.addEventListener('input',event=>{if(crawlerUI.handleInput(event.target))return;if(event.target.hasAttribute('data-search')){clearTimeout(inputTimer);const value=event.target.value;inputTimer=setTimeout(()=>{state.filters.q=value;applyFilters();},180);}});
 document.addEventListener('submit',event=>{if(event.target.id==='crawl-form'){event.preventDefault();crawlerUI.start().catch(err=>toast(err.message));}});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeDrawer();document.body.classList.remove('nav-open');$('.mobile-menu-button').setAttribute('aria-expanded','false');}if(event.key==='Tab'&&document.body.classList.contains('drawer-open')){const focusable=[...$('.drawer').querySelectorAll('button,a[href],input,select,[tabindex="0"]')].filter(el=>!el.disabled),first=focusable[0],last=focusable.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}});
+window.addEventListener('model-results-loaded',event=>{if(state.page==='model'&&state.data?.id===event.detail)render();});
+document.addEventListener('submit',event=>{if(event.target.id==='model-predict-form'){event.preventDefault();modelUI.predict(event.target,state.data.id);}});
 window.addEventListener('hashchange',()=>{state.page=labels[location.hash.slice(1)]?location.hash.slice(1):'overview';document.body.classList.remove('nav-open');$('.mobile-menu-button').setAttribute('aria-expanded','false');render();window.scrollTo({top:0,behavior:'instant'});});
 init();

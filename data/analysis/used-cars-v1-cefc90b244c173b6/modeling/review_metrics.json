@@ -1,0 +1,186 @@
+{
+  "candidate_groups": 220,
+  "candidate_rows": 578,
+  "candidate_review_status": "sample generated; manual confirmation still required",
+  "age_median": [
+    {
+      "age": 0.0,
+      "n": 891,
+      "median_vnd": 665000000.0
+    },
+    {
+      "age": 1.0,
+      "n": 3260,
+      "median_vnd": 648000000.0
+    },
+    {
+      "age": 2.0,
+      "n": 3517,
+      "median_vnd": 648000000.0
+    },
+    {
+      "age": 3.0,
+      "n": 3264,
+      "median_vnd": 679500000.0
+    },
+    {
+      "age": 4.0,
+      "n": 4531,
+      "median_vnd": 635000000.0
+    },
+    {
+      "age": 5.0,
+      "n": 3385,
+      "median_vnd": 600000000.0
+    },
+    {
+      "age": 6.0,
+      "n": 2658,
+      "median_vnd": 579500000.0
+    },
+    {
+      "age": 7.0,
+      "n": 3179,
+      "median_vnd": 475000000.0
+    },
+    {
+      "age": 8.0,
+      "n": 2438,
+      "median_vnd": 419000000.0
+    },
+    {
+      "age": 9.0,
+      "n": 1727,
+      "median_vnd": 398000000.0
+    },
+    {
+      "age": 10.0,
+      "n": 2019,
+      "median_vnd": 370000000.0
+    },
+    {
+      "age": 11.0,
+      "n": 1327,
+      "median_vnd": 350000000.0
+    },
+    {
+      "age": 12.0,
+      "n": 1022,
+      "median_vnd": 330500000.0
+    },
+    {
+      "age": 13.0,
+      "n": 594,
+      "median_vnd": 295000000.0
+    },
+    {
+      "age": 14.0,
+      "n": 442,
+      "median_vnd": 246500000.0
+    },
+    {
+      "age": 15.0,
+      "n": 640,
+      "median_vnd": 215000000.0
+    },
+    {
+      "age": 16.0,
+      "n": 759,
+      "median_vnd": 215000000.0
+    },
+    {
+      "age": 17.0,
+      "n": 820,
+      "median_vnd": 190000000.0
+    },
+    {
+      "age": 18.0,
+      "n": 681,
+      "median_vnd": 160000000.0
+    },
+    {
+      "age": 19.0,
+      "n": 464,
+      "median_vnd": 160000000.0
+    },
+    {
+      "age": 20.0,
+      "n": 216,
+      "median_vnd": 135000000.0
+    },
+    {
+      "age": 21.0,
+      "n": 275,
+      "median_vnd": 100000000.0
+    },
+    {
+      "age": 22.0,
+      "n": 231,
+      "median_vnd": 85000000.0
+    },
+    {
+      "age": 23.0,
+      "n": 183,
+      "median_vnd": 80000000.0
+    },
+    {
+      "age": 24.0,
+      "n": 94,
+      "median_vnd": 68000000.0
+    },
+    {
+      "age": 25.0,
+      "n": 66,
+      "median_vnd": 70000000.0
+    },
+    {
+      "age": 26.0,
+      "n": 37,
+      "median_vnd": 52000000.0
+    }
+  ],
+  "price_sensitivity": {
+    "training_price_bounds_vnd": [
+      48000000.0,
+      5799000000.0
+    ],
+    "training_rows": 38136,
+    "test_all_rows": {
+      "n": 9757,
+      "mae_million_vnd": 166.45270175451037,
+      "mape_pct": 20.800027750969846,
+      "mdape_pct": 10.620677669890794,
+      "r2_log": 0.889479849730487
+    },
+    "comparison_untrimmed": {
+      "n": 9757,
+      "mae_million_vnd": 151.5613900376056,
+      "mape_pct": 20.05484615190187,
+      "mdape_pct": 10.937358607071666,
+      "r2_log": 0.9011396745655287
+    },
+    "note": "Exploratory sensitivity analysis only; model selection remains fixed. Test set is unchanged."
+  },
+  "temporal_split": {
+    "available": true,
+    "cutoff_utc": "2026-12-09T22:13:55.113659+00:00",
+    "train": 38931,
+    "test": 9669,
+    "test_removed_candidate_overlap": 64,
+    "model": {
+      "n": 9669,
+      "mae_million_vnd": 99.09512948126333,
+      "mape_pct": 27.494113905331936,
+      "mdape_pct": 10.990887671877083,
+      "r2_log": 0.8606070433772399
+    },
+    "baseline": {
+      "n": 9669,
+      "mae_million_vnd": 140.4327884744027,
+      "mape_pct": 57.93271409797564,
+      "mdape_pct": 10.204081632653061,
+      "r2_log": 0.6339388040884091
+    },
+    "note": "Short observed period; group matching is incomplete. Exploratory, not future performance guarantee."
+  }
+}

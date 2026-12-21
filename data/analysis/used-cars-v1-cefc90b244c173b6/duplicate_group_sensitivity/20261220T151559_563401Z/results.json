@@ -1,0 +1,278 @@
+{
+  "metadata": {
+    "dataset_id": "used-cars-v1-cefc90b244c173b6",
+    "dataset_observations_sha256": "8485e7f57efce5b7163676631ad3347f2fc27cc8f69c1f578a38d1b170a65044",
+    "old_split_sha256": "1a7121e15757af69ea681e9cf9835f3656b5202301940b30455372a37b90b572",
+    "review_sha256": "c1f4eaf82d611e1ee639a48b2b5f549c740ed0288adccedb3c0d1e70fdadd48e",
+    "code_sha256": "511c5d096b51f3e880b1180f507cb19ad528cf22d4cd5b603a9984f39abe52e8",
+    "modeling_code_sha256": "153e4f8ae10e51a1fa0d25e0a092e830f550697b64eaf4f7a52eb4f2ec8c2142",
+    "new_split_sha256": "8cfbaafe451997b882cd2f8ef7fe1522615509369896c90ef473b4d833a94a96",
+    "membership_sha256": "ab716321ffcc3d2abbbf65b4c10a9c955502c14e0dd5819076c075e90ef52e50",
+    "new_model_sha256": "2a0b7ad2154e17fd76983bd2ba989d96e48e58355d7e367a5f24ead8eeacf5a2",
+    "fixed_model_sha256": "798df1111314f06faabe532baa377063b17691ec3b9956eedeacedd525331048",
+    "seed": 42,
+    "reviewed_strong_pairs": 33,
+    "rows": 48664,
+    "train": 38922,
+    "test": 9742,
+    "old_new_test_overlap": 1988,
+    "xgboost_device_requested": "cuda",
+    "duration_seconds": 16.0
+  },
+  "old_results": {
+    "selected_model": "hist_gradient_boosting",
+    "test": {
+      "n": 9757,
+      "mae_million_vnd": 151.5613900376056,
+      "mape_pct": 20.05484615190187,
+      "mdape_pct": 10.937358607071666,
+      "r2_log": 0.9011396745655287
+    }
+  },
+  "new_split_rq2": {
+    "selection_metric": "mean validation MAE in million VND",
+    "cross_validation": {
+      "baseline": [
+        {
+          "n": 7785,
+          "mae_million_vnd": 192.39129750263328,
+          "mape_pct": 33.986695893848115,
+          "mdape_pct": 9.375,
+          "r2_log": 0.7766645782585007
+        },
+        {
+          "n": 7785,
+          "mae_million_vnd": 187.4432226962749,
+          "mape_pct": 40.25046603824658,
+          "mdape_pct": 9.387755102040817,
+          "r2_log": 0.7582558685972343
+        },
+        {
+          "n": 7784,
+          "mae_million_vnd": 169.64735167767213,
+          "mape_pct": 34.87907371126103,
+          "mdape_pct": 9.090909090909092,
+          "r2_log": 0.7657649044681665
+        },
+        {
+          "n": 7784,
+          "mae_million_vnd": 192.74651924010792,
+          "mape_pct": 40.22474041581627,
+          "mdape_pct": 9.47474533106961,
+          "r2_log": 0.7441815075007382
+        },
+        {
+          "n": 7784,
+          "mae_million_vnd": 176.76023826959147,
+          "mape_pct": 35.03503059411443,
+          "mdape_pct": 9.321839080459771,
+          "r2_log": 0.7766553666853266
+        }
+      ],
+      "ridge": [
+        {
+          "n": 7785,
+          "mae_million_vnd": 201.48313140391215,
+          "mape_pct": 23.224352920265357,
+          "mdape_pct": 13.046022623412584,
+          "r2_log": 0.8584332078148204
+        },
+        {
+          "n": 7785,
+          "mae_million_vnd": 190.53249562799854,
+          "mape_pct": 24.298499843220878,
+          "mdape_pct": 12.641095500581928,
+          "r2_log": 0.8684715421847815
+        },
+        {
+          "n": 7784,
+          "mae_million_vnd": 164.74153846711556,
+          "mape_pct": 23.835234534674722,
+          "mdape_pct": 12.543176454685547,
+          "r2_log": 0.8661558637395892
+        },
+        {
+          "n": 7784,
+          "mae_million_vnd": 189.40405876912394,
+          "mape_pct": 25.02844243533814,
+          "mdape_pct": 12.759959777535114,
+          "r2_log": 0.855911531026131
+        },
+        {
+          "n": 7784,
+          "mae_million_vnd": 183.64607512381875,
+          "mape_pct": 23.47217399446769,
+          "mdape_pct": 12.533842952951986,
+          "r2_log": 0.8618866119441179
+        }
+      ],
+      "hist_gradient_boosting": [
+        {
+          "n": 7785,
+          "mae_million_vnd": 170.70377595898069,
+          "mape_pct": 19.777290517825556,
+          "mdape_pct": 10.925615780813947,
+          "r2_log": 0.8973577164248547
+        },
+        {
+          "n": 7785,
+          "mae_million_vnd": 159.01182045889576,
+          "mape_pct": 20.604071480634953,
+          "mdape_pct": 10.992334222088587,
+          "r2_log": 0.9024819715277566
+        },
+        {
+          "n": 7784,
+          "mae_million_vnd": 140.48673076183974,
+          "mape_pct": 20.16081687862667,
+          "mdape_pct": 10.650091225528389,
+          "r2_log": 0.899724798299222
+        },
+        {
+          "n": 7784,
+          "mae_million_vnd": 160.48776292649976,
+          "mape_pct": 21.419531530476117,
+          "mdape_pct": 10.978327831453775,
+          "r2_log": 0.8903194149434016
+        },
+        {
+          "n": 7784,
+          "mae_million_vnd": 154.19348059998808,
+          "mape_pct": 19.91566863930152,
+          "mdape_pct": 10.735185405711476,
+          "r2_log": 0.8995580242409605
+        }
+      ],
+      "xgboost": [
+        {
+          "n": 7785,
+          "mae_million_vnd": 177.57077855773923,
+          "mape_pct": 20.652674670553917,
+          "mdape_pct": 12.007127671232878,
+          "r2_log": 0.888429092050532
+        },
+        {
+          "n": 7785,
+          "mae_million_vnd": 167.0667521398844,
+          "mape_pct": 21.792641928855385,
+          "mdape_pct": 12.264428592057762,
+          "r2_log": 0.893717028824694
+        },
+        {
+          "n": 7784,
+          "mae_million_vnd": 149.65412142073484,
+          "mape_pct": 21.64317360206567,
+          "mdape_pct": 12.363888091596062,
+          "r2_log": 0.8896532987389265
+        },
+        {
+          "n": 7784,
+          "mae_million_vnd": 167.30861996492806,
+          "mape_pct": 22.347082660514506,
+          "mdape_pct": 12.219563636363636,
+          "r2_log": 0.882714905120464
+        },
+        {
+          "n": 7784,
+          "mae_million_vnd": 167.3344466635406,
+          "mape_pct": 21.337126113814655,
+          "mdape_pct": 12.272042559704447,
+          "r2_log": 0.8872357495681216
+        }
+      ]
+    },
+    "selected_model": "hist_gradient_boosting",
+    "test_baseline": {
+      "n": 9742,
+      "mae_million_vnd": 162.6138204802915,
+      "mape_pct": 35.60387180505692,
+      "mdape_pct": 8.695652173913043,
+      "r2_log": 0.7856692543598759
+    },
+    "test_selected": {
+      "n": 9742,
+      "mae_million_vnd": 154.9107127089722,
+      "mape_pct": 21.178897351870315,
+      "mdape_pct": 10.647966823146167,
+      "r2_log": 0.8953987393261734
+    },
+    "test_price_bands": {
+      "under_500m": {
+        "n": 5010,
+        "mae_million_vnd": 46.83793653370129,
+        "mape_pct": 25.7031273484486,
+        "mdape_pct": 10.13371247200593,
+        "r2_log": 0.725980669653961
+      },
+      "500m_1b": {
+        "n": 2972,
+        "mae_million_vnd": 96.51944855375291,
+        "mape_pct": 13.835440876289653,
+        "mdape_pct": 9.910522262565387,
+        "r2_log": -0.06778958442170113
+      },
+      "1b_2b": {
+        "n": 1048,
+        "mae_million_vnd": 258.5831230792399,
+        "mape_pct": 18.971454338862973,
+        "mdape_pct": 13.099080661456918,
+        "r2_log": -1.0341513586901336
+      },
+      "over_2b": {
+        "n": 712,
+        "mae_million_vnd": 1006.5044762474248,
+        "mape_pct": 23.245976902713338,
+        "mdape_pct": 15.806697799567562,
+        "r2_log": -0.4239903913640941
+      }
+    },
+    "mape_improvement_pp": 14.424974453186604,
+    "h2_mape_improvement_at_least_5pp": true
+  },
+  "fixed_test_sensitivity": {
+    "same_test_rows": 9757,
+    "train_before": 38907,
+    "train_after": 38874,
+    "train_rows_removed_due_to_test_groups": 33,
+    "model_kind_and_hyperparameters": "hist_gradient_boosting",
+    "old_model_old_test": {
+      "n": 9757,
+      "mae_million_vnd": 151.5613900376056,
+      "mape_pct": 20.05484615190187,
+      "mdape_pct": 10.937358607071666,
+      "r2_log": 0.9011396745655287
+    },
+    "refit_after_train_removal_same_test": {
+      "n": 9757,
+      "mae_million_vnd": 151.2077234255529,
+      "mape_pct": 19.978847403706936,
+      "mdape_pct": 10.72450756554327,
+      "r2_log": 0.9009085459715318
+    },
+    "refit_baseline_same_test": {
+      "n": 9757,
+      "mae_million_vnd": 162.32115676283692,
+      "mape_pct": 34.78928184837422,
+      "mdape_pct": 8.695652173913043,
+      "r2_log": 0.7809539754632635
+    },
+    "delta_new_minus_old": {
+      "mae_million_vnd": -0.3536666120527059,
+      "mape_pct": -0.0759987481949338,
+      "mdape_pct": -0.2128510415283955,
+      "r2_log": -0.00023112859399687657
+    },
+    "limitations": [
+      "The 33 pairs were selected for review using this original train/test split; this is post-hoc exploratory.",
+      "Same test permits a paired descriptive comparison, but does not prove causal leakage or quantify missed duplicates.",
+      "Possible duplicates within the held-out test remain; models are not reselected on this test."
+    ]
+  },
+  "limitations": [
+    "Reviewed 33 pairs were identified by looking at the original split; results are exploratory.",
+    "Grouping is a risk-control assumption, not verified vehicle identity; groups may have false links or miss duplicates.",
+    "The new random test differs from the old test and overlaps it; differences cannot be attributed solely to duplicate handling.",
+    "A properly independent evaluation requires newly collected or otherwise untouched data and a pre-specified grouping policy.",
+    "No dataset content, existing model, dashboard model, or old experiment files were changed."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "dataset_id": "used-cars-v1-cefc90b244c173b6",
+  "observations_sha256": "8485e7f57efce5b7163676631ad3347f2fc27cc8f69c1f578a38d1b170a65044",
+  "excluded_sha256": "da8b488b73f0c45eaef6f19fc2ba6fa16b6c5962ba9a5441a133f187843797a8",
+  "raw_input_sha256": "27ad5e5a76c609d3ace8ecfa5eba7a3deff1283739daf602c470cb97e4d1fe1c",
+  "includes_excluded": true,
+  "rows_scanned": 64501,
+  "rows_with_source_row": 64501,
+  "rows_with_usable_description": 57995,
+  "accepted_rows": 48664,
+  "excluded_rows": 15837,
+  "accepted_rows_with_usable_description": 43538,
+  "excluded_rows_with_usable_description": 14457,
+  "description_comparisons": 20324,
+  "candidate_pairs": 8880,
+  "outside_original_groups": 8880,
+  "same_url_pairs": 0,
+  "description_pairs": 8880,
+  "review_first_pairs": 191,
+  "outside_original_groups_review_first": 191,
+  "notes": [
+    "Candidates are not confirmed duplicates; seller template copying is possible.",
+    "Description matches require identical make and model and years within 2 if known.",
+    "Short, unavailable, frequently reused or substantially edited descriptions can be missed.",
+    "Only raw_json descriptions are read; archived-response-only descriptions are not included."
+  ]
+}

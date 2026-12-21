@@ -1,0 +1,20 @@
+{
+  "dataset_id": "used-cars-v1-cefc90b244c173b6",
+  "observations_sha256": "8485e7f57efce5b7163676631ad3347f2fc27cc8f69c1f578a38d1b170a65044",
+  "excluded_sha256": "da8b488b73f0c45eaef6f19fc2ba6fa16b6c5962ba9a5441a133f187843797a8",
+  "rows_total": 64501,
+  "retained_rows": 48664,
+  "excluded_rows": 15837,
+  "comparable_excluded_rows": 6531,
+  "excluded_rows_not_comparable": 9306,
+  "pairs_with_excluded_rows": 5709,
+  "pairs_excluded_to_retained": 3931,
+  "pairs_both_excluded": 1778,
+  "match_type_counts": {
+    "same_mileage_rounded_1000": 3441,
+    "near_mileage": 1362,
+    "same_mileage_nonrounded": 906
+  },
+  "method": "Same normalized make/model/year/location; positive mileage equal or within both 1,000 km and 3% of smaller reading.",
+  "limitation": "Unconfirmed candidates only; rows excluded from the dataset stay excluded for their recorded quality or scope reasons."
+}

@@ -1,0 +1,34 @@
+{
+  "dataset_id": "used-cars-v1-cefc90b244c173b6",
+  "count": 34,
+  "counts": {
+    "gia_tra_truoc": 3,
+    "gia_ban_chua_xac_nhan": 17,
+    "tin_cho_thue": 8,
+    "gia_khop_mo_ta": 3,
+    "gia_mau_thuan": 2,
+    "ban_hoac_thue_chua_ro": 1
+  },
+  "counts_by_split": {
+    "train": {
+      "gia_tra_truoc": 2,
+      "tin_cho_thue": 4,
+      "gia_ban_chua_xac_nhan": 12,
+      "gia_khop_mo_ta": 3,
+      "gia_mau_thuan": 2,
+      "ban_hoac_thue_chua_ro": 1
+    },
+    "test": {
+      "gia_tra_truoc": 1,
+      "gia_ban_chua_xac_nhan": 5,
+      "tin_cho_thue": 4
+    }
+  },
+  "observations_sha256": "8485e7f57efce5b7163676631ad3347f2fc27cc8f69c1f578a38d1b170a65044",
+  "archived_raw_sha256": "27ad5e5a76c609d3ace8ecfa5eba7a3deff1283739daf602c470cb97e4d1fe1c",
+  "split_sha256": "1a7121e15757af69ea681e9cf9835f3656b5202301940b30455372a37b90b572",
+  "candidates_sha256": "3340ab19444c85084f94ba5a0d0834d3e9261b1980ac9758948fc3930d79f8a8",
+  "review_csv_sha256": "3fbaaaaf3a65b127a63424b729955cc1b4b5d182b78e30467057cc398e42ddf5",
+  "reviewed_at_utc": "2026-12-20T15:56:46.938418+00:00",
+  "scope": "Manual interpretation of archived title and description; no current website verification."
+}

@@ -1,0 +1,374 @@
+{
+  "n": 9757,
+  "groups": {
+    "price_band": [
+      {
+        "group": "Dưới 500 triệu",
+        "n": 4928,
+        "mae_million_vnd": 46.6773807912926,
+        "mape_pct": 23.94434434116309,
+        "mdape_pct": 10.296180910444626,
+        "baseline_mae_million_vnd": 93.12493936201298,
+        "baseline_mape_pct": 53.38194781811452,
+        "baseline_mdape_pct": 10.412414965986395,
+        "median_actual_million_vnd": 317.0
+      },
+      {
+        "group": "500 triệu–dưới 1 tỷ",
+        "n": 3044,
+        "mae_million_vnd": 92.91868250371739,
+        "mape_pct": 13.270227033610006,
+        "mdape_pct": 9.892768873785247,
+        "baseline_mae_million_vnd": 98.7672623761498,
+        "baseline_mape_pct": 14.021696729496089,
+        "baseline_mdape_pct": 6.462035541195476,
+        "median_actual_million_vnd": 665.0
+      },
+      {
+        "group": "1 tỷ–dưới 2 tỷ",
+        "n": 1068,
+        "mae_million_vnd": 274.24688470936786,
+        "mape_pct": 19.895147051967946,
+        "mdape_pct": 14.502824752655279,
+        "baseline_mae_million_vnd": 262.6842497059925,
+        "baseline_mape_pct": 19.068700578338312,
+        "baseline_mdape_pct": 9.186427365852843,
+        "median_actual_million_vnd": 1298.0
+      },
+      {
+        "group": "Từ 2 tỷ",
+        "n": 717,
+        "mae_million_vnd": 938.6585880704429,
+        "mape_pct": 22.363761295738055,
+        "mdape_pct": 15.677328477745272,
+        "baseline_mae_million_vnd": 757.9442119944213,
+        "baseline_mape_pct": 18.646358263232685,
+        "baseline_mdape_pct": 8.369456485495165,
+        "median_actual_million_vnd": 3290.0
+      }
+    ],
+    "age_band": [
+      {
+        "group": "0–5",
+        "n": 4633,
+        "mae_million_vnd": 196.88261057732188,
+        "mape_pct": 20.54027430894854,
+        "mdape_pct": 10.003794672542705,
+        "baseline_mae_million_vnd": 156.56414001446146,
+        "baseline_mape_pct": 16.699342738113554,
+        "baseline_mdape_pct": 6.471183013144591,
+        "median_actual_million_vnd": 655.0
+      },
+      {
+        "group": "6–10",
+        "n": 3049,
+        "mae_million_vnd": 125.31676580509219,
+        "mape_pct": 16.835128684370655,
+        "mdape_pct": 9.78520968974627,
+        "baseline_mae_million_vnd": 110.06559892686127,
+        "baseline_mape_pct": 16.315900258384875,
+        "baseline_mdape_pct": 8.421052631578947,
+        "median_actual_million_vnd": 465.0
+      },
+      {
+        "group": "11–15",
+        "n": 1067,
+        "mae_million_vnd": 121.77996462747356,
+        "mape_pct": 18.908488138361495,
+        "mdape_pct": 12.856397148249476,
+        "baseline_mae_million_vnd": 216.8877602502343,
+        "baseline_mape_pct": 43.877190029177555,
+        "baseline_mdape_pct": 15.32258064516129,
+        "median_actual_million_vnd": 295.0
+      },
+      {
+        "group": "16+",
+        "n": 1008,
+        "mae_million_vnd": 54.163994637842734,
+        "mape_pct": 28.776169472688576,
+        "mdape_pct": 18.977382765646873,
+        "baseline_mae_million_vnd": 288.8780898144841,
+        "baseline_mape_pct": 164.2370022123309,
+        "baseline_mdape_pct": 34.39393939393939,
+        "median_actual_million_vnd": 155.0
+      }
+    ],
+    "mileage_availability": [
+      {
+        "group": "Có km hợp lệ",
+        "n": 8222,
+        "mae_million_vnd": 155.80859981444286,
+        "mape_pct": 20.034648037986454,
+        "mdape_pct": 10.70767026853977,
+        "baseline_mae_million_vnd": 163.18635796825592,
+        "baseline_mape_pct": 33.852746093317656,
+        "baseline_mdape_pct": 8.39449081803005,
+        "median_actual_million_vnd": 518.0
+      },
+      {
+        "group": "Thiếu km hợp lệ",
+        "n": 1535,
+        "mae_million_vnd": 128.8118403404357,
+        "mape_pct": 20.16303435555825,
+        "mdape_pct": 12.158267114652785,
+        "baseline_mae_million_vnd": 157.55165558306192,
+        "baseline_mape_pct": 39.834408081693674,
+        "baseline_mdape_pct": 10.367892976588628,
+        "median_actual_million_vnd": 395.0
+      }
+    ],
+    "source": [
+      {
+        "group": "bonbanh",
+        "n": 4496,
+        "mae_million_vnd": 169.81440843625523,
+        "mape_pct": 14.855014841985493,
+        "mdape_pct": 9.871269255754513,
+        "baseline_mae_million_vnd": 190.0187944855427,
+        "baseline_mape_pct": 26.063038375837223,
+        "baseline_mdape_pct": 8.0,
+        "median_actual_million_vnd": 560.0
+      },
+      {
+        "group": "chotot",
+        "n": 4037,
+        "mae_million_vnd": 100.67600298784026,
+        "mape_pct": 25.56134672174694,
+        "mdape_pct": 11.401032758766776,
+        "baseline_mae_million_vnd": 117.76681360540006,
+        "baseline_mape_pct": 47.6527359566845,
+        "baseline_mdape_pct": 9.240506329113925,
+        "median_actual_million_vnd": 425.0
+      },
+      {
+        "group": "oto",
+        "n": 1224,
+        "mae_million_vnd": 252.34467173660403,
+        "mape_pct": 20.993325538273965,
+        "mdape_pct": 13.537399970889165,
+        "baseline_mae_million_vnd": 207.36184640767974,
+        "baseline_mape_pct": 24.452270579867747,
+        "baseline_mdape_pct": 9.599534475521807,
+        "median_actual_million_vnd": 632.5
+      }
+    ],
+    "brand": [
+      {
+        "group": "Toyota",
+        "n": 2057,
+        "mae_million_vnd": 97.4204110881738,
+        "mape_pct": 15.961829800070607,
+        "mdape_pct": 9.286020387965115,
+        "baseline_mae_million_vnd": 108.61493258969372,
+        "baseline_mape_pct": 31.352924492472777,
+        "baseline_mdape_pct": 7.4074074074074066,
+        "median_actual_million_vnd": 430.0
+      },
+      {
+        "group": "Hyundai",
+        "n": 961,
+        "mae_million_vnd": 53.844494140966056,
+        "mape_pct": 14.035027244011465,
+        "mdape_pct": 9.4378081821929,
+        "baseline_mae_million_vnd": 61.10640408220603,
+        "baseline_mape_pct": 25.25886682537413,
+        "baseline_mdape_pct": 7.702182284980745,
+        "median_actual_million_vnd": 408.0
+      },
+      {
+        "group": "Ford",
+        "n": 933,
+        "mae_million_vnd": 110.49780607918602,
+        "mape_pct": 19.638872201568617,
+        "mdape_pct": 12.979804987806592,
+        "baseline_mae_million_vnd": 112.03788125509111,
+        "baseline_mape_pct": 26.205292836366578,
+        "baseline_mdape_pct": 11.834862385321102,
+        "median_actual_million_vnd": 635.0
+      },
+      {
+        "group": "Mercedes Benz",
+        "n": 929,
+        "mae_million_vnd": 429.7250649177086,
+        "mape_pct": 22.182801379398878,
+        "mdape_pct": 15.719407300454682,
+        "baseline_mae_million_vnd": 390.04960030785793,
+        "baseline_mape_pct": 45.47708835562573,
+        "baseline_mdape_pct": 12.26252158894646,
+        "median_actual_million_vnd": 1169.0
+      },
+      {
+        "group": "Kia",
+        "n": 905,
+        "mae_million_vnd": 61.712983275511775,
+        "mape_pct": 18.557979520312873,
+        "mdape_pct": 9.318542665799491,
+        "baseline_mae_million_vnd": 62.456083487292815,
+        "baseline_mape_pct": 28.540006087194385,
+        "baseline_mdape_pct": 8.061224489795919,
+        "median_actual_million_vnd": 448.0
+      },
+      {
+        "group": "Mitsubishi",
+        "n": 650,
+        "mae_million_vnd": 48.75959242056332,
+        "mape_pct": 19.318529534571958,
+        "mdape_pct": 8.093988457595959,
+        "baseline_mae_million_vnd": 50.80239316153846,
+        "baseline_mape_pct": 21.128874662516893,
+        "baseline_mdape_pct": 8.61869540072444,
+        "median_actual_million_vnd": 425.0
+      },
+      {
+        "group": "Mazda",
+        "n": 566,
+        "mae_million_vnd": 52.90211985205589,
+        "mape_pct": 16.896168056894826,
+        "mdape_pct": 8.197320591176148,
+        "baseline_mae_million_vnd": 51.76489770318021,
+        "baseline_mape_pct": 26.736867422178225,
+        "baseline_mdape_pct": 5.662265318753869,
+        "median_actual_million_vnd": 479.0
+      },
+      {
+        "group": "VinFast",
+        "n": 530,
+        "mae_million_vnd": 85.54344480070192,
+        "mape_pct": 38.91950085832338,
+        "mdape_pct": 10.651156929031401,
+        "baseline_mae_million_vnd": 48.671305660377364,
+        "baseline_mape_pct": 28.673773961701116,
+        "baseline_mdape_pct": 5.625120586532896,
+        "median_actual_million_vnd": 499.0
+      },
+      {
+        "group": "Honda",
+        "n": 367,
+        "mae_million_vnd": 59.58609706836634,
+        "mape_pct": 10.807433559620458,
+        "mdape_pct": 8.001391650224067,
+        "baseline_mae_million_vnd": 77.56948229155314,
+        "baseline_mape_pct": 17.82114194900482,
+        "baseline_mdape_pct": 6.7853170189099,
+        "median_actual_million_vnd": 480.0
+      },
+      {
+        "group": "Lexus",
+        "n": 280,
+        "mae_million_vnd": 579.6184740551834,
+        "mape_pct": 19.15084651276922,
+        "mdape_pct": 13.491469867285316,
+        "baseline_mae_million_vnd": 667.7285714285715,
+        "baseline_mape_pct": 50.11254238581771,
+        "baseline_mdape_pct": 11.921867851774394,
+        "median_actual_million_vnd": 2524.5
+      },
+      {
+        "group": "BMW",
+        "n": 229,
+        "mae_million_vnd": 332.25701083850674,
+        "mape_pct": 23.885861626988966,
+        "mdape_pct": 18.176101474658367,
+        "baseline_mae_million_vnd": 459.44298883842794,
+        "baseline_mape_pct": 103.17189074795043,
+        "baseline_mdape_pct": 18.181818181818183,
+        "median_actual_million_vnd": 1129.0
+      },
+      {
+        "group": "Chevrolet",
+        "n": 225,
+        "mae_million_vnd": 32.49948950687573,
+        "mape_pct": 20.92424059141412,
+        "mdape_pct": 15.441915954016713,
+        "baseline_mae_million_vnd": 31.634666666666668,
+        "baseline_mape_pct": 24.407968425230994,
+        "baseline_mdape_pct": 15.0,
+        "median_actual_million_vnd": 150.0
+      },
+      {
+        "group": "Suzuki",
+        "n": 123,
+        "mae_million_vnd": 44.11737441852742,
+        "mape_pct": 15.694190955795309,
+        "mdape_pct": 9.887560541135256,
+        "baseline_mae_million_vnd": 54.40243902439024,
+        "baseline_mape_pct": 23.244808828210807,
+        "baseline_mdape_pct": 7.949790794979079,
+        "median_actual_million_vnd": 345.0
+      },
+      {
+        "group": "Nissan",
+        "n": 121,
+        "mae_million_vnd": 64.12318676864135,
+        "mape_pct": 19.97991670015673,
+        "mdape_pct": 14.585159641348977,
+        "baseline_mae_million_vnd": 86.73553718181819,
+        "baseline_mape_pct": 51.487338267660945,
+        "baseline_mdape_pct": 14.52513966480447,
+        "median_actual_million_vnd": 375.0
+      },
+      {
+        "group": "Porsche",
+        "n": 121,
+        "mae_million_vnd": 555.6257643905445,
+        "mape_pct": 16.957529145540075,
+        "mdape_pct": 14.170228284442658,
+        "baseline_mae_million_vnd": 787.702479338843,
+        "baseline_mape_pct": 76.5645685699517,
+        "baseline_mdape_pct": 5.626758361988121,
+        "median_actual_million_vnd": 3099.0
+      }
+    ]
+  },
+  "group_minimum_n": 100,
+  "absolute_percentage_error_quantiles_pct": {
+    "50": 10.937358607071666,
+    "75": 20.881116516987078,
+    "90": 37.20918614351469,
+    "95": 52.36397209325924
+  },
+  "within_10_pct": 46.9509070410987,
+  "within_20_pct": 73.47545352054935,
+  "overestimate_fraction_pct": 48.09880086092036,
+  "mae_contribution_top_1pct": 22.71560635741821,
+  "target_title_screen": {
+    "test_flagged": 10,
+    "test_not_flagged": 9747,
+    "rule": "Simple title keyword screen; requires manual verification.",
+    "flagged": {
+      "n": 10,
+      "mae_million_vnd": 287.67872422312416,
+      "mape_pct": 1576.2518149119555,
+      "mdape_pct": 1258.1756320621091,
+      "r2_log": -0.794456856536691
+    },
+    "unflagged": {
+      "n": 9747,
+      "mae_million_vnd": 151.42173954598204,
+      "mape_pct": 18.458255438082176,
+      "mdape_pct": 10.909946866570246,
+      "r2_log": 0.9081417168102092
+    },
+    "unflagged_baseline": {
+      "n": 9747,
+      "mae_million_vnd": 162.19493449625526,
+      "mape_pct": 33.349965973581625,
+      "mdape_pct": 8.711217183770884,
+      "r2_log": 0.7866011904919412
+    },
+    "train_flagged": 24
+  },
+  "dataset_id": "used-cars-v1-cefc90b244c173b6",
+  "dataset_sha256": "8485e7f57efce5b7163676631ad3347f2fc27cc8f69c1f578a38d1b170a65044",
+  "split_sha256": "1a7121e15757af69ea681e9cf9835f3656b5202301940b30455372a37b90b572",
+  "model_sha256": "6a40ce3dc9440f78826f8e7662098d79bb87d1000a64b4039e9f2758d3bb8505",
+  "results_sha256": "be97273da2c6c795e595f4e74da6eee9259b47ada9cfaa731289d5683a02c5f2",
+  "predictions_sha256": "8011920d3276f39c1f3571b991139da4ebd25373f8a8d731487c4ecac7324a0f",
+  "selected_model": "hist_gradient_boosting",
+  "notes": [
+    "Descriptive post-hoc analysis on an already examined test set.",
+    "Groups are observational and may have different price and vehicle composition.",
+    "High prediction error does not by itself establish incorrect source data.",
+    "Possible cross-source duplicates remain; asking prices are not transactions."
+  ]
+}

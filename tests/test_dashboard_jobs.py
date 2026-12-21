@@ -263,6 +263,14 @@ class JobsTests(unittest.TestCase):
                 code, state = request("GET", "/api/crawler/state")
                 self.assertEqual(code, 200)
                 self.assertEqual(state["token"], manager.token)
+                model_dir = self.data / "analysis" / "fixture" / "modeling"
+                model_dir.mkdir(parents=True)
+                (model_dir / "model.joblib").write_bytes(b"fixture model")
+                (model_dir / "results.json").write_text(json.dumps({"metadata": {"model_sha256": "wrong"}}), encoding="utf-8")
+                self.assertEqual(request("GET", "/api/model/results?dataset_id=fixture")[0], 200)
+                self.assertEqual(request("GET", "/api/model/results?dataset_id=../fixture")[0], 400)
+                self.assertEqual(request("POST", "/api/model/predict", {"dataset_id": "fixture"})[0], 403)
+                self.assertEqual(request("POST", "/api/model/predict", {"dataset_id": "fixture"}, {"X-Dashboard-Token": manager.token})[0], 400)
                 payload = {"source": "bonbanh", "max_pages": 1, "delay": 2}
                 self.assertEqual(request("POST", "/api/crawler/start", payload)[0], 403)
                 auth = {"X-Dashboard-Token": manager.token}

@@ -7,11 +7,12 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import hmac
 import json
 import math
+import re
 from pathlib import Path
 import statistics
 import sqlite3
 import tempfile
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, parse_qs
 
 from car_crawler.pipelines.normalizer import SCHEMA
 from car_crawler.pipelines.description import description_summary
@@ -28,6 +29,104 @@ RECIPE_KEYS = ("ml_schema_version", "crawler_schema_version", "pipeline_version"
                "implementation_sha256", "policy", "inputs")
 COMPACT_MANIFEST_FIELDS = ("dataset_id", "accepted", "excluded", "input_observations", "snapshot_ids",
                            "policy", "ml_schema_version", "pipeline_version", "fingerprint", "artifacts")
+
+
+def _supplemental_model_reports(result_path, dataset_id, report):
+    """Load optional reports only when their provenance matches the displayed model."""
+    root = result_path.parent.parent
+    metadata = report.get("metadata", {})
+    statuses = {"rq1": "missing", "rq2": "missing", "duplicate_review": "missing", "sensitivity": "missing"}
+    result = {"supplemental_status": statuses}
+
+    def read(path):
+        def reject_constant(value):
+            raise ValueError("Non-finite JSON number")
+        value = json.loads(path.read_text(encoding="utf-8"), parse_constant=reject_constant)
+        if not isinstance(value, dict):
+            raise ValueError("Expected JSON object")
+        return value
+
+    def matches_file(path, digest):
+        return bool(digest and path.is_file() and sha256_file(path) == digest)
+
+    split_hash = metadata.get("split_sha256")
+    dataset_hash = metadata.get("dataset_observations_sha256")
+    split_ok = matches_file(result_path.with_name("split.json"), split_hash)
+    review_csv = result_path.with_name("cross_split_72_manual_review.csv")
+
+    rq1_path = root / "rq1_extended" / "rq1_extended.json"
+    if rq1_path.is_file():
+        try:
+            data = read(rq1_path)
+            if (data.get("dataset_id") == dataset_id and dataset_hash and data.get("dataset_sha256") == dataset_hash
+                    and split_ok and data.get("original_split_sha256") == split_hash
+                    and data.get("original_results_sha256") == sha256_file(result_path)):
+                result["rq1_extended"] = data
+                statuses["rq1"] = "available"
+            else:
+                statuses["rq1"] = "stale"
+        except (OSError, ValueError, TypeError):
+            statuses["rq1"] = "invalid"
+
+    rq2_path = root / "rq2_extended" / "rq2_extended.json"
+    if rq2_path.is_file():
+        try:
+            data = read(rq2_path)
+            if (data.get("dataset_id") == dataset_id and dataset_hash and data.get("dataset_sha256") == dataset_hash
+                    and split_ok and data.get("split_sha256") == split_hash
+                    and data.get("results_sha256") == sha256_file(result_path)
+                    and data.get("model_sha256") == metadata.get("model_sha256")
+                    and matches_file(result_path.with_name("model.joblib"), data.get("model_sha256"))
+                    and matches_file(result_path.with_name("test_predictions.csv"), data.get("predictions_sha256"))):
+                result["rq2_extended"] = data
+                statuses["rq2"] = "available"
+            else:
+                statuses["rq2"] = "stale"
+        except (OSError, ValueError, TypeError):
+            statuses["rq2"] = "invalid"
+
+    review_path = result_path.with_name("cross_split_72_manual_review_summary.json")
+    if review_path.is_file():
+        try:
+            data = read(review_path)
+            if (data.get("dataset_id") == dataset_id and split_ok and data.get("split_sha256") == split_hash
+                    and matches_file(review_csv, data.get("review_csv_sha256"))):
+                result["duplicate_review"] = data
+                statuses["duplicate_review"] = "available"
+            else:
+                statuses["duplicate_review"] = "stale"
+        except (OSError, ValueError, TypeError):
+            statuses["duplicate_review"] = "invalid"
+
+    folder = root / "duplicate_group_sensitivity"
+    if folder.is_dir():
+        runs = sorted((p for p in folder.iterdir() if p.is_dir() and not p.is_symlink()
+                       and re.fullmatch(r"\d{8}T\d{6}_\d{6}Z", p.name)), reverse=True)
+        for run in runs:
+            candidate = run / "results.json"
+            if not candidate.is_file():
+                continue
+            try:
+                data = read(candidate)
+                meta = data["metadata"]
+                valid = (meta.get("dataset_id") == dataset_id and dataset_hash
+                         and meta.get("dataset_observations_sha256") == dataset_hash
+                         and split_ok and meta.get("old_split_sha256") == split_hash
+                         and matches_file(review_csv, meta.get("review_sha256"))
+                         and matches_file(run / "split.json", meta.get("new_split_sha256"))
+                         and data["old_results"]["test"] == report["rq2"]["test_selected"]
+                         and data["old_results"]["selected_model"] == report["rq2"]["selected_model"]
+                         and isinstance(data["fixed_test_sensitivity"], dict)
+                         and isinstance(data["new_split_rq2"], dict))
+                if valid:
+                    data["run_id"] = run.name
+                    result["sensitivity"] = data
+                    statuses["sensitivity"] = "available"
+                    break
+                statuses["sensitivity"] = "stale"
+            except (OSError, ValueError, TypeError, KeyError, AttributeError):
+                statuses["sensitivity"] = "invalid"
+    return result
 
 
 def typed_value(field, value):
@@ -359,7 +458,24 @@ class DashboardHandler(SimpleHTTPRequestHandler):
             return super().do_GET()
         if not self._local_origin():
             return self._json(403, {"error": "API requires the same local origin"})
-        if urlsplit(self.path).path != "/api/crawler/state" or self.jobs is None:
+        path = urlsplit(self.path).path
+        if path == "/api/model/results" and self.jobs is not None:
+            dataset_id = parse_qs(urlsplit(self.path).query).get("dataset_id", [""])[0]
+            if not SAFE_ID.fullmatch(dataset_id):
+                return self._json(400, {"error": "Invalid dataset ID"})
+            result = self.jobs.data_dir / "analysis" / dataset_id / "modeling" / "results.json"
+            if not result.is_file():
+                return self._json(404, {"error": "Dataset này chưa có kết quả mô hình."})
+            try:
+                report = json.loads(result.read_text(encoding="utf-8"))
+                review = result.with_name("review_metrics.json")
+                if review.is_file():
+                    report["review"] = json.loads(review.read_text(encoding="utf-8"))
+                report.update(_supplemental_model_reports(result, dataset_id, report))
+                return self._json(200, report)
+            except (OSError, ValueError) as exc:
+                return self._json(400, {"error": str(exc)})
+        if path != "/api/crawler/state" or self.jobs is None:
             return self._json(404, {"error": "Unknown API endpoint"})
         return self._json(200, self.jobs.state())
 
@@ -372,8 +488,9 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         try:
             endpoints = {"/api/crawler/start": self.jobs.start, "/api/crawler/stop": self.jobs.stop,
                          "/api/crawler/prepare": self.jobs.prepare}
-            action = endpoints.get(urlsplit(self.path).path)
-            if action is None:
+            path = urlsplit(self.path).path
+            action = endpoints.get(path)
+            if action is None and path != "/api/model/predict":
                 return self._json(404, {"error": "Unknown API endpoint"})
             if self.headers.get("Transfer-Encoding"):
                 raise ValueError("Chunked request bodies are not supported")
@@ -386,6 +503,21 @@ class DashboardHandler(SimpleHTTPRequestHandler):
                 raise ValueError("Expected application/json")
             self.connection.settimeout(5)
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
+            if path == "/api/model/predict":
+                dataset_id = payload.get("dataset_id", "")
+                if not isinstance(dataset_id, str) or not SAFE_ID.fullmatch(dataset_id):
+                    raise ValueError("Invalid dataset ID")
+                model_path = self.jobs.data_dir / "analysis" / dataset_id / "modeling" / "model.joblib"
+                if not model_path.is_file():
+                    raise ValueError("Dataset này chưa có mô hình.")
+                result_path = model_path.with_name("results.json")
+                if not result_path.is_file():
+                    raise ValueError("Kết quả huấn luyện chưa hoàn tất.")
+                result = json.loads(result_path.read_text(encoding="utf-8"))
+                if result.get("metadata", {}).get("model_sha256") != sha256_file(model_path):
+                    raise ValueError("Mô hình không khớp với kết quả huấn luyện.")
+                from car_data.modeling import predict_vehicle
+                return self._json(200, predict_vehicle(model_path, payload))
             job = action(payload)
             return self._json(200 if action == self.jobs.stop else 202, {"job": job})
         except JobBusyError as exc:

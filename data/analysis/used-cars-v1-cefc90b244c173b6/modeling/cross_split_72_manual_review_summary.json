@@ -1,0 +1,29 @@
+{
+  "dataset_id": "used-cars-v1-cefc90b244c173b6",
+  "pairs": 72,
+  "all_test_observations": 56,
+  "strong_evidence_test_observations": 26,
+  "labels": {
+    "chua_du_bang_chung": 37,
+    "anh_co_diem_khac_can_xac_minh": 2,
+    "anh_cung_khung_hinh_va_mo_ta_giong": 27,
+    "bien_so_trung_trong_mo_ta": 6
+  },
+  "photo_review": {
+    "anh_khac_hoac_khac_goc": 34,
+    "trong_nhu_cung_khung_hinh": 32,
+    "khong_du_anh": 6
+  },
+  "photo_urls": 119,
+  "photos_downloaded": 112,
+  "photos_missing_404": 7,
+  "same_plate_text_pairs": 6,
+  "same_frame_appearance_pairs": 32,
+  "physical_vehicle_confirmed": 0,
+  "description_scan_sha256": "8f198e1482bb8435844aeee65ccdd2baf322038fbfa18329bc0f60b454667b6d",
+  "split_sha256": "1a7121e15757af69ea681e9cf9835f3656b5202301940b30455372a37b90b572",
+  "review_csv_sha256": "c1f4eaf82d611e1ee639a48b2b5f549c740ed0288adccedb3c0d1e70fdadd48e",
+  "reviewed_at_utc": "2026-12-20T15:10:28.137305+00:00",
+  "method": "Manual review of one fetched listing thumbnail per record and archived raw descriptions; image similarity assessed visually.",
+  "caveat": "Reused photos or plate text can be copied; no physical vehicle identity independently authenticated."
+}
