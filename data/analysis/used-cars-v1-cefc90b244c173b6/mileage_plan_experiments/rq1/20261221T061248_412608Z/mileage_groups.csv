@@ -1,0 +1,3 @@
+﻿analysis_mileage_group,n,median_age,median_price_vnd,percent_of_dataset
+eligible,40916,5.0,510000000.0,84.0785796481999
+not_eligible,7748,7.0,388000000.0,15.921420351800098

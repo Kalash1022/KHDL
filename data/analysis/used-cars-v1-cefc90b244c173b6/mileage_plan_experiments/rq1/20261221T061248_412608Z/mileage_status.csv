@@ -1,0 +1,9 @@
+﻿mileage_status,analysis_mileage_group,n
+conflict,not_eligible,1900
+high_annual_review,not_eligible,104
+high_young_review,not_eligible,8
+low_review,not_eligible,1182
+missing,not_eligible,4
+observed,eligible,36184
+observed_young,eligible,4732
+zero_unverified,not_eligible,4550

@@ -1,0 +1,2017 @@
+[
+  {
+    "fold": 1,
+    "model": "baseline",
+    "strategy": "group_median",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 192.39129750263328,
+        "mape_pct": 33.986695893848115,
+        "mdape_pct": 9.375,
+        "r2_log": 0.7766645782585007,
+        "rmse_million_vnd": 848.486653828506
+      },
+      "mileage_available": {
+        "n": 6533,
+        "mae_million_vnd": 189.54812251469463,
+        "mape_pct": 32.160166639149864,
+        "mdape_pct": 9.09435392194013,
+        "r2_log": 0.7840180907472718,
+        "rmse_million_vnd": 595.5355891752839
+      },
+      "mileage_unavailable": {
+        "n": 1252,
+        "mae_million_vnd": 207.22712992771565,
+        "mape_pct": 43.517618913771194,
+        "mdape_pct": 11.838212394892556,
+        "r2_log": 0.7170744834548752,
+        "rmse_million_vnd": 1620.4663805121484
+      }
+    }
+  },
+  {
+    "fold": 1,
+    "model": "ridge",
+    "strategy": "median_original",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 201.48313140391264,
+        "mape_pct": 23.224352920265364,
+        "mdape_pct": 13.046022623412274,
+        "r2_log": 0.8584332078148202,
+        "rmse_million_vnd": 942.4608307127505
+      },
+      "mileage_available": {
+        "n": 6533,
+        "mae_million_vnd": 203.59011592008582,
+        "mape_pct": 23.28196009837006,
+        "mdape_pct": 13.029107097634608,
+        "r2_log": 0.856849656495377,
+        "rmse_million_vnd": 610.4193513645499
+      },
+      "mileage_unavailable": {
+        "n": 1252,
+        "mae_million_vnd": 190.48877849324214,
+        "mape_pct": 22.92375572013918,
+        "mdape_pct": 13.2063689462469,
+        "r2_log": 0.853409401644436,
+        "rmse_million_vnd": 1891.76299719153
+      }
+    }
+  },
+  {
+    "fold": 1,
+    "model": "ridge",
+    "strategy": "median_log",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 201.55844958495445,
+        "mape_pct": 23.289375837645704,
+        "mdape_pct": 13.06582049142376,
+        "r2_log": 0.8582722639609084,
+        "rmse_million_vnd": 941.5957907151453
+      },
+      "mileage_available": {
+        "n": 6533,
+        "mae_million_vnd": 203.7022881319447,
+        "mape_pct": 23.35107584446838,
+        "mdape_pct": 13.03387003133798,
+        "r2_log": 0.856690550266434,
+        "rmse_million_vnd": 609.0351865906756
+      },
+      "mileage_unavailable": {
+        "n": 1252,
+        "mae_million_vnd": 190.37179045756864,
+        "mape_pct": 22.967422048051,
+        "mdape_pct": 13.221142976846174,
+        "r2_log": 0.8532236682742158,
+        "rmse_million_vnd": 1891.4123927540165
+      }
+    }
+  },
+  {
+    "fold": 1,
+    "model": "ridge",
+    "strategy": "age_log",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 201.60767758932462,
+        "mape_pct": 23.317477313003085,
+        "mdape_pct": 13.034114620250595,
+        "r2_log": 0.8580555348268442,
+        "rmse_million_vnd": 941.6471029915099
+      },
+      "mileage_available": {
+        "n": 6533,
+        "mae_million_vnd": 203.80711248573664,
+        "mape_pct": 23.358756676297578,
+        "mdape_pct": 13.015768818740822,
+        "r2_log": 0.8565974098258156,
+        "rmse_million_vnd": 609.3941768676366
+      },
+      "mileage_unavailable": {
+        "n": 1252,
+        "mae_million_vnd": 190.13091386866992,
+        "mape_pct": 23.102079485205223,
+        "mdape_pct": 13.292859234111402,
+        "r2_log": 0.8523384085333101,
+        "rmse_million_vnd": 1890.9678245311218
+      }
+    }
+  },
+  {
+    "fold": 1,
+    "model": "ridge",
+    "strategy": "without_mileage",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 202.32932114290332,
+        "mape_pct": 23.306583877878538,
+        "mdape_pct": 13.128884783816241,
+        "r2_log": 0.8579603297208891,
+        "rmse_million_vnd": 943.1729331305646
+      },
+      "mileage_available": {
+        "n": 6533,
+        "mae_million_vnd": 204.7746913094452,
+        "mape_pct": 23.24012707006706,
+        "mdape_pct": 13.111556806492345,
+        "r2_log": 0.8563455475920321,
+        "rmse_million_vnd": 613.9625235338831
+      },
+      "mileage_unavailable": {
+        "n": 1252,
+        "mae_million_vnd": 189.56925461094005,
+        "mape_pct": 23.653358898191946,
+        "mdape_pct": 13.203994017830507,
+        "r2_log": 0.8530557839500594,
+        "rmse_million_vnd": 1887.9829680448127
+      }
+    }
+  },
+  {
+    "fold": 1,
+    "model": "hist_gradient_boosting",
+    "strategy": "median_original",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 170.70377595898069,
+        "mape_pct": 19.777290517825556,
+        "mdape_pct": 10.925615780813947,
+        "r2_log": 0.8973577164248547,
+        "rmse_million_vnd": 877.3468483695295
+      },
+      "mileage_available": {
+        "n": 6533,
+        "mae_million_vnd": 169.9078336412341,
+        "mape_pct": 19.666826787501897,
+        "mdape_pct": 10.866785373977732,
+        "r2_log": 0.8974209782554217,
+        "rmse_million_vnd": 514.9342210207608
+      },
+      "mileage_unavailable": {
+        "n": 1252,
+        "mae_million_vnd": 174.85704366012942,
+        "mape_pct": 20.353695909362674,
+        "mdape_pct": 11.258576350911286,
+        "r2_log": 0.8873623468723343,
+        "rmse_million_vnd": 1844.6308519081083
+      }
+    }
+  },
+  {
+    "fold": 1,
+    "model": "hist_gradient_boosting",
+    "strategy": "native",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 170.3030549656115,
+        "mape_pct": 19.76250330813545,
+        "mdape_pct": 10.949974051232838,
+        "r2_log": 0.8974239772760746,
+        "rmse_million_vnd": 882.4143613889227
+      },
+      "mileage_available": {
+        "n": 6533,
+        "mae_million_vnd": 168.86081868960085,
+        "mape_pct": 19.66789516984572,
+        "mdape_pct": 10.832174317567835,
+        "r2_log": 0.8977798218393342,
+        "rmse_million_vnd": 513.2622059775816
+      },
+      "mileage_unavailable": {
+        "n": 1252,
+        "mae_million_vnd": 177.8287175783732,
+        "mape_pct": 20.256173409930046,
+        "mdape_pct": 11.695194612618224,
+        "r2_log": 0.8859004788097253,
+        "rmse_million_vnd": 1862.010691837044
+      }
+    }
+  },
+  {
+    "fold": 1,
+    "model": "hist_gradient_boosting",
+    "strategy": "native_indicator",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 170.3030549656115,
+        "mape_pct": 19.76250330813545,
+        "mdape_pct": 10.949974051232838,
+        "r2_log": 0.8974239772760746,
+        "rmse_million_vnd": 882.4143613889227
+      },
+      "mileage_available": {
+        "n": 6533,
+        "mae_million_vnd": 168.86081868960085,
+        "mape_pct": 19.66789516984572,
+        "mdape_pct": 10.832174317567835,
+        "r2_log": 0.8977798218393342,
+        "rmse_million_vnd": 513.2622059775816
+      },
+      "mileage_unavailable": {
+        "n": 1252,
+        "mae_million_vnd": 177.8287175783732,
+        "mape_pct": 20.256173409930046,
+        "mdape_pct": 11.695194612618224,
+        "r2_log": 0.8859004788097253,
+        "rmse_million_vnd": 1862.010691837044
+      }
+    }
+  },
+  {
+    "fold": 1,
+    "model": "hist_gradient_boosting",
+    "strategy": "without_mileage",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 172.3849699770514,
+        "mape_pct": 19.891637664775484,
+        "mdape_pct": 10.990639211034727,
+        "r2_log": 0.8962985809223096,
+        "rmse_million_vnd": 859.1939972098044
+      },
+      "mileage_available": {
+        "n": 6533,
+        "mae_million_vnd": 172.6424624546553,
+        "mape_pct": 19.765563778354473,
+        "mdape_pct": 10.908730478481639,
+        "r2_log": 0.8944735999243518,
+        "rmse_million_vnd": 535.7724875629739
+      },
+      "mileage_unavailable": {
+        "n": 1252,
+        "mae_million_vnd": 171.04136106635963,
+        "mape_pct": 20.54949764879183,
+        "mdape_pct": 11.411825876375389,
+        "r2_log": 0.8961058500976294,
+        "rmse_million_vnd": 1758.522553674431
+      }
+    }
+  },
+  {
+    "fold": 1,
+    "model": "xgboost",
+    "strategy": "median_original",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 177.57077855773923,
+        "mape_pct": 20.652674670553917,
+        "mdape_pct": 12.007127671232878,
+        "r2_log": 0.888429092050532,
+        "rmse_million_vnd": 898.5621100485873
+      },
+      "mileage_available": {
+        "n": 6533,
+        "mae_million_vnd": 177.04974827613654,
+        "mape_pct": 20.58608934071707,
+        "mdape_pct": 11.96663089983022,
+        "r2_log": 0.8892952410159104,
+        "rmse_million_vnd": 530.3369460231277
+      },
+      "mileage_unavailable": {
+        "n": 1252,
+        "mae_million_vnd": 180.28954120127793,
+        "mape_pct": 21.00012032536552,
+        "mdape_pct": 12.346477988394586,
+        "r2_log": 0.8733825922821934,
+        "rmse_million_vnd": 1884.9206468057312
+      }
+    }
+  },
+  {
+    "fold": 1,
+    "model": "xgboost",
+    "strategy": "native",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 177.51701479897235,
+        "mape_pct": 20.829965283777568,
+        "mdape_pct": 12.1154688,
+        "r2_log": 0.8877746641224045,
+        "rmse_million_vnd": 893.2124729612151
+      },
+      "mileage_available": {
+        "n": 6533,
+        "mae_million_vnd": 177.26594441236796,
+        "mape_pct": 20.80314530167763,
+        "mdape_pct": 12.032942562592048,
+        "r2_log": 0.8887579575413784,
+        "rmse_million_vnd": 521.1036734410023
+      },
+      "mileage_unavailable": {
+        "n": 1252,
+        "mae_million_vnd": 178.82711291054315,
+        "mape_pct": 20.96991332136455,
+        "mdape_pct": 12.521969142857142,
+        "r2_log": 0.8720522200795061,
+        "rmse_million_vnd": 1882.5466179074558
+      }
+    }
+  },
+  {
+    "fold": 1,
+    "model": "xgboost",
+    "strategy": "native_indicator",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 177.51701479897235,
+        "mape_pct": 20.829965283777568,
+        "mdape_pct": 12.1154688,
+        "r2_log": 0.8877746641224045,
+        "rmse_million_vnd": 893.2124729612151
+      },
+      "mileage_available": {
+        "n": 6533,
+        "mae_million_vnd": 177.26594441236796,
+        "mape_pct": 20.80314530167763,
+        "mdape_pct": 12.032942562592048,
+        "r2_log": 0.8887579575413784,
+        "rmse_million_vnd": 521.1036734410023
+      },
+      "mileage_unavailable": {
+        "n": 1252,
+        "mae_million_vnd": 178.82711291054315,
+        "mape_pct": 20.96991332136455,
+        "mdape_pct": 12.521969142857142,
+        "r2_log": 0.8720522200795061,
+        "rmse_million_vnd": 1882.5466179074558
+      }
+    }
+  },
+  {
+    "fold": 1,
+    "model": "xgboost",
+    "strategy": "without_mileage",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 179.68030048195246,
+        "mape_pct": 20.76095383268443,
+        "mdape_pct": 12.236807339449541,
+        "r2_log": 0.8882893574892314,
+        "rmse_million_vnd": 900.0723136620251
+      },
+      "mileage_available": {
+        "n": 6533,
+        "mae_million_vnd": 180.05131347374865,
+        "mape_pct": 20.605309025475442,
+        "mdape_pct": 12.20629260523322,
+        "r2_log": 0.887927283539806,
+        "rmse_million_vnd": 548.1878507267788
+      },
+      "mileage_unavailable": {
+        "n": 1252,
+        "mae_million_vnd": 177.7443357252396,
+        "mape_pct": 21.573116392985,
+        "mdape_pct": 12.437018032213373,
+        "r2_log": 0.8796707691210081,
+        "rmse_million_vnd": 1862.6203815883675
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "model": "baseline",
+    "strategy": "group_median",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 187.4432226962749,
+        "mape_pct": 40.25046603824658,
+        "mdape_pct": 9.387755102040817,
+        "r2_log": 0.7582558685972343,
+        "rmse_million_vnd": 549.8345739577524
+      },
+      "mileage_available": {
+        "n": 6540,
+        "mae_million_vnd": 190.8294663308104,
+        "mape_pct": 38.37478624480846,
+        "mdape_pct": 9.012080262080262,
+        "r2_log": 0.7639611713421965,
+        "rmse_million_vnd": 554.9864592456413
+      },
+      "mileage_unavailable": {
+        "n": 1245,
+        "mae_million_vnd": 169.6552440859438,
+        "mape_pct": 50.103434591728714,
+        "mdape_pct": 11.010830324909747,
+        "r2_log": 0.6992469667337916,
+        "rmse_million_vnd": 521.9371422577118
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "model": "ridge",
+    "strategy": "median_original",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 190.53249562799775,
+        "mape_pct": 24.298499843220796,
+        "mdape_pct": 12.641095500581928,
+        "r2_log": 0.868471542184782,
+        "rmse_million_vnd": 549.3400934551349
+      },
+      "mileage_available": {
+        "n": 6540,
+        "mae_million_vnd": 200.09269563870862,
+        "mape_pct": 24.173196687958818,
+        "mdape_pct": 12.505933495202056,
+        "r2_log": 0.8651247683658315,
+        "rmse_million_vnd": 574.2811483106941
+      },
+      "mileage_unavailable": {
+        "n": 1245,
+        "mae_million_vnd": 140.31264978860114,
+        "mape_pct": 24.956718827488533,
+        "mdape_pct": 13.348532800356317,
+        "r2_log": 0.8706947015747682,
+        "rmse_million_vnd": 393.1444490799189
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "model": "ridge",
+    "strategy": "median_log",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 190.58945929174791,
+        "mape_pct": 24.365573975643247,
+        "mdape_pct": 12.815969423491183,
+        "r2_log": 0.8681068778199145,
+        "rmse_million_vnd": 548.4043044688984
+      },
+      "mileage_available": {
+        "n": 6540,
+        "mae_million_vnd": 200.19942303701032,
+        "mape_pct": 24.257854940937936,
+        "mdape_pct": 12.671361168039859,
+        "r2_log": 0.8646429588735327,
+        "rmse_million_vnd": 573.354615493083
+      },
+      "mileage_unavailable": {
+        "n": 1245,
+        "mae_million_vnd": 140.10820395518888,
+        "mape_pct": 24.931423362769973,
+        "mdape_pct": 13.407422697298221,
+        "r2_log": 0.8709102142903942,
+        "rmse_million_vnd": 392.0774808984983
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "model": "ridge",
+    "strategy": "age_log",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 190.53148686118487,
+        "mape_pct": 24.359480737652206,
+        "mdape_pct": 12.810584162627684,
+        "r2_log": 0.8681636302126409,
+        "rmse_million_vnd": 548.5389593484927
+      },
+      "mileage_available": {
+        "n": 6540,
+        "mae_million_vnd": 200.3008157642384,
+        "mape_pct": 24.26153352644628,
+        "mdape_pct": 12.68507975579642,
+        "r2_log": 0.8645604021987003,
+        "rmse_million_vnd": 573.9767557839123
+      },
+      "mileage_unavailable": {
+        "n": 1245,
+        "mae_million_vnd": 139.21308443068685,
+        "mape_pct": 24.873998618203796,
+        "mdape_pct": 13.570720327621116,
+        "r2_log": 0.8717150299995465,
+        "rmse_million_vnd": 388.4569088928217
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "model": "ridge",
+    "strategy": "without_mileage",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 191.020156231168,
+        "mape_pct": 24.398895265880306,
+        "mdape_pct": 12.900919133519261,
+        "r2_log": 0.8675099759733749,
+        "rmse_million_vnd": 550.8555944979026
+      },
+      "mileage_available": {
+        "n": 6540,
+        "mae_million_vnd": 200.95751114148396,
+        "mape_pct": 24.191424976871687,
+        "mdape_pct": 12.808456158161245,
+        "r2_log": 0.8639909839562475,
+        "rmse_million_vnd": 577.6723051237168
+      },
+      "mileage_unavailable": {
+        "n": 1245,
+        "mae_million_vnd": 138.8191111601105,
+        "mape_pct": 25.488739193684594,
+        "mdape_pct": 13.115601227494139,
+        "r2_log": 0.8705356496441905,
+        "rmse_million_vnd": 380.0892645630135
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "model": "hist_gradient_boosting",
+    "strategy": "median_original",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 159.01182045889576,
+        "mape_pct": 20.604071480634953,
+        "mdape_pct": 10.992334222088587,
+        "r2_log": 0.9024819715277566,
+        "rmse_million_vnd": 451.7601726954775
+      },
+      "mileage_available": {
+        "n": 6540,
+        "mae_million_vnd": 166.5574261232727,
+        "mape_pct": 20.50953587423161,
+        "mdape_pct": 10.872490237772904,
+        "r2_log": 0.900963908372356,
+        "rmse_million_vnd": 469.88598711551043
+      },
+      "mileage_unavailable": {
+        "n": 1245,
+        "mae_million_vnd": 119.3746629930117,
+        "mape_pct": 21.100668160054934,
+        "mdape_pct": 11.852895949463408,
+        "r2_log": 0.899003999530389,
+        "rmse_million_vnd": 341.07565512387987
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "model": "hist_gradient_boosting",
+    "strategy": "native",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 159.48873268816396,
+        "mape_pct": 20.545005399104458,
+        "mdape_pct": 10.904293946829933,
+        "r2_log": 0.9029971009431583,
+        "rmse_million_vnd": 452.24173757117114
+      },
+      "mileage_available": {
+        "n": 6540,
+        "mae_million_vnd": 167.01777257978392,
+        "mape_pct": 20.475087213446372,
+        "mdape_pct": 10.794920924080976,
+        "r2_log": 0.9015677560090041,
+        "rmse_million_vnd": 470.39242463656797
+      },
+      "mileage_unavailable": {
+        "n": 1245,
+        "mae_million_vnd": 119.93859542616046,
+        "mape_pct": 20.912286470754157,
+        "mdape_pct": 11.593515156665585,
+        "r2_log": 0.8991080574917024,
+        "rmse_million_vnd": 341.3990587951875
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "model": "hist_gradient_boosting",
+    "strategy": "native_indicator",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 159.48873268816396,
+        "mape_pct": 20.545005399104458,
+        "mdape_pct": 10.904293946829933,
+        "r2_log": 0.9029971009431583,
+        "rmse_million_vnd": 452.24173757117114
+      },
+      "mileage_available": {
+        "n": 6540,
+        "mae_million_vnd": 167.01777257978392,
+        "mape_pct": 20.475087213446372,
+        "mdape_pct": 10.794920924080976,
+        "r2_log": 0.9015677560090041,
+        "rmse_million_vnd": 470.39242463656797
+      },
+      "mileage_unavailable": {
+        "n": 1245,
+        "mae_million_vnd": 119.93859542616046,
+        "mape_pct": 20.912286470754157,
+        "mdape_pct": 11.593515156665585,
+        "r2_log": 0.8991080574917024,
+        "rmse_million_vnd": 341.3990587951875
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "model": "hist_gradient_boosting",
+    "strategy": "without_mileage",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 158.26242908253013,
+        "mape_pct": 20.68003835447065,
+        "mdape_pct": 10.993533158487693,
+        "r2_log": 0.9023630577416458,
+        "rmse_million_vnd": 457.5456010150361
+      },
+      "mileage_available": {
+        "n": 6540,
+        "mae_million_vnd": 167.4725630496427,
+        "mape_pct": 20.61122569941842,
+        "mdape_pct": 10.959120156610322,
+        "r2_log": 0.9001971222537848,
+        "rmse_million_vnd": 480.6509998842859
+      },
+      "mileage_unavailable": {
+        "n": 1245,
+        "mae_million_vnd": 109.88148438781838,
+        "mape_pct": 21.041512060528174,
+        "mdape_pct": 11.276747937188459,
+        "r2_log": 0.9023186681208804,
+        "rmse_million_vnd": 308.99239236013125
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "model": "xgboost",
+    "strategy": "median_original",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 167.0667521398844,
+        "mape_pct": 21.792641928855385,
+        "mdape_pct": 12.264428592057762,
+        "r2_log": 0.893717028824694,
+        "rmse_million_vnd": 466.9937995373181
+      },
+      "mileage_available": {
+        "n": 6540,
+        "mae_million_vnd": 174.3929623039755,
+        "mape_pct": 21.600820028635795,
+        "mdape_pct": 12.139779310344828,
+        "r2_log": 0.8921980850313319,
+        "rmse_million_vnd": 484.490378620036
+      },
+      "mileage_unavailable": {
+        "n": 1245,
+        "mae_million_vnd": 128.58208188032128,
+        "mape_pct": 22.80028468181614,
+        "mdape_pct": 13.005223529411763,
+        "r2_log": 0.889205051670305,
+        "rmse_million_vnd": 361.43124476057613
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "model": "xgboost",
+    "strategy": "native",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 168.09217115208736,
+        "mape_pct": 21.852140763588707,
+        "mdape_pct": 12.355085128205129,
+        "r2_log": 0.8939717977865669,
+        "rmse_million_vnd": 462.6110116938715
+      },
+      "mileage_available": {
+        "n": 6540,
+        "mae_million_vnd": 175.93678070917431,
+        "mape_pct": 21.73934753123117,
+        "mdape_pct": 12.302663661971831,
+        "r2_log": 0.8922859638806674,
+        "rmse_million_vnd": 480.44697490584207
+      },
+      "mileage_unavailable": {
+        "n": 1245,
+        "mae_million_vnd": 126.88434263534135,
+        "mape_pct": 22.444644972117423,
+        "mdape_pct": 12.717069473684212,
+        "r2_log": 0.8903781233996955,
+        "rmse_million_vnd": 354.47349657667746
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "model": "xgboost",
+    "strategy": "native_indicator",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 168.09217115208736,
+        "mape_pct": 21.852140763588707,
+        "mdape_pct": 12.355085128205129,
+        "r2_log": 0.8939717977865669,
+        "rmse_million_vnd": 462.6110116938715
+      },
+      "mileage_available": {
+        "n": 6540,
+        "mae_million_vnd": 175.93678070917431,
+        "mape_pct": 21.73934753123117,
+        "mdape_pct": 12.302663661971831,
+        "r2_log": 0.8922859638806674,
+        "rmse_million_vnd": 480.44697490584207
+      },
+      "mileage_unavailable": {
+        "n": 1245,
+        "mae_million_vnd": 126.88434263534135,
+        "mape_pct": 22.444644972117423,
+        "mdape_pct": 12.717069473684212,
+        "r2_log": 0.8903781233996955,
+        "rmse_million_vnd": 354.47349657667746
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "model": "xgboost",
+    "strategy": "without_mileage",
+    "scores": {
+      "all": {
+        "n": 7785,
+        "mae_million_vnd": 168.96384308734747,
+        "mape_pct": 22.0150070072469,
+        "mdape_pct": 12.472513488372092,
+        "r2_log": 0.8929874469207972,
+        "rmse_million_vnd": 477.37225283549424
+      },
+      "mileage_available": {
+        "n": 6540,
+        "mae_million_vnd": 178.1475889565749,
+        "mape_pct": 21.83370180716757,
+        "mdape_pct": 12.41895145035085,
+        "r2_log": 0.890527718207208,
+        "rmse_million_vnd": 501.8691649062598
+      },
+      "mileage_unavailable": {
+        "n": 1245,
+        "mae_million_vnd": 120.72151538875502,
+        "mape_pct": 22.96740540766361,
+        "mdape_pct": 12.65557142857143,
+        "r2_log": 0.8933954289112672,
+        "rmse_million_vnd": 319.1754397330437
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "model": "baseline",
+    "strategy": "group_median",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 169.64735167767213,
+        "mape_pct": 34.87907371126103,
+        "mdape_pct": 9.090909090909092,
+        "r2_log": 0.7657649044681665,
+        "rmse_million_vnd": 509.933893987733
+      },
+      "mileage_available": {
+        "n": 6491,
+        "mae_million_vnd": 170.6884386324141,
+        "mape_pct": 33.555239698144426,
+        "mdape_pct": 8.833333333333334,
+        "r2_log": 0.770713716086455,
+        "rmse_million_vnd": 518.0460475757675
+      },
+      "mileage_unavailable": {
+        "n": 1293,
+        "mae_million_vnd": 164.42098244083527,
+        "mape_pct": 41.52486379566923,
+        "mdape_pct": 10.256410256410255,
+        "r2_log": 0.7212449091023792,
+        "rmse_million_vnd": 467.08589663464124
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "model": "ridge",
+    "strategy": "median_original",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 164.741538467115,
+        "mape_pct": 23.835234534674722,
+        "mdape_pct": 12.543176454682762,
+        "r2_log": 0.8661558637395892,
+        "rmse_million_vnd": 440.88527783805995
+      },
+      "mileage_available": {
+        "n": 6491,
+        "mae_million_vnd": 170.34536261001028,
+        "mape_pct": 23.148497457009167,
+        "mdape_pct": 12.250774625544363,
+        "r2_log": 0.8660648868014154,
+        "rmse_million_vnd": 458.7811432255636
+      },
+      "mileage_unavailable": {
+        "n": 1293,
+        "mae_million_vnd": 136.6097345138793,
+        "mape_pct": 27.28272902123862,
+        "mdape_pct": 14.11678736655802,
+        "r2_log": 0.8555146034882117,
+        "rmse_million_vnd": 336.97853483525836
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "model": "ridge",
+    "strategy": "median_log",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 164.61978799087146,
+        "mape_pct": 23.88489754838323,
+        "mdape_pct": 12.600312648113746,
+        "r2_log": 0.865876158638249,
+        "rmse_million_vnd": 439.13781391855423
+      },
+      "mileage_available": {
+        "n": 6491,
+        "mae_million_vnd": 170.18232983343208,
+        "mape_pct": 23.207583281911404,
+        "mdape_pct": 12.28307536523983,
+        "r2_log": 0.8657391129359362,
+        "rmse_million_vnd": 456.82571380514884
+      },
+      "mileage_unavailable": {
+        "n": 1293,
+        "mae_million_vnd": 136.69522565517065,
+        "mape_pct": 27.28508850249664,
+        "mdape_pct": 14.40201254210542,
+        "r2_log": 0.8554452604288441,
+        "rmse_million_vnd": 336.5780496870223
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "model": "ridge",
+    "strategy": "age_log",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 164.7606439339744,
+        "mape_pct": 23.91951482062017,
+        "mdape_pct": 12.644398214564806,
+        "r2_log": 0.8657270794488566,
+        "rmse_million_vnd": 439.6033813899525
+      },
+      "mileage_available": {
+        "n": 6491,
+        "mae_million_vnd": 170.24219454870976,
+        "mape_pct": 23.1961599404677,
+        "mdape_pct": 12.274330370176306,
+        "r2_log": 0.8657665009859196,
+        "rmse_million_vnd": 457.357033394769
+      },
+      "mileage_unavailable": {
+        "n": 1293,
+        "mae_million_vnd": 137.24266633130836,
+        "mape_pct": 27.550834640472967,
+        "mdape_pct": 14.339789778719252,
+        "r2_log": 0.8543891443658044,
+        "rmse_million_vnd": 336.61447818821364
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "model": "ridge",
+    "strategy": "without_mileage",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 165.7265764560383,
+        "mape_pct": 23.958170591033365,
+        "mdape_pct": 12.692311727481023,
+        "r2_log": 0.865207631172253,
+        "rmse_million_vnd": 443.16147953485284
+      },
+      "mileage_available": {
+        "n": 6491,
+        "mae_million_vnd": 171.43772113895807,
+        "mape_pct": 23.12158001092588,
+        "mdape_pct": 12.34658957619733,
+        "r2_log": 0.8654348513229737,
+        "rmse_million_vnd": 462.3896908601644
+      },
+      "mileage_unavailable": {
+        "n": 1293,
+        "mae_million_vnd": 137.05601177171303,
+        "mape_pct": 28.15794588529297,
+        "mdape_pct": 14.522704515668702,
+        "r2_log": 0.8528744878395713,
+        "rmse_million_vnd": 330.123193221715
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "model": "hist_gradient_boosting",
+    "strategy": "median_original",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 140.48673076183974,
+        "mape_pct": 20.16081687862667,
+        "mdape_pct": 10.650091225528389,
+        "r2_log": 0.899724798299222,
+        "rmse_million_vnd": 381.53540669968703
+      },
+      "mileage_available": {
+        "n": 6491,
+        "mae_million_vnd": 144.21749913193895,
+        "mape_pct": 19.683668027154194,
+        "mdape_pct": 10.419540850391762,
+        "r2_log": 0.9003202090449536,
+        "rmse_million_vnd": 390.240535795262
+      },
+      "mileage_unavailable": {
+        "n": 1293,
+        "mae_million_vnd": 121.75786959377004,
+        "mape_pct": 22.556155776467207,
+        "mdape_pct": 11.99690208322671,
+        "r2_log": 0.8883882000840524,
+        "rmse_million_vnd": 334.4280563617474
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "model": "hist_gradient_boosting",
+    "strategy": "native",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 140.36134638513312,
+        "mape_pct": 20.210006277106086,
+        "mdape_pct": 10.700108358269048,
+        "r2_log": 0.8993196939576663,
+        "rmse_million_vnd": 378.60601513302186
+      },
+      "mileage_available": {
+        "n": 6491,
+        "mae_million_vnd": 143.88419101731117,
+        "mape_pct": 19.667760660260733,
+        "mdape_pct": 10.501815697158907,
+        "r2_log": 0.9003165647321788,
+        "rmse_million_vnd": 386.20759850480886
+      },
+      "mileage_unavailable": {
+        "n": 1293,
+        "mae_million_vnd": 122.67628489443878,
+        "mape_pct": 22.93213798549215,
+        "mdape_pct": 12.187602138646184,
+        "r2_log": 0.8859141312141109,
+        "rmse_million_vnd": 337.8707401887795
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "model": "hist_gradient_boosting",
+    "strategy": "native_indicator",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 140.36134638513312,
+        "mape_pct": 20.210006277106086,
+        "mdape_pct": 10.700108358269048,
+        "r2_log": 0.8993196939576663,
+        "rmse_million_vnd": 378.60601513302186
+      },
+      "mileage_available": {
+        "n": 6491,
+        "mae_million_vnd": 143.88419101731117,
+        "mape_pct": 19.667760660260733,
+        "mdape_pct": 10.501815697158907,
+        "r2_log": 0.9003165647321788,
+        "rmse_million_vnd": 386.20759850480886
+      },
+      "mileage_unavailable": {
+        "n": 1293,
+        "mae_million_vnd": 122.67628489443878,
+        "mape_pct": 22.93213798549215,
+        "mdape_pct": 12.187602138646184,
+        "r2_log": 0.8859141312141109,
+        "rmse_million_vnd": 337.8707401887795
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "model": "hist_gradient_boosting",
+    "strategy": "without_mileage",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 139.7940896284689,
+        "mape_pct": 20.2895962877598,
+        "mdape_pct": 10.638320896895781,
+        "r2_log": 0.8978962499540282,
+        "rmse_million_vnd": 378.5843037148221
+      },
+      "mileage_available": {
+        "n": 6491,
+        "mae_million_vnd": 143.88152991513303,
+        "mape_pct": 19.585300139092443,
+        "mdape_pct": 10.435612987854416,
+        "r2_log": 0.8987145183444298,
+        "rmse_million_vnd": 389.3432664039155
+      },
+      "mileage_unavailable": {
+        "n": 1293,
+        "mae_million_vnd": 119.2746968204745,
+        "mape_pct": 23.825239211966935,
+        "mdape_pct": 11.940617323885256,
+        "r2_log": 0.8852781066875215,
+        "rmse_million_vnd": 319.13855608737947
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "model": "xgboost",
+    "strategy": "median_original",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 149.65412142073484,
+        "mape_pct": 21.64317360206567,
+        "mdape_pct": 12.363888091596062,
+        "r2_log": 0.8896532987389265,
+        "rmse_million_vnd": 390.1961271327263
+      },
+      "mileage_available": {
+        "n": 6491,
+        "mae_million_vnd": 154.37532729101835,
+        "mape_pct": 21.173919338874576,
+        "mdape_pct": 12.29896911392405,
+        "r2_log": 0.8900847121208492,
+        "rmse_million_vnd": 400.62379641422456
+      },
+      "mileage_unavailable": {
+        "n": 1293,
+        "mae_million_vnd": 125.95315676179429,
+        "mape_pct": 23.998880811944556,
+        "mdape_pct": 12.8441472,
+        "r2_log": 0.8783127092736451,
+        "rmse_million_vnd": 332.9491754824725
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "model": "xgboost",
+    "strategy": "native",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 149.0352099746917,
+        "mape_pct": 21.521867833782682,
+        "mdape_pct": 12.258513505582137,
+        "r2_log": 0.8896392621898109,
+        "rmse_million_vnd": 394.5809667240823
+      },
+      "mileage_available": {
+        "n": 6491,
+        "mae_million_vnd": 153.78524293175167,
+        "mape_pct": 21.009127955515755,
+        "mdape_pct": 12.192317948717948,
+        "r2_log": 0.8903046935685677,
+        "rmse_million_vnd": 406.2202406371046
+      },
+      "mileage_unavailable": {
+        "n": 1293,
+        "mae_million_vnd": 125.18953021887084,
+        "mape_pct": 24.095877539761492,
+        "mdape_pct": 12.758806153846153,
+        "r2_log": 0.8771110613985971,
+        "rmse_million_vnd": 330.00453359067575
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "model": "xgboost",
+    "strategy": "native_indicator",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 149.0352099746917,
+        "mape_pct": 21.521867833782682,
+        "mdape_pct": 12.258513505582137,
+        "r2_log": 0.8896392621898109,
+        "rmse_million_vnd": 394.5809667240823
+      },
+      "mileage_available": {
+        "n": 6491,
+        "mae_million_vnd": 153.78524293175167,
+        "mape_pct": 21.009127955515755,
+        "mdape_pct": 12.192317948717948,
+        "r2_log": 0.8903046935685677,
+        "rmse_million_vnd": 406.2202406371046
+      },
+      "mileage_unavailable": {
+        "n": 1293,
+        "mae_million_vnd": 125.18953021887084,
+        "mape_pct": 24.095877539761492,
+        "mdape_pct": 12.758806153846153,
+        "r2_log": 0.8771110613985971,
+        "rmse_million_vnd": 330.00453359067575
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "model": "xgboost",
+    "strategy": "without_mileage",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 150.48247255588385,
+        "mape_pct": 21.60338961987988,
+        "mdape_pct": 12.296323745819397,
+        "r2_log": 0.88832274008964,
+        "rmse_million_vnd": 398.8201540944822
+      },
+      "mileage_available": {
+        "n": 6491,
+        "mae_million_vnd": 155.39318917855493,
+        "mape_pct": 20.912815641252326,
+        "mdape_pct": 12.243156264236903,
+        "r2_log": 0.8890224200034148,
+        "rmse_million_vnd": 412.32479523960814
+      },
+      "mileage_unavailable": {
+        "n": 1293,
+        "mae_million_vnd": 125.83014340061872,
+        "mape_pct": 25.070145764714713,
+        "mdape_pct": 12.594044498480242,
+        "r2_log": 0.8755116959624901,
+        "rmse_million_vnd": 322.59283551200815
+      }
+    }
+  },
+  {
+    "fold": 4,
+    "model": "baseline",
+    "strategy": "group_median",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 192.74651924010792,
+        "mape_pct": 40.22474041581627,
+        "mdape_pct": 9.47474533106961,
+        "r2_log": 0.7441815075007382,
+        "rmse_million_vnd": 703.3099859277394
+      },
+      "mileage_available": {
+        "n": 6580,
+        "mae_million_vnd": 194.54337346056232,
+        "mape_pct": 39.78415390699399,
+        "mdape_pct": 9.109458901280462,
+        "r2_log": 0.7467597624164459,
+        "rmse_million_vnd": 707.4941884366989
+      },
+      "mileage_unavailable": {
+        "n": 1204,
+        "mae_million_vnd": 182.92650198878738,
+        "mape_pct": 42.63259691751941,
+        "mdape_pct": 11.49815897769114,
+        "r2_log": 0.7110499946399772,
+        "rmse_million_vnd": 679.9881330210749
+      }
+    }
+  },
+  {
+    "fold": 4,
+    "model": "ridge",
+    "strategy": "median_original",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 189.40405876912354,
+        "mape_pct": 25.02844243533811,
+        "mdape_pct": 12.759959777535915,
+        "r2_log": 0.8559115310261316,
+        "rmse_million_vnd": 655.3183922302287
+      },
+      "mileage_available": {
+        "n": 6580,
+        "mae_million_vnd": 193.10195617829018,
+        "mape_pct": 25.18759380021346,
+        "mdape_pct": 12.512758416312135,
+        "r2_log": 0.8550182479525588,
+        "rmse_million_vnd": 659.5963370410402
+      },
+      "mileage_unavailable": {
+        "n": 1204,
+        "mae_million_vnd": 169.1946194399568,
+        "mape_pct": 24.158661720321664,
+        "mdape_pct": 14.202203367187124,
+        "r2_log": 0.8501589576647298,
+        "rmse_million_vnd": 631.4271068123511
+      }
+    }
+  },
+  {
+    "fold": 4,
+    "model": "ridge",
+    "strategy": "median_log",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 189.42714869579456,
+        "mape_pct": 25.075805713892546,
+        "mdape_pct": 12.759869685369713,
+        "r2_log": 0.8558196174065434,
+        "rmse_million_vnd": 652.3092743659334
+      },
+      "mileage_available": {
+        "n": 6580,
+        "mae_million_vnd": 193.16632591031333,
+        "mape_pct": 25.248084048913668,
+        "mdape_pct": 12.560849749073999,
+        "r2_log": 0.8548814703345342,
+        "rmse_million_vnd": 656.2307141051904
+      },
+      "mileage_unavailable": {
+        "n": 1204,
+        "mae_million_vnd": 168.9921104304008,
+        "mape_pct": 24.1342845806376,
+        "mdape_pct": 14.332290023643464,
+        "r2_log": 0.8503071527352307,
+        "rmse_million_vnd": 630.4473859627512
+      }
+    }
+  },
+  {
+    "fold": 4,
+    "model": "ridge",
+    "strategy": "age_log",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 189.39517166794383,
+        "mape_pct": 25.08354065768538,
+        "mdape_pct": 12.735476587443026,
+        "r2_log": 0.8558087060576741,
+        "rmse_million_vnd": 652.6382012585035
+      },
+      "mileage_available": {
+        "n": 6580,
+        "mae_million_vnd": 193.20152479031344,
+        "mape_pct": 25.23690558538624,
+        "mdape_pct": 12.483095658547008,
+        "r2_log": 0.8548977863005758,
+        "rmse_million_vnd": 657.0384115287392
+      },
+      "mileage_unavailable": {
+        "n": 1204,
+        "mae_million_vnd": 168.5930092549936,
+        "mape_pct": 24.24538349466907,
+        "mdape_pct": 14.220020959292988,
+        "r2_log": 0.850145584717258,
+        "rmse_million_vnd": 628.0461470522548
+      }
+    }
+  },
+  {
+    "fold": 4,
+    "model": "ridge",
+    "strategy": "without_mileage",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 189.76850497689347,
+        "mape_pct": 25.077737627835873,
+        "mdape_pct": 12.837217484632184,
+        "r2_log": 0.8555351189427907,
+        "rmse_million_vnd": 656.581041566709
+      },
+      "mileage_available": {
+        "n": 6580,
+        "mae_million_vnd": 193.68394300934472,
+        "mape_pct": 25.10562898789516,
+        "mdape_pct": 12.542274609495246,
+        "r2_log": 0.854635123027986,
+        "rmse_million_vnd": 662.7840068020807
+      },
+      "mileage_unavailable": {
+        "n": 1204,
+        "mae_million_vnd": 168.37018084605495,
+        "mape_pct": 24.925308101930497,
+        "mdape_pct": 14.80948242771601,
+        "r2_log": 0.8497916195044518,
+        "rmse_million_vnd": 621.5885184431557
+      }
+    }
+  },
+  {
+    "fold": 4,
+    "model": "hist_gradient_boosting",
+    "strategy": "median_original",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 160.48776292649976,
+        "mape_pct": 21.419531530476117,
+        "mdape_pct": 10.978327831453775,
+        "r2_log": 0.8903194149434016,
+        "rmse_million_vnd": 534.7392988471479
+      },
+      "mileage_available": {
+        "n": 6580,
+        "mae_million_vnd": 161.94309085794728,
+        "mape_pct": 21.40567012798679,
+        "mdape_pct": 10.79491444381676,
+        "r2_log": 0.891175473504575,
+        "rmse_million_vnd": 522.0137035446663
+      },
+      "mileage_unavailable": {
+        "n": 1204,
+        "mae_million_vnd": 152.53422655696076,
+        "mape_pct": 21.49528570687128,
+        "mdape_pct": 12.097235743712261,
+        "r2_log": 0.8774868243985691,
+        "rmse_million_vnd": 599.5331256745969
+      }
+    }
+  },
+  {
+    "fold": 4,
+    "model": "hist_gradient_boosting",
+    "strategy": "native",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 159.0454394138606,
+        "mape_pct": 21.306339051117757,
+        "mdape_pct": 10.931292824433351,
+        "r2_log": 0.890873409543699,
+        "rmse_million_vnd": 524.910306528021
+      },
+      "mileage_available": {
+        "n": 6580,
+        "mae_million_vnd": 160.2882600003711,
+        "mape_pct": 21.32057060474591,
+        "mdape_pct": 10.719274651335638,
+        "r2_log": 0.8921977923365622,
+        "rmse_million_vnd": 508.9865882205947
+      },
+      "mileage_unavailable": {
+        "n": 1204,
+        "mae_million_vnd": 152.25328039455917,
+        "mape_pct": 21.2285619557081,
+        "mdape_pct": 12.123917383368006,
+        "r2_log": 0.8755043610291664,
+        "rmse_million_vnd": 604.5706562229808
+      }
+    }
+  },
+  {
+    "fold": 4,
+    "model": "hist_gradient_boosting",
+    "strategy": "native_indicator",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 159.0454394138606,
+        "mape_pct": 21.306339051117757,
+        "mdape_pct": 10.931292824433351,
+        "r2_log": 0.890873409543699,
+        "rmse_million_vnd": 524.910306528021
+      },
+      "mileage_available": {
+        "n": 6580,
+        "mae_million_vnd": 160.2882600003711,
+        "mape_pct": 21.32057060474591,
+        "mdape_pct": 10.719274651335638,
+        "r2_log": 0.8921977923365622,
+        "rmse_million_vnd": 508.9865882205947
+      },
+      "mileage_unavailable": {
+        "n": 1204,
+        "mae_million_vnd": 152.25328039455917,
+        "mape_pct": 21.2285619557081,
+        "mdape_pct": 12.123917383368006,
+        "r2_log": 0.8755043610291664,
+        "rmse_million_vnd": 604.5706562229808
+      }
+    }
+  },
+  {
+    "fold": 4,
+    "model": "hist_gradient_boosting",
+    "strategy": "without_mileage",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 159.67592243523035,
+        "mape_pct": 21.61471020881993,
+        "mdape_pct": 10.822064590646338,
+        "r2_log": 0.8887419226788734,
+        "rmse_million_vnd": 534.214851272069
+      },
+      "mileage_available": {
+        "n": 6580,
+        "mae_million_vnd": 162.39145500456704,
+        "mape_pct": 21.516221194245098,
+        "mdape_pct": 10.678912152529165,
+        "r2_log": 0.8890136345852523,
+        "rmse_million_vnd": 526.8363509589443
+      },
+      "mileage_unavailable": {
+        "n": 1204,
+        "mae_million_vnd": 144.83522118420439,
+        "mape_pct": 22.15296412568238,
+        "mdape_pct": 11.806298467140504,
+        "r2_log": 0.8790085495550481,
+        "rmse_million_vnd": 572.8627412269759
+      }
+    }
+  },
+  {
+    "fold": 4,
+    "model": "xgboost",
+    "strategy": "median_original",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 167.30861996492806,
+        "mape_pct": 22.347082660514506,
+        "mdape_pct": 12.219563636363636,
+        "r2_log": 0.882714905120464,
+        "rmse_million_vnd": 558.3053229006927
+      },
+      "mileage_available": {
+        "n": 6580,
+        "mae_million_vnd": 168.19048776094226,
+        "mape_pct": 22.43420160619948,
+        "mdape_pct": 12.038693366960908,
+        "r2_log": 0.8830980102479766,
+        "rmse_million_vnd": 545.1354658078667
+      },
+      "mileage_unavailable": {
+        "n": 1204,
+        "mae_million_vnd": 162.48910991694353,
+        "mape_pct": 21.870967492236176,
+        "mdape_pct": 13.989364259259258,
+        "r2_log": 0.8719222027358272,
+        "rmse_million_vnd": 625.3996834743856
+      }
+    }
+  },
+  {
+    "fold": 4,
+    "model": "xgboost",
+    "strategy": "native",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 167.89383610110482,
+        "mape_pct": 22.373838102989044,
+        "mdape_pct": 12.361708235294117,
+        "r2_log": 0.881558860257048,
+        "rmse_million_vnd": 572.7668436853978
+      },
+      "mileage_available": {
+        "n": 6580,
+        "mae_million_vnd": 169.10277700227965,
+        "mape_pct": 22.563998016512368,
+        "mdape_pct": 12.120732887773523,
+        "r2_log": 0.8817628651088469,
+        "rmse_million_vnd": 562.7171835753358
+      },
+      "mileage_unavailable": {
+        "n": 1204,
+        "mae_million_vnd": 161.28683350166114,
+        "mape_pct": 21.33459206396624,
+        "mdape_pct": 13.515289600000001,
+        "r2_log": 0.8716662594505793,
+        "rmse_million_vnd": 624.8404180690698
+      }
+    }
+  },
+  {
+    "fold": 4,
+    "model": "xgboost",
+    "strategy": "native_indicator",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 167.89383610110482,
+        "mape_pct": 22.373838102989044,
+        "mdape_pct": 12.361708235294117,
+        "r2_log": 0.881558860257048,
+        "rmse_million_vnd": 572.7668436853978
+      },
+      "mileage_available": {
+        "n": 6580,
+        "mae_million_vnd": 169.10277700227965,
+        "mape_pct": 22.563998016512368,
+        "mdape_pct": 12.120732887773523,
+        "r2_log": 0.8817628651088469,
+        "rmse_million_vnd": 562.7171835753358
+      },
+      "mileage_unavailable": {
+        "n": 1204,
+        "mae_million_vnd": 161.28683350166114,
+        "mape_pct": 21.33459206396624,
+        "mdape_pct": 13.515289600000001,
+        "r2_log": 0.8716662594505793,
+        "rmse_million_vnd": 624.8404180690698
+      }
+    }
+  },
+  {
+    "fold": 4,
+    "model": "xgboost",
+    "strategy": "without_mileage",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 168.789050104445,
+        "mape_pct": 22.428046385075493,
+        "mdape_pct": 12.166420395130377,
+        "r2_log": 0.8804874981471867,
+        "rmse_million_vnd": 571.745782994515
+      },
+      "mileage_available": {
+        "n": 6580,
+        "mae_million_vnd": 171.59749274787237,
+        "mape_pct": 22.434182845818622,
+        "mdape_pct": 11.958620385463277,
+        "r2_log": 0.8798538415409948,
+        "rmse_million_vnd": 566.2168728320023
+      },
+      "mileage_unavailable": {
+        "n": 1204,
+        "mae_million_vnd": 153.4405844950166,
+        "mape_pct": 22.39450991357235,
+        "mdape_pct": 13.59201972831766,
+        "r2_log": 0.8751257385872299,
+        "rmse_million_vnd": 601.0641195471557
+      }
+    }
+  },
+  {
+    "fold": 5,
+    "model": "baseline",
+    "strategy": "group_median",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 176.76023826959147,
+        "mape_pct": 35.03503059411443,
+        "mdape_pct": 9.321839080459771,
+        "r2_log": 0.7766553666853266,
+        "rmse_million_vnd": 592.9361331819262
+      },
+      "mileage_available": {
+        "n": 6529,
+        "mae_million_vnd": 174.33384850237402,
+        "mape_pct": 34.14491560053694,
+        "mdape_pct": 8.938547486033519,
+        "r2_log": 0.7781208593747855,
+        "rmse_million_vnd": 517.2957024402316
+      },
+      "mileage_unavailable": {
+        "n": 1255,
+        "mae_million_vnd": 189.38326519402392,
+        "mape_pct": 39.665756325642306,
+        "mdape_pct": 11.363636363636363,
+        "r2_log": 0.751444949193067,
+        "rmse_million_vnd": 887.9536910492915
+      }
+    }
+  },
+  {
+    "fold": 5,
+    "model": "ridge",
+    "strategy": "median_original",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 183.6460751238192,
+        "mape_pct": 23.472173994467642,
+        "mdape_pct": 12.533842952949394,
+        "r2_log": 0.8618866119441179,
+        "rmse_million_vnd": 618.1617758956965
+      },
+      "mileage_available": {
+        "n": 6529,
+        "mae_million_vnd": 187.65922222996957,
+        "mape_pct": 23.676532345186754,
+        "mdape_pct": 12.334815688976827,
+        "r2_log": 0.8535075908174957,
+        "rmse_million_vnd": 559.2358080884192
+      },
+      "mileage_unavailable": {
+        "n": 1255,
+        "mae_million_vnd": 162.76811699150372,
+        "mape_pct": 22.409022064710637,
+        "mdape_pct": 13.532552925735825,
+        "r2_log": 0.8933206962689811,
+        "rmse_million_vnd": 862.010526135901
+      }
+    }
+  },
+  {
+    "fold": 5,
+    "model": "ridge",
+    "strategy": "median_log",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 184.07216481490246,
+        "mape_pct": 23.612350168266044,
+        "mdape_pct": 12.660556434384343,
+        "r2_log": 0.8612529799682086,
+        "rmse_million_vnd": 617.9101210912174
+      },
+      "mileage_available": {
+        "n": 6529,
+        "mae_million_vnd": 188.17186193244882,
+        "mape_pct": 23.847735652277244,
+        "mdape_pct": 12.441874996522499,
+        "r2_log": 0.8527713200834265,
+        "rmse_million_vnd": 559.1939877903483
+      },
+      "mileage_unavailable": {
+        "n": 1255,
+        "mae_million_vnd": 162.74393973087047,
+        "mape_pct": 22.38778297694404,
+        "mdape_pct": 13.708002522141502,
+        "r2_log": 0.8931563968738814,
+        "rmse_million_vnd": 861.0320215150526
+      }
+    }
+  },
+  {
+    "fold": 5,
+    "model": "ridge",
+    "strategy": "age_log",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 184.01607570943057,
+        "mape_pct": 23.624317012350083,
+        "mdape_pct": 12.619159794987873,
+        "r2_log": 0.8612869302365287,
+        "rmse_million_vnd": 616.4800285948124
+      },
+      "mileage_available": {
+        "n": 6529,
+        "mae_million_vnd": 188.19001373712072,
+        "mape_pct": 23.826159994367774,
+        "mdape_pct": 12.4637175214827,
+        "r2_log": 0.8528831043691609,
+        "rmse_million_vnd": 559.5707571922346
+      },
+      "mileage_unavailable": {
+        "n": 1255,
+        "mae_million_vnd": 162.3016204243397,
+        "mape_pct": 22.574251012673983,
+        "mdape_pct": 13.856497685849401,
+        "r2_log": 0.8927988719903882,
+        "rmse_million_vnd": 853.3664036025883
+      }
+    }
+  },
+  {
+    "fold": 5,
+    "model": "ridge",
+    "strategy": "without_mileage",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 184.50443509141732,
+        "mape_pct": 23.587812831063527,
+        "mdape_pct": 12.665279472158373,
+        "r2_log": 0.8609404292831251,
+        "rmse_million_vnd": 616.0969215133184
+      },
+      "mileage_available": {
+        "n": 6529,
+        "mae_million_vnd": 188.93493158757045,
+        "mape_pct": 23.691779874331814,
+        "mdape_pct": 12.522082430256418,
+        "r2_log": 0.8523841262458853,
+        "rmse_million_vnd": 562.5611420239245
+      },
+      "mileage_unavailable": {
+        "n": 1255,
+        "mae_million_vnd": 161.45526248314306,
+        "mape_pct": 23.0469356792718,
+        "mdape_pct": 13.626047934537569,
+        "r2_log": 0.8931969720883746,
+        "rmse_million_vnd": 841.3371623830797
+      }
+    }
+  },
+  {
+    "fold": 5,
+    "model": "hist_gradient_boosting",
+    "strategy": "median_original",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 154.19348059998808,
+        "mape_pct": 19.91566863930152,
+        "mdape_pct": 10.735185405711476,
+        "r2_log": 0.8995580242409605,
+        "rmse_million_vnd": 509.3828180849657
+      },
+      "mileage_available": {
+        "n": 6529,
+        "mae_million_vnd": 157.69079249835337,
+        "mape_pct": 19.988418767221077,
+        "mdape_pct": 10.571297663787204,
+        "r2_log": 0.894799589763877,
+        "rmse_million_vnd": 464.7519876921561
+      },
+      "mileage_unavailable": {
+        "n": 1255,
+        "mae_million_vnd": 135.9990986203651,
+        "mape_pct": 19.537194069431557,
+        "mdape_pct": 11.838299300408627,
+        "r2_log": 0.915656568663676,
+        "rmse_million_vnd": 696.8875796417902
+      }
+    }
+  },
+  {
+    "fold": 5,
+    "model": "hist_gradient_boosting",
+    "strategy": "native",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 154.54563708266886,
+        "mape_pct": 19.961399271519266,
+        "mdape_pct": 10.734599296983394,
+        "r2_log": 0.8986192174752407,
+        "rmse_million_vnd": 511.1220776388037
+      },
+      "mileage_available": {
+        "n": 6529,
+        "mae_million_vnd": 158.0175046205989,
+        "mape_pct": 20.011534337794693,
+        "mdape_pct": 10.540896994230984,
+        "r2_log": 0.8941033337317614,
+        "rmse_million_vnd": 466.49258111779636
+      },
+      "mileage_unavailable": {
+        "n": 1255,
+        "mae_million_vnd": 136.48362660048136,
+        "mape_pct": 19.700577082107102,
+        "mdape_pct": 11.892041123551913,
+        "r2_log": 0.9134146258608543,
+        "rmse_million_vnd": 698.7334357306372
+      }
+    }
+  },
+  {
+    "fold": 5,
+    "model": "hist_gradient_boosting",
+    "strategy": "native_indicator",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 154.54563708266886,
+        "mape_pct": 19.961399271519266,
+        "mdape_pct": 10.734599296983394,
+        "r2_log": 0.8986192174752407,
+        "rmse_million_vnd": 511.1220776388037
+      },
+      "mileage_available": {
+        "n": 6529,
+        "mae_million_vnd": 158.0175046205989,
+        "mape_pct": 20.011534337794693,
+        "mdape_pct": 10.540896994230984,
+        "r2_log": 0.8941033337317614,
+        "rmse_million_vnd": 466.49258111779636
+      },
+      "mileage_unavailable": {
+        "n": 1255,
+        "mae_million_vnd": 136.48362660048136,
+        "mape_pct": 19.700577082107102,
+        "mdape_pct": 11.892041123551913,
+        "r2_log": 0.9134146258608543,
+        "rmse_million_vnd": 698.7334357306372
+      }
+    }
+  },
+  {
+    "fold": 5,
+    "model": "hist_gradient_boosting",
+    "strategy": "without_mileage",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 152.67143630558772,
+        "mape_pct": 19.939495229007132,
+        "mdape_pct": 10.628882707846785,
+        "r2_log": 0.8985228953297113,
+        "rmse_million_vnd": 486.782480990314
+      },
+      "mileage_available": {
+        "n": 6529,
+        "mae_million_vnd": 157.67987433639937,
+        "mape_pct": 19.874108463830137,
+        "mdape_pct": 10.398678823627765,
+        "r2_log": 0.8935519517662501,
+        "rmse_million_vnd": 473.98447848676847
+      },
+      "mileage_unavailable": {
+        "n": 1255,
+        "mae_million_vnd": 126.61558618354047,
+        "mape_pct": 20.279662710951847,
+        "mdape_pct": 11.709087783362266,
+        "r2_log": 0.9156152169262692,
+        "rmse_million_vnd": 548.5665372021272
+      }
+    }
+  },
+  {
+    "fold": 5,
+    "model": "xgboost",
+    "strategy": "median_original",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 167.3344466635406,
+        "mape_pct": 21.337126113814655,
+        "mdape_pct": 12.272042559704447,
+        "r2_log": 0.8872357495681216,
+        "rmse_million_vnd": 562.9168918163097
+      },
+      "mileage_available": {
+        "n": 6529,
+        "mae_million_vnd": 170.32719503614643,
+        "mape_pct": 21.384133115694475,
+        "mdape_pct": 12.097026250378903,
+        "r2_log": 0.8815576512964142,
+        "rmse_million_vnd": 503.48931269780843
+      },
+      "mileage_unavailable": {
+        "n": 1255,
+        "mae_million_vnd": 151.76500114581674,
+        "mape_pct": 21.09257733670442,
+        "mdape_pct": 13.204906666666666,
+        "r2_log": 0.907010371586137,
+        "rmse_million_vnd": 804.0966371365841
+      }
+    }
+  },
+  {
+    "fold": 5,
+    "model": "xgboost",
+    "strategy": "native",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 167.50627098162897,
+        "mape_pct": 21.22713311653991,
+        "mdape_pct": 12.229655465268676,
+        "r2_log": 0.8876912182883254,
+        "rmse_million_vnd": 572.1998566192252
+      },
+      "mileage_available": {
+        "n": 6529,
+        "mae_million_vnd": 169.88976206294993,
+        "mape_pct": 21.285356105927274,
+        "mdape_pct": 12.065304407627384,
+        "r2_log": 0.8822795731543209,
+        "rmse_million_vnd": 502.43866110999505
+      },
+      "mileage_unavailable": {
+        "n": 1255,
+        "mae_million_vnd": 155.1064197705179,
+        "mape_pct": 20.924234393264925,
+        "mdape_pct": 13.209738795180723,
+        "r2_log": 0.9061527032874083,
+        "rmse_million_vnd": 847.0099377717971
+      }
+    }
+  },
+  {
+    "fold": 5,
+    "model": "xgboost",
+    "strategy": "native_indicator",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 167.50627098162897,
+        "mape_pct": 21.22713311653991,
+        "mdape_pct": 12.229655465268676,
+        "r2_log": 0.8876912182883254,
+        "rmse_million_vnd": 572.1998566192252
+      },
+      "mileage_available": {
+        "n": 6529,
+        "mae_million_vnd": 169.88976206294993,
+        "mape_pct": 21.285356105927274,
+        "mdape_pct": 12.065304407627384,
+        "r2_log": 0.8822795731543209,
+        "rmse_million_vnd": 502.43866110999505
+      },
+      "mileage_unavailable": {
+        "n": 1255,
+        "mae_million_vnd": 155.1064197705179,
+        "mape_pct": 20.924234393264925,
+        "mdape_pct": 13.209738795180723,
+        "r2_log": 0.9061527032874083,
+        "rmse_million_vnd": 847.0099377717971
+      }
+    }
+  },
+  {
+    "fold": 5,
+    "model": "xgboost",
+    "strategy": "without_mileage",
+    "scores": {
+      "all": {
+        "n": 7784,
+        "mae_million_vnd": 166.9385658729445,
+        "mape_pct": 21.40152280350731,
+        "mdape_pct": 12.425797411408379,
+        "r2_log": 0.889045704027589,
+        "rmse_million_vnd": 531.1815229235597
+      },
+      "mileage_available": {
+        "n": 6529,
+        "mae_million_vnd": 172.1995865794149,
+        "mape_pct": 21.354115274582192,
+        "mdape_pct": 12.287672558139535,
+        "r2_log": 0.8830569484884948,
+        "rmse_million_vnd": 506.65044523765187
+      },
+      "mileage_unavailable": {
+        "n": 1255,
+        "mae_million_vnd": 139.56868205418328,
+        "mape_pct": 21.648155278688257,
+        "mdape_pct": 13.038712195121951,
+        "r2_log": 0.9105377617698414,
+        "rmse_million_vnd": 643.8960935554156
+      }
+    }
+  }
+]

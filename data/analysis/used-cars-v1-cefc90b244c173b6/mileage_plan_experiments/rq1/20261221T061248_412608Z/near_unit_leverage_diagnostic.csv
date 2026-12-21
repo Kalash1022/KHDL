@@ -1,0 +1,13 @@
+﻿model,observation_id,source,leverage,brand,brand_level_n,fuel,fuel_level_n,transmission,transmission_level_n,body_type,body_type_level_n,origin,origin_level_n
+complete_with_mileage,8d7aff257eaaca01b5be9e41bd018453620c27ee0e2f0f7b00167e44a7defd8e,bonbanh,1.0000000000000109,VinFast,1914,electric,1359,-,1,sedan,7840,domestic,7523
+complete_with_mileage,729f39d13a433d2f1f97023b0f12472e3002f6c5788b53a1444e38d58b27c29b,oto,0.9999999999999899,Hyundai,3144,gasoline,24369,số hỗn hợp,1,sedan,7840,trong nước,1771
+complete_with_mileage,d1cbec5d9790462e8ce5de98098844a759d688525b0deb07e8713df3613291ac,oto,0.9999999999999996,Mitsubishi,2255,diesel,5186,automatic,27379,xe tải,1,trong nước,1771
+complete_with_mileage,79023eefc5018c9382a356cf8f3c2cad6af3cafe92de5307facd94fe9830a124,oto,0.999999999999999,Ford,3259,gasoline,24369,__MISSING__,1,__MISSING__,2914,imported,8206
+complete_without_mileage,8d7aff257eaaca01b5be9e41bd018453620c27ee0e2f0f7b00167e44a7defd8e,bonbanh,1.0000000000000064,VinFast,1914,electric,1359,-,1,sedan,7840,domestic,7523
+complete_without_mileage,729f39d13a433d2f1f97023b0f12472e3002f6c5788b53a1444e38d58b27c29b,oto,0.9999999999999917,Hyundai,3144,gasoline,24369,số hỗn hợp,1,sedan,7840,trong nước,1771
+complete_without_mileage,d1cbec5d9790462e8ce5de98098844a759d688525b0deb07e8713df3613291ac,oto,1.0000000000000022,Mitsubishi,2255,diesel,5186,automatic,27379,xe tải,1,trong nước,1771
+complete_without_mileage,79023eefc5018c9382a356cf8f3c2cad6af3cafe92de5307facd94fe9830a124,oto,1.0000000000000002,Ford,3259,gasoline,24369,__MISSING__,1,__MISSING__,2914,imported,8206
+full_without_mileage,8d7aff257eaaca01b5be9e41bd018453620c27ee0e2f0f7b00167e44a7defd8e,bonbanh,1.0000000000000684,VinFast,2167,electric,1514,-,1,sedan,9628,domestic,9654
+full_without_mileage,729f39d13a433d2f1f97023b0f12472e3002f6c5788b53a1444e38d58b27c29b,oto,0.9999999999999998,Hyundai,3840,gasoline,29191,số hỗn hợp,1,sedan,9628,trong nước,2083
+full_mileage_missing_indicator,8d7aff257eaaca01b5be9e41bd018453620c27ee0e2f0f7b00167e44a7defd8e,bonbanh,1.0000000000000686,VinFast,2167,electric,1514,-,1,sedan,9628,domestic,9654
+full_mileage_missing_indicator,729f39d13a433d2f1f97023b0f12472e3002f6c5788b53a1444e38d58b27c29b,oto,1.0000000000000009,Hyundai,3840,gasoline,29191,số hỗn hợp,1,sedan,9628,trong nước,2083

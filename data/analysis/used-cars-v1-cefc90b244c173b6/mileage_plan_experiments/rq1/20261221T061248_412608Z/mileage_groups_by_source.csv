@@ -1,0 +1,7 @@
+﻿source,analysis_mileage_group,n,median_age,median_price_vnd,percent_within_source
+bonbanh,eligible,17679,5.0,595000000.0,79.84013006367701
+bonbanh,not_eligible,4464,8.0,365000000.0,20.15986993632299
+chotot,eligible,18180,6.0,425000000.0,89.66707768187423
+chotot,not_eligible,2095,7.0,398000000.0,10.332922318125771
+oto,eligible,5057,5.0,650000000.0,80.96381684277938
+oto,not_eligible,1189,7.0,458800000.0,19.03618315722062
