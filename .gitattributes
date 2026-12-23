@@ -15,3 +15,8 @@
 data/** -text
 data/raw/all_sources.csv filter=lfs diff=lfs merge=lfs -text
 data/datasets/**/inputs/raw/all_sources.csv filter=lfs diff=lfs merge=lfs -text
+
+# These experiment artifacts carry hashes of exact bytes, including CSV line endings.
+reports/filtered_research/** -text
+reports/filtered_model_comparison/** -text
+reports/filtered_hgb_nan/** -text

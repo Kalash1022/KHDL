@@ -1,5 +1,7 @@
 # Phân tích và dự đoán giá rao bán ô tô cũ
 
+> **Kết quả lịch sử — dataset gốc 48.664 tin.** Phạm vi chính đã chọn là tập 48.607 tin sau rà soát giá; xem [kết quả trên tập chính](BAO_CAO_RQ1_RQ2_TAP_RA_SOAT_GIA.md) và [đối chiếu phạm vi](PHAM_VI_KET_QUA_CHINH.md).
+
 ## Câu hỏi và dữ liệu
 
 - **RQ1:** Trong các tin rao được thu thập, tuổi xe liên hệ như thế nào với giá rao sau khi xét một số đặc điểm khác?

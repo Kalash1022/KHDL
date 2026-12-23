@@ -6,15 +6,18 @@
 
 ```powershell
 git lfs install
-git clone https://github.com/Kalash1022/car-data-lab.git
-cd car-data-lab
+git clone https://github.com/Kalash1022/KHDL.git
+cd KHDL
 git lfs pull
 python -m venv .venv
 & '.\.venv\Scripts\python.exe' -m pip install -r requirements.txt
+& '.\.venv\Scripts\python.exe' -m pip install -r requirements-models.txt
 & '.\.venv\Scripts\python.exe' -m car_data dashboard
 ```
 
 Mở **http://127.0.0.1:8501/**. Repo kèm dữ liệu thô, dữ liệu đã xử lý, các dataset có phiên bản và kết quả EDA trong `data/`; có thể xem giao diện và chạy notebook ngay sau khi clone. Dashboard kiểm tra manifest và hash CSV rồi xuất dữ liệu cho giao diện (`mode: verified_source_datasets`). Vào **Thu thập dữ liệu** để crawl và xử lý dữ liệu mới trên máy.
+
+`requirements-models.txt` cố định các thư viện của môi trường Python 3.11 đã dùng để lưu các mô hình trên tập 48.607 tin; mô hình joblib có thể không tương thích với phiên bản scikit-learn khác. Chỉ nạp mô hình từ nguồn tin cậy. Xem hướng dẫn và phạm vi test tại [báo cáo HGB NaN](reports/BAO_CAO_HGB_NAN_TAP_RA_SOAT_GIA.md).
 
 Dữ liệu được mô tả tại [data/README.md](data/README.md). Cần cài Git LFS để tải `data/raw/all_sources.csv`; chạy `git lfs pull` nếu bản clone chỉ chứa tệp con trỏ LFS. Checkpoint SQLite đang chạy, tệp khóa và log được giữ cục bộ; bản clone có dữ liệu lịch sử để phân tích nhưng cần tạo checkpoint mới cho lần crawl mới. Repo riêng tư cần tài khoản GitHub được cấp quyền để clone. Nếu dùng riêng bản giao diện tĩnh mà không có dataset nguồn, dashboard vẫn hỗ trợ snapshot JSON đóng gói (`mode: packaged_snapshot`).
 

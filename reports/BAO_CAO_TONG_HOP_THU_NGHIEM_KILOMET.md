@@ -1,5 +1,7 @@
 # Tổng hợp thử nghiệm xử lý kilomet
 
+> **Thử nghiệm tham khảo:** các phép thử chính dùng dataset gốc 48.664 tin; có thêm kiểm tra độ nhạy sau lọc giá. Phạm vi chính của dự án hiện là 48.607 tin; xem [đối chiếu phạm vi](PHAM_VI_KET_QUA_CHINH.md).
+
 ## Phạm vi
 
 Thử nghiệm theo `project_plan (2).md` dùng dataset `used-cars-v1-cefc90b244c173b6` có 48.664 tin và tập chia `duplicate_group_sensitivity/20261220T151559_563401Z`: 38.922 train, 9.742 test. Tập chia đã xét thêm nhóm tin nghi trùng, nhưng đã được xem trong nghiên cứu trước; test chỉ dùng để báo cáo thăm dò, không phải đánh giá độc lập mới. Các kết quả và mô hình cũ được giữ nguyên.

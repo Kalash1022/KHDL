@@ -68,6 +68,28 @@ function extendedRq2(data, status) {
     </div></section>`;
 }
 
+function filteredComparison(data, native) {
+  if(!data)return `<section class="panel"><div class="panel-body"><h2 class="panel-title">RQ2 · So sánh bốn phương pháp</h2><p>Chưa có kết quả so sánh khớp với tập đã rà soát giá và phép chia. Các kết quả lịch sử không thay thế bảng này.</p></div></section>`;
+  const methods=['baseline','ridge','hist_gradient_boosting',...(native?['hgb_native_nan']:[]),'xgboost'];
+  const labels={baseline:'Trung vị theo nhóm',ridge:'Ridge',hist_gradient_boosting:'HistGradientBoosting · km trung vị',hgb_native_nan:'HistGradientBoosting · giữ NaN',xgboost:'XGBoost'};
+  const rows=(set)=>methods.map(key=>{const x=set[key];return `<tr><td>${escape(labels[key])}</td><td>${fmt(x.mae_million_vnd)}</td><td>${fmt(x.mape_pct)}%</td><td>${fmt(x.mdape_pct)}%</td></tr>`;}).join('');
+  const cv=native?{...data.cv,hgb_native_nan:native.cv}:data.cv;
+  const test=native?{...data.test,hgb_native_nan:native.test}:data.test;
+  const winner=methods.reduce((a,b)=>cv[b].mae_million_vnd<cv[a].mae_million_vnd?b:a,data.winner);
+  const difference=test.baseline.mape_pct-test[winner].mape_pct;
+  const h2=winner==='baseline'?'Baseline có MAE validation thấp nhất trong các cấu hình hiển thị; không kết luận mô hình ML vượt baseline.':
+    `Chênh lệch MAPE (baseline trừ ${labels[winner]}) là ${fmt(difference)} điểm phần trăm; ${difference>=5?'đạt':'chưa đạt'} ngưỡng đề xuất 5 điểm phần trăm trong phép thử này.`;
+  return `<section class="panel"><div class="panel-header"><div><h2 class="panel-title">RQ2 · So sánh bốn phương pháp</h2><p class="panel-subtitle">Phạm vi chính ${fmt(data.rows)} tin · ${fmt(data.train_rows)} train · ${fmt(data.test_rows)} test đã xem</p></div></div><div class="panel-body">
+    <p>Baseline dùng trung vị giá theo nhóm xe. Ridge, HGB trung vị và XGBoost dùng kilomet trung vị train và cờ thiếu.${native?' HGB NaN giữ nguyên kilomet thiếu để cây tự xử lý.':''} Các cấu hình dùng cùng phép chia và 5 fold; chọn theo MAE validation, không chọn theo test. Phép thử HGB không dùng kilomet được trình bày riêng ở trên.</p>
+    <h3>Validation · trung bình 5 fold</h3><div class="table-wrap"><table><thead><tr><th>Phương pháp</th><th>MAE (triệu)</th><th>MAPE</th><th>MdAPE</th></tr></thead><tbody>${rows(cv)}</tbody></table></div>
+    <p class="chart-caption">Trung bình không trọng số qua 5 fold. ${escape(labels[winner]||winner)} có MAE thấp nhất trong ${methods.length} cấu hình hiển thị.</p>
+    <h3>Test đã xem · kết quả thăm dò</h3><div class="table-wrap"><table><thead><tr><th>Phương pháp</th><th>MAE (triệu)</th><th>MAPE</th><th>MdAPE</th></tr></thead><tbody>${rows(test)}</tbody></table></div>
+    <p><strong>Giả thuyết H2:</strong> ${h2} Test và bằng chứng nhóm nghi trùng đã được xem trước; kết luận chỉ mang tính thăm dò, chưa xác nhận trên test độc lập mới.</p>
+    <p><strong>Đọc các chỉ số:</strong> MAE là sai số tuyệt đối trung bình tính bằng triệu đồng; MAPE là trung bình sai số tương đối và nhạy với giá rất thấp; MdAPE là trung vị của sai số tương đối. Chỉ số thấp hơn thường tốt hơn, nhưng mỗi chỉ số phản ánh một khía cạnh khác nhau.</p>
+    <p class="chart-caption">Giá là giá rao, không phải giá giao dịch. Các bảng cũ trên dataset gốc có phạm vi khác và không so trực tiếp với bảng này.</p>
+  </div></section>`;
+}
+
 export class ModelUI {
   constructor(){ this.cache = new Map(); this.loading = new Set(); }
   render(datasetId, rows){
@@ -83,8 +105,15 @@ export class ModelUI {
     const options=(field)=>'<option value="">Chưa biết</option>'+list(field).map(v=>`<option value="${escape(v)}">${escape(maps[field]?.[v]||v)}</option>`).join('');
     const importance=[...(data.rq1_extended?.model_importance?.permutation_importance || interpretation.permutation_importance)].sort((a,b)=>b.mae_increase_million_vnd-a.mae_increase_million_vnd);
     const alternatives = data.available_alternative_models || {};
+    const median = data.mileage_median_model;
+    const filtered = data.filtered_research;
+    const comparison = data.filtered_model_comparison;
+    const native = data.filtered_hgb_nan;
     return `<div id="model-content">
-      <div class="page-header"><div><p class="eyebrow">NGHIÊN CỨU GIÁ RAO</p><h1>Mô hình và kết quả</h1><p class="page-description">Phân tích trên dataset ${escape(datasetId)}; kết quả tính trên toàn bộ dataset, không thay đổi theo bộ lọc.</p></div></div>
+      <div class="page-header"><div><p class="eyebrow">NGHIÊN CỨU GIÁ RAO</p><h1>Mô hình và kết quả</h1><p class="page-description">Dataset nguồn ${escape(datasetId)}. Phạm vi chính đã rà soát giá và kết quả lịch sử được ghi riêng; các bảng mô hình không thay đổi theo bộ lọc.</p></div></div>
+      ${filtered?`<section class="panel"><div class="panel-header"><div><h2 class="panel-title">RQ1 và RQ2 · Tập đã rà soát giá</h2><p class="panel-subtitle">${fmt(filtered.rows)} tin sau khi tạm loại tin giá đã duyệt · ${fmt(filtered.train_rows)} train · ${fmt(filtered.test_rows)} test</p></div></div><div class="panel-body"><p>RQ1: ${fmt(filtered.rq1_n)} tin train có kilomet hợp lệ, thuộc các hãng có ít nhất 300 tin train. Liên hệ giá rao theo một năm tuổi: <strong>${fmt(filtered.age.association_pct_per_year)}%</strong> (khoảng tin cậy 95%: ${fmt(filtered.age.ci95_pct[0])}% đến ${fmt(filtered.age.ci95_pct[1])}%). Với mức tham chiếu 60.000 km, tăng 10% kilomet tương ứng liên hệ ${fmt(filtered.log_mileage.association_pct_10pct_increase_at_60000km)}% theo mô hình. Đây là liên hệ có điều kiện, không chứng minh nhân quả.</p><h3>RQ2 · Cùng tập train và fold sau lọc</h3><div class="table-wrap"><table><thead><tr><th>Mô hình HistGradientBoosting</th><th>MAE 5 fold (triệu)</th><th>MAE test (triệu)</th><th>MAPE test</th></tr></thead><tbody>${[['Có kilomet · trung vị + cờ thiếu','median_mileage'],['Không dùng kilomet','no_mileage']].map(([label,key])=>`<tr><td>${label}</td><td>${fmt(filtered.cv[key])}</td><td>${fmt(filtered.test[key].mae_million_vnd)}</td><td>${fmt(filtered.test[key].mape_pct)}%</td></tr>`).join('')}</tbody></table></div><p class="chart-caption">Hai mô hình dùng cùng ${fmt(filtered.test_rows)} tin test đã được xem trước đó; kết quả test mang tính thăm dò. Bảng này chỉ so sánh hai cách dùng kilomet.</p></div></section>`:'<section class="panel"><div class="panel-body"><h2>RQ1 và RQ2 · Tập đã rà soát giá</h2><p>Chưa có kết quả khớp dữ liệu, danh sách giá và phép chia.</p></div></section>'}
+      ${filteredComparison(comparison,native)}
+      <details class="panel legacy-results"><summary>Kết quả lịch sử · dataset gốc ${fmt(Number(m.train)+Number(m.test))} tin</summary><p class="chart-caption">Các bảng, biểu đồ và chỉ số trong mục này dùng phép phân tích gốc, trước khi tạm loại giá; không so trực tiếp với tập đã rà soát.</p>
       <div class="metric-grid model-metrics">
         <article class="metric-card"><div class="metric-label">Mô hình được chọn ban đầu</div><div class="metric-value model-name">${escape(title[rq2.selected_model]||rq2.selected_model)}</div><div class="metric-note">Chọn theo MAE trung bình trên 5 fold</div></article>
         <article class="metric-card"><div class="metric-label">MAE mô hình</div><div class="metric-value">${fmt(rq2.test_selected.mae_million_vnd)} triệu</div><div class="metric-note">Sai lệch tuyệt đối trung bình trên tập test</div></article>
@@ -99,11 +128,14 @@ export class ModelUI {
       <section class="panel"><div class="panel-header"><div><h2 class="panel-title">Liên hệ theo hãng và kiểm tra chéo</h2><p class="panel-subtitle">Hệ số trong mô hình tương tác, không phải mức mất giá thực tế của từng xe.</p></div></div><div class="panel-body"><div class="table-wrap"><table><thead><tr><th>Hãng</th><th>Số tin</th><th>Chênh lệch theo tuổi ước tính</th></tr></thead><tbody>${rq1.brand_slopes.map(v=>`<tr><td>${escape(v.brand)}</td><td>${fmt(v.n)}</td><td>${fmt(v.association_pct)}%</td></tr>`).join('')}</tbody></table></div><p class="chart-caption">Mức giảm R² khi bỏ từng nhóm biến khỏi OLS: ${rq1.drop_group_r2.map(v=>`${escape(v.feature)} ${fmt(v.delta_r2)}`).join(' · ')}. Các cách đo khác nhau có thể cho thứ hạng khác nhau.</p></div></section>
       <section class="panel"><div class="panel-header"><div><h2 class="panel-title">Quan hệ theo mô hình</h2><p class="panel-subtitle">Giá rao dự đoán trung bình (triệu đồng) khi thay đổi một biến; không chứng minh quan hệ nhân quả.</p></div></div><div class="panel-body model-curves">${curveSvg(interpretation.partial_dependence.car_age,'Tuổi xe (năm)','model-age-curve')}${curveSvg(interpretation.partial_dependence.mileage_for_analysis,'Số km','model-mileage-curve')}</div></section>
       ${data.review?`<section class="panel"><div class="panel-body"><h2 class="panel-title">Kiểm tra bổ sung</h2><p>${fmt(data.review.candidate_groups)} nhóm tin nghi trùng giữa các nguồn. ${data.duplicate_review ? `Đã rà soát ${fmt(data.duplicate_review.pairs)} cặp giữa train/test; các cặp còn lại chưa được xác minh đầy đủ.` : 'Chưa có kết quả xác minh phù hợp được hiển thị.'}</p><p>${data.review.temporal_split.available?`Chia theo thời gian: MAE ${fmt(data.review.temporal_split.model.mae_million_vnd)} triệu trên ${fmt(data.review.temporal_split.test)} tin sau mốc cắt. Đây là kiểm tra thăm dò trong giai đoạn thu thập ngắn.`:'Chưa đủ dữ liệu để so sánh theo thời gian.'}</p><h3>Giá rao trung vị theo tuổi xe</h3><p class="chart-caption">Triệu đồng; dữ liệu train, chỉ hiện nhóm có ít nhất 30 tin. Đây là quan sát mô tả, chưa kiểm soát các đặc điểm khác.</p>${curveSvg((data.review.age_median||[]).map(v=>({value:v.age,mean_prediction_vnd:v.median_vnd})),'Tuổi xe (năm)','model-median-curve')}</div></section>`:''}
-      <section class="panel"><div class="panel-header"><div><h2 class="panel-title">Ước lượng giá rao</h2><p class="panel-subtitle">Chọn mô hình để tham khảo. Ridge và XGBoost được huấn luyện lại trên train gốc; bảng test phía trên chỉ thuộc mô hình được chọn ban đầu.</p></div></div><div class="panel-body"><form id="model-predict-form" class="model-form">
-        <label>Mô hình<select name="model_kind"><option value="selected">${escape(title[rq2.selected_model]||rq2.selected_model)} · được chọn ban đầu</option>${['ridge','xgboost'].filter(kind=>alternatives[kind] && kind!==rq2.selected_model).map(kind=>`<option value="${kind}">${escape(title[kind])} · huấn luyện lại</option>`).join('')}</select></label>
+      </details>
+      ${median ? `<section class="panel"><div class="panel-header"><div><h2 class="panel-title">Mô hình kilomet trung vị</h2><p class="panel-subtitle">HistGradientBoosting · có kilomet và cờ thiếu</p></div></div><div class="panel-body"><p>Mô hình học từ ${fmt(median.train_rows)} tin train sau khi tạm loại ${fmt(median.excluded_train)} tin có giá cần rà soát. Trung vị kilomet của train là <strong>${fmt(median.training_mileage_median_km)} km</strong>; chỉ dùng khi không có kilomet hợp lệ.</p><p>MAE trung bình 5 fold: <strong>${fmt(median.cv_mean_mae_million_vnd)} triệu đồng</strong>. Trên ${fmt(median.test_rows)} tin test đã xem: MAE ${fmt(median.test_mae_million_vnd)} triệu, MAPE ${fmt(median.test_mape_pct)}%. Kết quả test mang tính thăm dò, không phải đánh giá độc lập mới.</p></div></section>` : ''}
+      <section class="panel"><div class="panel-header"><div><h2 class="panel-title">Ước lượng giá rao</h2><p class="panel-subtitle">Chọn mô hình và cách xử lý km. Các lựa chọn được ghi rõ tập huấn luyện; giá chỉ để tham khảo.</p></div></div><div class="panel-body"><form id="model-predict-form" class="model-form">
+        <label>Mô hình<select name="model_kind">${comparison?`<optgroup label="Tập đã rà soát giá · ${fmt(comparison.rows)} tin"><option value="reviewed_hgb_median" selected>HGB · km trung vị + cờ thiếu</option>${native?'<option value="reviewed_hgb_nan">HGB · giữ NaN</option>':''}<option value="reviewed_ridge">Ridge · km trung vị</option><option value="reviewed_xgboost">XGBoost · km trung vị</option><option value="reviewed_baseline">Baseline · trung vị giá theo nhóm</option></optgroup>`:median?'<optgroup label="Tập đã rà soát giá"><option value="mileage_median" selected>HGB · kilomet trung vị</option></optgroup>':''}<optgroup label="Mô hình lịch sử · dataset gốc"><option value="selected">${escape(title[rq2.selected_model]||rq2.selected_model)} · gốc</option>${['ridge','xgboost'].filter(kind=>alternatives[kind] && kind!==rq2.selected_model).map(kind=>`<option value="${kind}">${escape(title[kind])} · train gốc</option>`).join('')}</optgroup></select></label>
         <label>Hãng<input name="brand" list="model-brands" required><datalist id="model-brands">${list('brand').map(v=>`<option value="${escape(v)}"></option>`).join('')}</datalist></label>
         <label>Dòng xe<input name="model" list="model-models" required><datalist id="model-models">${list('model').map(v=>`<option value="${escape(v)}"></option>`).join('')}</datalist></label>
         <label>Tuổi xe (năm)<input name="car_age" type="number" min="0" max="80" step="1" required></label>
+        <label>Năm sản xuất (cần cho baseline)<input name="year" type="number" min="1900" max="2100" step="1"></label>
         <label>Số km đã đi (để trống nếu chưa biết)<input name="mileage_for_analysis" type="number" min="1" max="2000000" step="1"></label>
         <label>Nhiên liệu<select name="fuel">${options('fuel')}</select></label><label>Hộp số<select name="transmission">${options('transmission')}</select></label>
         <label>Kiểu dáng<select name="body_type">${options('body_type')}</select></label><label>Xuất xứ<select name="origin">${options('origin')}</select></label>
@@ -122,10 +154,16 @@ export class ModelUI {
       const status=await fetch('./api/crawler/state',{cache:'no-store'});const config=await status.json();
       if(!status.ok||!config.token)throw new Error('Không kết nối được máy chủ dashboard.');
       const payload=Object.fromEntries(new FormData(form));payload.dataset_id=datasetId;
+      if(payload.model_kind==='mileage_median')payload.model_version=this.cache.get(datasetId)?.mileage_median_model?.run_id;
+      if(['reviewed_hgb_median','reviewed_ridge','reviewed_xgboost','reviewed_baseline'].includes(payload.model_kind))payload.model_version=this.cache.get(datasetId)?.filtered_model_comparison?.run_id;
+      if(payload.model_kind==='reviewed_hgb_nan')payload.model_version=this.cache.get(datasetId)?.filtered_hgb_nan?.run_id;
       const response=await fetch('./api/model/predict',{method:'POST',headers:{'Content-Type':'application/json','X-Dashboard-Token':config.token},body:JSON.stringify(payload)});
       const data=await response.json();if(!response.ok)throw new Error(data.error||'Không ước lượng được.');
       const chosen=payload.model_kind==='selected' ? (this.cache.get(datasetId)?.rq2?.selected_model) : payload.model_kind;
-      result.textContent=`Giá rao ước lượng (${title[chosen]||chosen}): ${fmt(data.price_vnd/1e6)} triệu đồng. ${data.warning}`;
+      const reviewedLabels={reviewed_hgb_median:'HGB · km trung vị',reviewed_hgb_nan:'HGB · giữ NaN',reviewed_ridge:'Ridge · km trung vị',reviewed_xgboost:'XGBoost · km trung vị',reviewed_baseline:'Trung vị giá theo nhóm'};
+      const chosenTitle=reviewedLabels[chosen]||(chosen==='mileage_median'?'HistGradientBoosting · kilomet trung vị':(title[chosen]||chosen));
+      const mileageNote=chosen==='reviewed_baseline'?' Baseline dùng hãng, dòng, năm sản xuất và không dùng kilomet.':!payload.mileage_for_analysis?(chosen==='reviewed_hgb_nan'?' Số km chưa biết: mô hình giữ giá trị thiếu (NaN).':(['mileage_median','reviewed_hgb_median','reviewed_ridge','reviewed_xgboost'].includes(chosen)?' Số km chưa biết: mô hình sử dụng trung vị của tập huấn luyện.':'')):'';
+      result.textContent=`Giá rao ước lượng (${chosenTitle}): ${fmt(data.price_vnd/1e6)} triệu đồng.${mileageNote} ${data.warning}`;
     }catch(error){result.textContent=error.message;}
   }
 }

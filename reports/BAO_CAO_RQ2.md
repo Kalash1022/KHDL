@@ -1,5 +1,7 @@
 # RQ2: Đánh giá mô hình dự đoán giá rao
 
+> **Kết quả lịch sử — dataset gốc 48.664 tin.** Phạm vi chính đã chọn là tập 48.607 tin sau rà soát giá; xem [kết quả trên tập chính](BAO_CAO_RQ1_RQ2_TAP_RA_SOAT_GIA.md) và [đối chiếu phạm vi](PHAM_VI_KET_QUA_CHINH.md). Chênh lệch H2 dưới đây không tự áp dụng cho tập đã lọc.
+
 ## 1. Câu hỏi và kết luận
 
 **Câu hỏi:** Mô hình học máy dự đoán giá rao ô tô cũ chính xác đến đâu so với cách dùng giá trung vị của nhóm xe tương tự?

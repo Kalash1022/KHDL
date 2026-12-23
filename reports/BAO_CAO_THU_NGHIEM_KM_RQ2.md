@@ -1,5 +1,7 @@
 # Thử nghiệm xử lý kilomet cho RQ2
 
+> **Thử nghiệm tham khảo:** các bảng chính dùng dataset gốc 48.664 tin; phạm vi chính của dự án hiện là 48.607 tin sau rà soát giá. Đọc [đối chiếu phạm vi](PHAM_VI_KET_QUA_CHINH.md) trước khi sử dụng các kết quả dưới đây.
+
 ## Mục tiêu và dữ liệu
 
 So sánh cách xử lý kilomet không dùng được trong bài toán dự đoán giá rao bán. Tập được dùng là `used-cars-v1-cefc90b244c173b6`, gồm 48.664 tin, **chưa áp dụng** tập loại 57 tin vào phân chia chính. `mileage_for_analysis` trống bao gồm cả thiếu số nguồn và các số chưa qua kiểm tra chất lượng; không đồng nghĩa tất cả đều không có số nguồn. Không dùng cột `mileage_estimated` đã tính trên toàn bộ dữ liệu.

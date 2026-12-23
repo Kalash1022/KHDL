@@ -48,7 +48,7 @@ test('extended RQ1 and duplicate experiment are distinguished and escaped', () =
   assert.match(html, /id="model-predict-form"/);
   assert.match(html, /name="model_kind"/);
   assert.match(html, /value="xgboost"/);
-  assert.match(html, /bảng test phía trên chỉ thuộc mô hình được chọn ban đầu/);
+  assert.match(html, /Các lựa chọn được ghi rõ tập huấn luyện/);
 });
 
 test('missing supplemental data does not suppress the original model', () => {
