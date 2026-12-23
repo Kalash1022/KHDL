@@ -1,0 +1,18 @@
+\subsection{Đơn vị nhóm và cách tạo validation}
+Việc cùng một xe được đăng lại có thể khiến mô hình gặp các quan sát rất giống nhau ở train và test. Vì không có mã xe thống nhất giữa các trang, nhóm dùng nhóm tin xác định được và bằng chứng từ quá trình rà soát để tạo phép chia theo nhóm; một số cặp nghi trùng được giữ cùng phía. Điều này giảm rủi ro với các nhóm đã nhận diện, nhưng không chứng minh đã phát hiện toàn bộ tin đăng lại. Giá không được dùng làm đầu vào dự đoán hay căn cứ duy nhất để kết luận hai tin là cùng xe.
+
+Trong 48.607 tin sau rà soát giá, 38.879 tin thuộc train và 9.728 tin thuộc test. Trên phần train, \textit{GroupKFold} tạo năm lượt kiểm định: ở mỗi lượt, một nhóm con dùng làm validation, các nhóm còn lại dùng huấn luyện; mỗi nhóm chỉ nằm một phía của lượt đó. Validation ở đây là năm phần luân phiên trong train, không phải một tệp validation độc lập thứ ba cố định. Chỉ số CV được báo cáo là trung bình không trọng số giữa năm chỉ số theo fold; kích thước từng fold có thể khác.
+
+Ví dụ giả định nếu năm MAE của một mô hình lần lượt là 150, 155, 160, 165 và 170 triệu, MAE CV bằng $(150+155+160+165+170)/5=160$ triệu. Sau khi thử các cấu hình, mô hình được fit lại trên toàn bộ train và đánh giá trên test. Tuy nhiên trong dự án, test và một phần bằng chứng nghi trùng đã được xem trước đó, do vậy bảng test hiện tại không còn là phép xác nhận độc lập mới; kết luận phải ghi là thăm dò.
+
+\subsection{Đặc trưng, biến đích và ngăn rò rỉ}
+Các mô hình học máy trong so sánh chính nhận hai biến số là tuổi xe và kilomet đủ điều kiện, cùng sáu biến phân loại là hãng, dòng, nhiên liệu, hộp số, kiểu dáng và xuất xứ. Giá rao là biến đích; URL, mã tin, thời điểm định danh và nguồn gốc bản ghi không được đưa trực tiếp vào tám biến dự đoán này. Năm sản xuất được dùng cho baseline giá nhóm, còn các mô hình học máy trong cấu hình nêu trên nhận tuổi xe. Một số thông số có lưu trong dữ liệu nhưng không có nghĩa đã được dùng trong mô hình này.
+
+Trong mỗi fold, các tham số tiền xử lý như trung vị và bộ mã hóa được học từ phần fit của fold đó, rồi mới áp dụng cho validation; test chỉ được biến đổi theo pipeline đã fit trên train. Khi refit cuối cùng, các tham số được học lại từ toàn bộ train. Giá, thông tin test và cột kilomet ước lượng cho EDA không được dùng để tính trung vị đầu vào. Cách làm này ngăn một dạng rò rỉ thông tin; nó không loại bỏ sai lệch do chọn mẫu hay tin trùng chưa phát hiện.
+
+\subsection{Điền thiếu và mã hóa cho mô hình dự đoán}
+Với Ridge, XGBoost và HGB trung vị, bộ \texttt{SimpleImputer} dùng chiến lược trung vị và bật chỉ báo thiếu. Kilomet thay thế là trung vị các giá trị có sẵn trong phần dữ liệu dùng fit tương ứng, kèm cột báo thiếu khi bộ điền tạo chỉ báo. Các biến số sau đó được chuẩn hóa bằng trung bình và độ lệch chuẩn học trên cùng phần fit. Ví dụ nếu trung vị kilomet của fold là 60.000 km thì một tin thiếu km được điền 60.000, đồng thời cờ thiếu cho biết đây là giá trị được bổ sung. Khi đánh giá fold khác hoặc refit, trung vị có thể khác.
+
+Với biến phân loại, \path{OneHotEncoder} tạo cột cho các nhóm học từ train; cấu hình dùng ngưỡng tần suất 20 và tối đa 80 nhóm cho từng trường, với cách xử lý nhóm hiếm/chưa gặp theo encoder đã fit. Ví dụ một cột cho biết xe có thuộc một hãng cụ thể hay không. Việc mã hóa cũng phải được học riêng theo từng fold; không xây danh sách nhóm từ toàn bộ test trước khi đánh giá.
+
+Với HGB NaN, nhánh số chuyển tuổi và kilomet trực tiếp vào cây và giữ giá trị thiếu, không dùng cột \path{mileage_estimated}. Nhánh này khác nhánh trung vị không chỉ ở việc điền km mà còn ở cách tiền xử lý số và chỉ báo; chênh lệch kết quả không thể được quy riêng cho một thao tác. Với baseline trung vị giá theo nhóm, chương trình không dùng kilomet làm đặc trưng.

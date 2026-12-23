@@ -1,6 +1,6 @@
 # Bộ báo cáo cuối kỳ — Nhóm 16
 
-- `BAO_CAO_CUOI_KY_KHDL.pdf`: báo cáo chính; tệp `.tex` và thư mục `assets`, `figures` là nguồn.
+- `BAO_CAO_CUOI_KY_KHDL.pdf`: báo cáo chính 19 trang; tệp `.tex` và các thư mục `chi_tiet`, `assets`, `figures` là nguồn để biên dịch.
 - `SLIDE_BAO_CAO_CUOI_KY_NHOM_16.pptx`: 16 slide, chữ chỉnh sửa được; biểu đồ là hình ảnh.
 - `SLIDE_BAO_CAO_CUOI_KY_NHOM_16.pdf`: bản xem nhanh tạo từ cùng nội dung với PPTX.
 - `LOI_DAN_THUYET_TRINH.md`: lời dẫn gợi ý cho từng slide.

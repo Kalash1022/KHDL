@@ -1,0 +1,24 @@
+\subsection{Cách học và dự đoán của từng mô hình}
+\textbf{Biến đích log giá.} Ridge, HGB và XGBoost học $z=\log(y)$ với $y$ là giá rao VND dương. Log giúp đưa sự chênh lệch lớn giữa các mức giá về thang nén hơn; việc này không bảo đảm sai số đồng đều hay loại bỏ giá bất thường. Khi suy luận, chương trình đổi ngược $\widehat y=\exp(\widehat z)$, sau khi chặn $\widehat z$ trong khoảng $[0,30]$ để hạn chế tràn số. Các chỉ số MAE, RMSE, MAPE và MdAPE trong bảng được tính trên giá VND sau đổi ngược; $R^2_{\log}$ được tính trên thang log.
+
+\textbf{Baseline trung vị giá nhóm.} Từ dữ liệu fit, chương trình tính trung vị giá theo hãng--dòng--năm nếu nhóm có ít nhất 10 tin. Nếu nhóm đó không đủ, dự đoán lần lượt lùi về nhóm hãng--dòng, hãng, rồi trung vị toàn cục của phần fit. Ví dụ một xe thuộc nhóm có giá rao đã sắp xếp là 400, 420 và 450 triệu sẽ có trung vị mẫu là 420 triệu; đây chỉ là ví dụ minh họa cách tính, còn quy tắc dự án yêu cầu tối thiểu 10 tin ở các nhóm cụ thể. Baseline không học quan hệ tuyến tính và không dùng kilomet; nó là mốc so sánh dựa trên xe tương tự theo nhóm.
+
+\textbf{Ridge.} Ridge là hồi quy tuyến tính có phạt L2: mô hình cộng các đặc trưng đã xử lý với hệ số tương ứng để dự đoán log giá. Bài toán tối ưu có dạng
+\[
+\min_{\beta_0,\beta}\ \sum_i (z_i-\beta_0-x_i^\mathsf{T}\beta)^2+\alpha\sum_j\beta_j^2.
+\]
+Thành phần thứ hai phạt hệ số có độ lớn cao; nó là một phần của phương pháp Ridge, không phải bản thân toàn bộ mô hình. Cấu hình dự án dùng $\alpha=10$. Chuẩn hóa biến số giúp mức phạt đối xử hợp lý hơn với các biến có đơn vị khác nhau. Vì quan hệ dự đoán là tuyến tính theo các đặc trưng sau biến đổi, Ridge có thể không nắm bắt đầy đủ tương tác phức tạp giữa hãng, đời và kilomet.
+
+\textbf{HistGradientBoosting.} HGB kết hợp tuần tự nhiều cây quyết định: mỗi cây bổ sung điều chỉnh dự đoán hiện có theo hướng giảm hàm mất mát, tạo được quan hệ phi tuyến và tương tác. Phiên bản histogram gom giá trị số vào các khoảng trước khi tìm điểm chia. Cấu hình đã thử có tối đa 120 vòng, tối đa 25 lá/cây, hệ số L2 bằng 1 và không dùng dừng sớm tự động. Hai phương án được giữ để so sánh: điền trung vị và cờ thiếu, hoặc giữ NaN để cây học cách phân nhánh đối với trường thiếu. Đây là hai pipeline cụ thể, không kết luận một cách xử lý vượt trội trong mọi tập dữ liệu.
+
+\textbf{XGBoost.} XGBoost cũng dùng tăng cường cây theo vòng, nhưng là thư viện và triển khai riêng, không đồng nhất với HGB của scikit-learn. Trong cấu hình của đồ án, mô hình dùng 160 cây, độ sâu tối đa 6, tốc độ học 0,08 và phương pháp cây histogram. Mỗi vòng thêm một cây có đóng góp được thu nhỏ bởi tốc độ học; độ sâu và các tham số điều chỉnh ảnh hưởng tới độ linh hoạt. Mô hình thử nghiệm được huấn luyện với CUDA và chuyển dự đoán sang CPU. Các tham số này là cấu hình đã thử, không phải bằng chứng rằng XGBoost đã được tối ưu toàn diện.
+
+\subsection{Quy trình thử nghiệm và lưu kết quả}
+Thí nghiệm chính chạy baseline, Ridge, HGB trung vị và XGBoost trên cùng các ID của năm fold; thí nghiệm HGB NaN đối chiếu hash ID của từng fold để bảo đảm phép so sánh tương ứng. Tại mỗi lượt, chương trình fit riêng pipeline trên phần fit, dự đoán validation rồi tính sai số. Sau đó bốn phương pháp và HGB NaN được fit trên toàn bộ 38.879 tin train, lưu mô hình và dự đoán trên 9.728 tin test đã xem. Kết quả lưu kèm ID quan sát, mã băm dữ liệu, split, mô hình, mã và phiên bản thư viện để thuận tiện đối chiếu.
+
+Không có phép tìm kiếm toàn diện mọi tham số. Trong năm cấu hình ở bảng chính, HGB trung vị có MAE validation thấp nhất; phép thử HGB không dùng kilomet riêng trên cùng tập lại có MAE validation 156,06 triệu, thấp hơn 156,88 triệu. Do đó, việc đưa HGB trung vị lên dashboard phản ánh lựa chọn chức năng trong phạm vi dự án, không phải bằng chứng nó luôn là phương án tốt nhất. GPU chỉ dùng cho cấu hình XGBoost được ghi nhận; không suy ra tất cả mô hình hay mọi phép thử chạy bằng GPU.
+
+\subsection{Đọc các thước đo bằng ví dụ}
+Nếu một tin có giá rao thực 600 triệu và dự đoán 500 triệu, sai số tuyệt đối là $|600-500|=100$ triệu; sai số tương đối là $100/600\times100\%\approx16,67\%$. MAE là trung bình sai số tuyệt đối trên nhiều tin; RMSE bình phương sai số trước khi lấy trung bình và căn bậc hai, nên các sai số rất lớn ảnh hưởng mạnh hơn. MAPE lấy trung bình sai số tương đối và có thể bị chi phối bởi tin giá thấp; MdAPE lấy trung vị các sai số tương đối, phản ánh điểm giữa thay vì mức trung bình.
+
+Khi so sánh, đơn vị của MAE/RMSE là triệu đồng còn MAPE/MdAPE là phần trăm. MAPE thấp hơn baseline 14,50 \emph{điểm phần trăm} nghĩa là lấy 34,31\% trừ 19,81\%; không diễn đạt thành giảm 14,50\% theo tỷ lệ tương đối. Một kết quả tốt tổng thể cũng không đảm bảo tốt ở từng phân khúc; bảng theo khoảng giá và các giới hạn của test đã xem cần được trình bày cùng kết quả tổng.

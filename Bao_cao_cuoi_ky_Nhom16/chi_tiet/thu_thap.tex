@@ -1,0 +1,27 @@
+\subsection{Kiến trúc crawler và đường đi của một tin}
+Crawler của dự án được chia theo trách nhiệm: \path{spiders/} quy định nguồn, điểm bắt đầu và phạm vi URL; \path{core/} điều phối hàng đợi, tải trang và xử lý lỗi; \path{parsers/} trích trường theo từng website; \path{pipelines/} chuẩn hóa, kiểm tra và ghi dữ liệu; \path{storage/} lưu checkpoint. Việc tách các phần này cho phép sửa bộ đọc của một nguồn khi giao diện trang thay đổi mà không phải viết lại toàn bộ quy trình.
+
+Một lượt thu thập bắt đầu từ URL danh sách công khai của nguồn. Spider chấp nhận các đường dẫn nằm trong phạm vi đã khai báo. Bộ điều phối lấy URL từ hàng đợi; downloader kiểm tra quy tắc truy cập, chờ theo cấu hình và gửi yêu cầu HTTP. Phản hồi được lưu cùng thời điểm, URL, mã trạng thái và kiểu nội dung để có thể kiểm tra lại. Parser sau đó phân biệt trang danh sách với trang chi tiết: trang danh sách tạo thêm URL, còn trang chi tiết cung cấp các trường của một tin. Pipeline chuẩn hóa và kiểm tra bản ghi; kết quả và trạng thái URL được ghi vào checkpoint. Quá trình lặp cho đến khi hàng đợi hết URL hoặc gặp điều kiện dừng.
+\begin{center}\small
+Nguồn công khai $\rightarrow$ URL danh sách $\rightarrow$ URL chi tiết $\rightarrow$\par
+phản hồi lưu trữ $\rightarrow$ parser $\rightarrow$ chuẩn hóa $\rightarrow$ CSV và checkpoint.
+\end{center}
+
+\subsection{Bộ đọc riêng cho từng nguồn}
+\textbf{Bonbanh.} Điểm bắt đầu là trang danh sách ô tô. Trên trang danh sách, parser nhận diện các thẻ tin và liên kết phân trang. Trên trang chi tiết, chương trình đọc tiêu đề và giá hiển thị, các hàng thông số như năm, số km, tình trạng, kiểu dáng, hộp số và nguồn gốc; breadcrumb hỗ trợ nhận diện hãng, dòng. Mô tả được lưu để đối chiếu sau. Nếu trang không có cấu trúc mong đợi, parser báo lỗi và giữ phản hồi để rà soát, thay vì tự coi trang đó là hết dữ liệu.
+
+\textbf{Chợ Tốt.} Bộ đọc hỗ trợ dữ liệu JSON của tin và JSON nhúng trong trang HTML; nếu dữ liệu chi tiết không có dạng chính, chương trình thử thông tin có cấu trúc trong trang. Các trường thông số được ánh xạ vào lược đồ chung. Riêng kilomet, mã dùng trường \path{mileage_v2}; một trường \path{mileage} cũ có thể là mã khoảng giá trị nên không được mặc định coi là số km. Parser cũng theo các liên kết phân vùng giá công khai khi tìm thấy từ trang gốc, nhằm tăng khả năng phát hiện tin.
+
+\textbf{Oto.com.vn.} Bộ đọc nhận diện trang danh sách, các URL phân trang và đường dẫn chi tiết có mã tin; trong trang chi tiết, chương trình lấy giá và thông số được hiển thị rõ. Các danh mục hãng, dòng công khai cũng có thể cung cấp đường đi bổ sung. Không lấy một giá ẩn từ biểu mẫu tài chính để thay cho giá liên hệ. Kết quả vẫn phụ thuộc vào cấu trúc trang tại thời điểm thu thập và các URL crawler thực sự đi tới.
+
+\subsection{Chống trùng, giới hạn và khả năng tiếp tục}
+URL được chuẩn hóa trước khi xếp hàng; với cùng một nguồn, mã tin đã biết giúp hạn chế tải hoặc lưu lại cùng một tin trong checkpoint. Chương trình cũng ghi dấu vân tay tập mã tin của trang danh sách; nếu một nhánh phân trang lặp lại đúng nội dung đã gặp, crawler ngừng mở rộng nhánh đó. Cơ chế này tránh lặp URL hoặc trang danh sách, nhưng không chứng minh hai ID khác nhau là hai chiếc xe khác nhau. Một xe đăng trên hai nền tảng vẫn có thể tạo hai quan sát.
+
+Checkpoint SQLite lưu trạng thái đang chờ, đã xử lý và lỗi để có thể tiếp tục sau khi dừng. Kết quả cuối một lượt có thể là hoàn thành, hoàn thành kèm lỗi, bị chặn hoặc gián đoạn; thông báo hoàn thành hàng đợi không chứng minh mọi tin trên website đã được thu thập. Mã kiểm tra \path{robots.txt}, giới hạn miền và chuyển hướng, thời gian chờ, số lần thử lại và kích thước phản hồi. Nếu gặp HTTP 401, 403, 429 hoặc trang yêu cầu xác minh truy cập, nguồn tương ứng được dừng. Cấu hình hiện tại của ba nguồn dùng độ trễ mặc định 0,5 giây và không đặt trần trang/URL/độ sâu, nhưng có thể thay đổi bằng tham số hoặc quy tắc crawl của máy chủ; không suy ra mọi đợt trong dữ liệu lịch sử đều chạy với cùng tham số này.
+
+Ví dụ lệnh tại thư mục gốc repository, sau khi cài môi trường:
+\begin{quote}\small\ttfamily
+python -m car\_crawler crawl --source all --parallel --delay 0.5\\
+python -m car\_crawler runs
+\end{quote}
+Lệnh đầu tạo các lượt crawl mới và có thể làm thay đổi dữ liệu; lệnh thứ hai xem trạng thái. Việc chạy lại không tái tạo chính xác mẫu cũ vì nội dung website và thời điểm quan sát thay đổi.

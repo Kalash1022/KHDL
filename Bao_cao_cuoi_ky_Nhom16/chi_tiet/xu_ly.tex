@@ -1,0 +1,38 @@
+\subsection{Các bước tạo dataset và dấu vết xử lý}
+Đầu vào của bước chuẩn bị là các snapshot CSV raw đã thu thập. Chương trình đọc các quan sát, đối chiếu phản hồi lưu trữ khi cần phục hồi mô tả, chuẩn hóa trường và áp dụng điều kiện chọn. Với các quan sát có cùng nguồn và mã tin, quy tắc chọn bản hợp lệ mới nhất để tạo dataset; những quan sát bị loại được ghi lý do. Nhóm giữ dữ liệu đầu vào, thời điểm, đường dẫn tệp và hash trong manifest để có thể kiểm tra một phiên bản. Mã dataset được xác định từ đầu vào và cấu hình, không mặc định là một tên cố định cho mọi lần crawl.
+
+Đầu ra chính gồm \path{observations.csv} cho quan sát được giữ, \path{excluded.csv} cho quan sát bị loại, \path{description_audit.csv} cho dấu vết đọc mô tả và manifest mô tả phiên bản. Trên dataset gốc của báo cáo, 64.501 quan sát đầu vào cho 48.664 dòng được giữ. Sau đó, chính sách rà soát giá tạm loại 57 dòng cụ thể để tạo tập phân tích 48.607 tin. Đây là hai bước và hai phạm vi khác nhau; không gộp 57 dòng vào số 15.837 quan sát đã loại ở bước trước.
+
+Lệnh \verb|python -m car_data prepare-data| tạo dataset từ các đầu vào hiện có; nếu chỉ chọn một số lượt crawl thì dùng tham số \path{--run-id}. Khi dữ liệu hoặc mã thay đổi, chạy lại có thể tạo phiên bản khác, không tự thay đổi các kết quả cũ. Script \path{car_data/data.py} chịu trách nhiệm tạo, còn các hàm kiểm tra và chuẩn hóa được tách trong \path{validator.py}, \path{normalizer.py} và các mô-đun chất lượng.
+
+\subsection{Chuẩn hóa trường và xác thực}
+Giá được chuyển về VND và kilomet về km bằng bộ đọc đại lượng; ví dụ 1,2 tỷ đồng tương ứng 1.200.000.000 VND, 11 vạn km tương ứng 110.000 km. Chuỗi hãng, nhiên liệu, hộp số, kiểu dáng và địa phương được đưa về cách ghi thống nhất khi có ánh xạ. Giá trị không nhận diện được không nên tự gán thành một loại cụ thể. Năm sản xuất cần ở dạng năm hợp lệ; giá phải dương; mã nguồn, mã tin và URL cần tồn tại. Nếu nguồn đánh dấu giá không hợp lệ hoặc đơn vị tiền/km không đủ rõ để chuyển đổi, chương trình không tự suy đoán đơn vị.
+
+Tuổi xe và kilomet bình quân năm được tính từ thời điểm quan sát có múi giờ và năm sản xuất:
+\[
+\mathrm{tuổi\ xe}=\mathrm{năm\ quan\ sát}-\mathrm{năm\ sản\ xuất},\qquad
+\mathrm{km/năm}=\frac{\mathrm{km\ quan\ sát}}{\mathrm{tuổi\ xe}}\quad(\mathrm{tuổi}>0).
+\]
+Ví dụ xe sản xuất năm 2020, được quan sát năm 2026 và có 60.000 km thì tuổi theo chênh lệch năm là 6, còn mức bình quân là 10.000 km/năm. Với xe tuổi 0, phép chia này không được thực hiện; chỉ số không phản ánh quãng đường sử dụng thực tế ở từng năm.
+
+\subsection{Đọc mô tả để bổ sung dữ liệu thiếu}
+Với mô tả còn lưu, bộ đọc tìm các phát biểu có ngữ cảnh rõ về năm sản xuất, kilomet, số chỗ, nhiên liệu, hộp số và dung tích. Ví dụ cụm ``odo 11 vạn km'' có thể cho một ứng viên 110.000 km; con số đứng riêng hoặc một câu nói về chu kỳ bảo dưỡng không đủ để kết luận là kilomet hiện tại. Bộ đọc cũng xử lý một số cách viết tắt nhưng không chuyển ``odo 38'' không có đơn vị thành 38.000 km chỉ bằng phỏng đoán.
+
+Nếu trường tương ứng đang thiếu, hoặc kilomet xe cũ đang là 0 và mô tả có một giá trị km rõ ràng, chương trình có thể bổ sung. Nếu có nhiều giá trị khác nhau hoặc giá trị mô tả mâu thuẫn trường có sẵn, chương trình ghi sự kiện mơ hồ/mâu thuẫn để kiểm tra; không âm thầm chọn giá trị tùy ý. Mỗi sự kiện ghi trường, giá trị trước và sau, đoạn bằng chứng và nguồn, nhờ đó có thể phân biệt giá trị khôi phục với thông tin ban đầu. Mô tả không chứa thông số thì trường vẫn thiếu.
+
+\subsection{Kiểm tra giá và các quyết định cần đối chiếu}
+Giá rao dưới 10 triệu hoặc trên 100 tỷ VND được dùng làm ngưỡng \emph{rà soát} trong bộ xử lý, không phải giới hạn chắc chắn của thị trường. Nếu giá ngoài ngưỡng và mô tả có đúng một phát biểu giá bán tổng rõ ràng trong ngưỡng, một số trường hợp được sửa theo bằng chứng; nếu không đủ điều kiện, trường hợp cần xác minh được ghi lại và xử lý theo quy tắc hợp lệ. Giá cọc, trả trước, trả góp, chi phí phụ kiện hoặc giá thuê theo thời gian không tự được coi là giá bán cả xe. Giá bình thường nhưng mâu thuẫn với mô tả được gắn cờ, không tự thay.
+
+Ngoài các quy tắc tự động, nhóm đối chiếu thủ công các tin giá có dấu hiệu không phù hợp với bài toán. Tập chính loại đúng 57 quan sát đã được duyệt; quyết định này không tự động loại mọi tin có cùng từ khóa và không bảo đảm tất cả tin còn lại không có lỗi. Những nhận định về chất lượng vì vậy cần đi cùng phạm vi, bằng chứng và các trường hợp chưa xác minh.
+
+\subsection{Quy tắc kilomet và phân biệt ba loại giá trị}
+Chương trình giữ giá trị gốc và gắn trạng thái. Giá trị thiếu và số 0 chưa xác minh được tách khỏi kilomet đủ điều kiện; mâu thuẫn với mô tả được gắn cờ. Với xe ít nhất 2 năm tuổi, số km dưới 1.000 được đưa vào nhóm cần xem lại; mức lớn hơn 100.000 km/năm cũng cần rà soát. Với xe dưới 2 năm tuổi, từ 500.000 km trở lên được đưa vào nhóm xem lại. Đây là ngưỡng hỗ trợ phân tích, không chứng minh xe có số km sai hoặc bị tua đồng hồ. Thứ tự quy tắc và các trường hợp cụ thể được lưu trong \path{car_data/eda_cleaning.py}.
+
+Ba trường có mục đích khác nhau: kilomet nguồn để truy vết; \path{mileage_for_analysis} cho số quan sát vượt kiểm tra; và \path{mileage_estimated} cho ước lượng phục vụ trực quan. Thống kê kilomet quan sát và OLS dùng giá trị đủ điều kiện, không thay bằng cột ước lượng. Một trường bị đánh dấu cần rà soát có thể bị xem như thiếu đối với pipeline mô hình, nhưng giá trị gốc vẫn tồn tại để đối chiếu.
+
+\subsection{Ước lượng trung vị cho EDA}
+Để có thêm điểm tham khảo trên biểu đồ, chương trình xét các tin thiếu km hoặc có giá trị 0 chưa xác minh. Một nhóm tương đồng được xác định theo hãng, dòng, năm sản xuất, nhiên liệu và hộp số; cả năm trường phải có thông tin. Bộ tính trung vị chỉ lấy những giá trị có trạng thái \path{observed} trong nhóm và yêu cầu ít nhất 10 quan sát. Các trường hợp mâu thuẫn hoặc kilomet bất thường không được tự điền bằng quy tắc EDA này.
+
+Ví dụ một nhóm có 11 xe với kilomet quan sát sau khi sắp xếp là 20.000, 25.000, 30.000, 35.000, 40.000, 45.000, 50.000, 55.000, 60.000, 65.000 và 70.000; trung vị là 45.000 km. Một tin thiếu km cùng nhóm có thể được gắn giá trị ước lượng 45.000 km cùng kích thước nhóm và phương pháp. Khi có số lượng chẵn, trung vị là trung bình của hai giá trị giữa. Giá trị đó không chứng minh chiếc xe đã chạy 45.000 km; nếu nhóm thiếu thông tin hoặc có dưới 10 tin quan sát thì không ước lượng.
+
+Tổng 2.827 giá trị ước lượng đã được tính trên dataset gốc trước khi lọc 57 tin giá; không nên gọi đây là số điểm được tính lại riêng trên tập 48.607 tin. Cách điền trung vị cho \emph{mô hình} ở phần sau là một phép xử lý khác, học từ train theo từng fold; không dùng trực tiếp cột ước lượng EDA làm đầu vào huấn luyện.
