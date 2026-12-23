@@ -1,0 +1,62 @@
+{
+  "dataset_id": "used-cars-v1-cefc90b244c173b6",
+  "dataset_sha256": "8485e7f57efce5b7163676631ad3347f2fc27cc8f69c1f578a38d1b170a65044",
+  "derived_view_sha256": "5cf03423f45e833544ef163a036fa210cbbd24d77a2e78c81af8cfa189e01ae0",
+  "exclusions_sha256": "e31f8c4432391309958193ed5428643f533c1d04378f3b1f2cebb51bf0a114b6",
+  "split_sha256": "8cfbaafe451997b882cd2f8ef7fe1522615509369896c90ef473b4d833a94a96",
+  "membership_sha256": "ab716321ffcc3d2abbbf65b4c10a9c955502c14e0dd5819076c075e90ef52e50",
+  "scope_rows": 48607,
+  "train_rows": 38879,
+  "test_used": false,
+  "age_background_n": 38879,
+  "mileage_background_n": 32635,
+  "grid_quantile_range": [
+    0.05,
+    0.95
+  ],
+  "grids": {
+    "car_age": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      14,
+      18
+    ],
+    "mileage_for_analysis": [
+      8000,
+      16000,
+      26000,
+      35000,
+      45000,
+      55000,
+      65000,
+      75000,
+      83000,
+      95000,
+      110000,
+      130000,
+      179000
+    ]
+  },
+  "model_sha256": {
+    "Trung vị + cờ thiếu": "899834695e048009412300c4a1a724605e62b0c6a7f715d1745124304ca495e6",
+    "Giữ NaN": "e944e0938c8ea33882790cc3659d39f896e993c99daf4313874aceacdb2257a8"
+  },
+  "pdp_csv_sha256": "25fe5410f0238e5746eec599c86e0c95cbb3694770512d8a70ad789330db156b",
+  "figure_pdf_sha256": "94e53fdc298e12e4b998b0cb20120002a878688d6c5e0a75a0ea047e4b6974c1",
+  "figure_png_sha256": "7ab795ab7ced63f9bacf8f82e361909ace9078de2f44d3bed7a694db3e4b2dec",
+  "scale": "Arithmetic mean of exp(clipped predicted log asking price), VND",
+  "method": "Brute force PDP; fixed train backgrounds; km PDP observed only; per-run imputation retained",
+  "limitations": [
+    "In-sample descriptive model behavior, not independent validation or causal effect.",
+    "Interventions can create implausible age-mileage combinations.",
+    "Both models use different numeric preprocessing pipelines."
+  ]
+}
