@@ -1,0 +1,25 @@
+{
+  "dataset_id": "used-cars-v1-cefc90b244c173b6",
+  "view_sha256": "5cf03423f45e833544ef163a036fa210cbbd24d77a2e78c81af8cfa189e01ae0",
+  "exclusions_sha256": "e31f8c4432391309958193ed5428643f533c1d04378f3b1f2cebb51bf0a114b6",
+  "research_sha256": "00d0e3bf2a68e32d1edc2e57793f01eb22b8ba2976adc55852a697698772f5b4",
+  "comparison_sha256": "fa1249a34e977462ac0ac9cf7047cba303fbadb2f3270864e7ce62f9e5f9240e",
+  "rows": 48607,
+  "sources": {
+    "bonbanh": 22142,
+    "chotot": 20227,
+    "oto": 6238
+  },
+  "price_median_vnd": 490000000.0,
+  "price_over_2b": 3539,
+  "mileage_status": {
+    "observed": 36142,
+    "observed_young": 4723,
+    "zero_unverified": 4547,
+    "conflict": 1900,
+    "low_review": 1181,
+    "high_annual_review": 103,
+    "high_young_review": 7,
+    "missing": 4
+  }
+}
