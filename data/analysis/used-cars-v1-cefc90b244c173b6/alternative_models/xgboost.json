@@ -1,0 +1,20 @@
+{
+  "dataset_id": "used-cars-v1-cefc90b244c173b6",
+  "model_kind": "xgboost",
+  "train_rows": 38907,
+  "dataset_sha256": "8485e7f57efce5b7163676631ad3347f2fc27cc8f69c1f578a38d1b170a65044",
+  "split_sha256": "1a7121e15757af69ea681e9cf9835f3656b5202301940b30455372a37b90b572",
+  "original_results_sha256": "be97273da2c6c795e595f4e74da6eee9259b47ada9cfaa731289d5683a02c5f2",
+  "original_code_sha256": "153e4f8ae10e51a1fa0d25e0a092e830f550697b64eaf4f7a52eb4f2ec8c2142",
+  "model_sha256": "ef24a51872731130c304f09ecbc7c45dc4fe898412af4b5df1c8c00317afaa44",
+  "training_device": "cuda:0",
+  "prediction_device": "cpu",
+  "python": "3.11.9",
+  "versions": {
+    "pandas": "3.1.2",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.2.0"
+  },
+  "evaluation": "Not evaluated on test. Original cross-validation results apply to the same configuration."
+}

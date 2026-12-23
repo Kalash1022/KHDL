@@ -2,6 +2,7 @@
 
 from collections import Counter
 import csv
+from datetime import datetime, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import hmac
@@ -29,6 +30,301 @@ RECIPE_KEYS = ("ml_schema_version", "crawler_schema_version", "pipeline_version"
                "implementation_sha256", "policy", "inputs")
 COMPACT_MANIFEST_FIELDS = ("dataset_id", "accepted", "excluded", "input_observations", "snapshot_ids",
                            "policy", "ml_schema_version", "pipeline_version", "fingerprint", "artifacts")
+
+
+def _available_alternative_models(result_path, dataset_id, report):
+    """Only expose fixed-name models tied to the original training artifacts."""
+    meta = report.get("metadata", {})
+    folder = result_path.parent.parent / "alternative_models"
+    available = {}
+    for kind in ("ridge", "xgboost"):
+        try:
+            info = json.loads((folder / f"{kind}.json").read_text(encoding="utf-8"))
+            path = folder / f"{kind}.joblib"
+            split = result_path.with_name("split.json")
+            if (info["dataset_id"] == dataset_id and info["model_kind"] == kind
+                    and info["dataset_sha256"] == meta["dataset_observations_sha256"]
+                    and info["split_sha256"] == meta["split_sha256"] == sha256_file(split)
+                    and info["original_results_sha256"] == sha256_file(result_path)
+                    and info["original_code_sha256"] == meta["code_sha256"]
+                    and info["train_rows"] == meta["train"]
+                    and info["model_sha256"] == sha256_file(path)):
+                available[kind] = {"training_device": info["training_device"], "train_rows": info["train_rows"]}
+        except (OSError, ValueError, TypeError, KeyError):
+            continue
+    return available
+
+
+def _mileage_median_model(data_dir, dataset_id, run_id=None):
+    """Find a verified median model for this exact dataset and reviewed split."""
+    if not isinstance(dataset_id, str) or not SAFE_ID.fullmatch(dataset_id):
+        return None
+    pattern = r"\d{8}T\d{6}_\d{6}Z"
+    if run_id is not None and (not isinstance(run_id, str) or not re.fullmatch(pattern, run_id)):
+        return None
+    root = Path(data_dir).resolve()
+    dataset = root / "datasets" / dataset_id
+    analysis = root / "analysis" / dataset_id
+    runs_dir = analysis / "mileage_median_models"
+    try:
+        manifest = json.loads((dataset / "manifest.json").read_text(encoding="utf-8"))
+        digest = manifest["artifacts"]["observations.csv"]
+        if manifest["dataset_id"] != dataset_id or sha256_file(dataset / "observations.csv") != digest:
+            return None
+        runs = ([runs_dir / run_id] if run_id is not None else
+                sorted((p for p in runs_dir.iterdir() if p.is_dir() and re.fullmatch(pattern, p.name)), reverse=True))
+        for run in runs:
+            try:
+                if run.is_symlink() or not run.is_dir():
+                    continue
+                result_path, model_path = run / "results.json", run / "model.joblib"
+                if result_path.is_symlink() or model_path.is_symlink():
+                    continue
+                info = json.loads(result_path.read_text(encoding="utf-8"),
+                                  parse_constant=lambda _: (_ for _ in ()).throw(ValueError("Invalid number")))
+                if (info["dataset_id"] != dataset_id or info["dataset_sha256"] != digest or
+                        info["model_sha256"] != sha256_file(model_path) or
+                        info["strategy"] != "HistGradientBoosting, train median and missing indicator; log(price)"):
+                    continue
+                split_ok = any(not p.is_symlink() and (p / "split.json").is_file() and
+                               (p / "group_membership.csv").is_file() and
+                               sha256_file(p / "split.json") == info["split_sha256"] and
+                               sha256_file(p / "group_membership.csv") == info["membership_sha256"]
+                               for p in (analysis / "duplicate_group_sensitivity").iterdir() if p.is_dir())
+                policy_ok = any(not p.is_symlink() and (p / "exclusions.csv").is_file() and
+                                sha256_file(p / "exclusions.csv") == info["price_exclusions_sha256"]
+                                for p in (analysis / "price_policy_versions").iterdir() if p.is_dir())
+                test = info["exploratory_test"]["all"]
+                median = info["training_mileage_median_km"]
+                if not split_ok or not policy_ok or not all(type(v) in (int, float) and math.isfinite(v) for v in
+                        (median, info["cv_mean_mae_million_vnd"], test["mae_million_vnd"], test["mape_pct"])):
+                    continue
+                return model_path, {"run_id": run.name, "training_mileage_median_km": median,
+                                    "train_rows": info["train_rows"], "test_rows": info["test_rows"],
+                                    "excluded_train": info["excluded_train"], "excluded_test": info["excluded_test"],
+                                    "cv_mean_mae_million_vnd": info["cv_mean_mae_million_vnd"],
+                                    "test_mae_million_vnd": test["mae_million_vnd"], "test_mape_pct": test["mape_pct"]}
+            except (OSError, ValueError, TypeError, KeyError):
+                continue
+    except (OSError, ValueError, TypeError, KeyError):
+        pass
+    return None
+
+
+def _reviewed_price_cohort(data_dir, dataset_id):
+    """Expose only IDs from a verified derived view, leaving the dataset untouched."""
+    if not isinstance(dataset_id, str) or not SAFE_ID.fullmatch(dataset_id):
+        raise ValueError('Invalid dataset ID')
+    from car_data.modeling import load_data
+    from car_data.filtered_research import price_view
+    data, manifest = load_data(data_dir, dataset_id)
+    folder = Path(data_dir).resolve() / 'analysis' / dataset_id / 'price_policy_versions'
+    if not folder.is_dir():
+        raise ValueError('Dataset chưa có tập rà soát giá để áp dụng.')
+    for policy in sorted((p for p in folder.iterdir() if p.is_dir() and not p.is_symlink()), reverse=True):
+        try:
+            clean, excluded, exclusion_hash, view_hash = price_view(data, manifest, dataset_id, policy)
+            return {'dataset_id': dataset_id, 'source_sha256': manifest['artifacts']['observations.csv'],
+                    'view_id': policy.name, 'view_sha256': view_hash, 'exclusions_sha256': exclusion_hash,
+                    'source_rows': len(data), 'retained_rows': len(clean), 'excluded_ids': sorted(excluded)}
+        except (OSError, ValueError, TypeError, KeyError):
+            continue
+    raise ValueError('Tập rà soát giá không khớp dữ liệu hoặc chưa hoàn tất.')
+
+
+def _filtered_research_report(data_dir, dataset_id, results_root=None):
+    """Read a matching, completed analysis of the reviewed price view."""
+    if not isinstance(dataset_id, str) or not SAFE_ID.fullmatch(dataset_id):
+        return None
+    root = Path(data_dir).resolve()
+    dataset = root / 'datasets' / dataset_id
+    analysis = root / 'analysis' / dataset_id
+    results_root = Path(results_root) if results_root else Path(__file__).resolve().parent.parent / 'reports' / 'filtered_research'
+    try:
+        manifest = json.loads((dataset / 'manifest.json').read_text(encoding='utf8'))
+        source_hash = manifest['artifacts']['observations.csv']
+        if manifest['dataset_id'] != dataset_id or sha256_file(dataset / 'observations.csv') != source_hash:
+            return None
+        for run in sorted((p for p in results_root.iterdir() if p.is_dir() and not p.is_symlink()
+                           and re.fullmatch(r'\d{8}T\d{6}_\d{6}Z', p.name)), reverse=True):
+            try:
+                result = json.loads((run / 'results.json').read_text(encoding='utf8'),
+                                    parse_constant=lambda _: (_ for _ in ()).throw(ValueError('Invalid number')))
+                if (result['dataset_id'] != dataset_id or result['dataset_sha256'] != source_hash or
+                        result['predictions_sha256'] != sha256_file(run / 'paired_test_predictions.csv')):
+                    continue
+                split_ok = any(not p.is_symlink() and (p / 'split.json').is_file() and
+                               (p / 'group_membership.csv').is_file() and
+                               sha256_file(p / 'split.json') == result['split_sha256'] and
+                               sha256_file(p / 'group_membership.csv') == result['membership_sha256']
+                               for p in (analysis / 'duplicate_group_sensitivity').iterdir() if p.is_dir())
+                policy_ok = any(not p.is_symlink() and (p / 'exclusions.csv').is_file() and
+                                (p / 'observations.csv').is_file() and
+                                sha256_file(p / 'exclusions.csv') == result['exclusions_sha256'] and
+                                sha256_file(p / 'observations.csv') == result['derived_view_sha256']
+                                for p in (analysis / 'price_policy_versions').iterdir() if p.is_dir())
+                if not split_ok or not policy_ok or result['eda']['rows'] != result['train_rows'] + result['test_rows']:
+                    continue
+                return {'run_id': run.name, 'rows': result['eda']['rows'], 'train_rows': result['train_rows'],
+                        'test_rows': result['test_rows'], 'mileage_observed': result['eda']['mileage_observed'],
+                        'dataset_sha256': result['dataset_sha256'], 'derived_view_sha256': result['derived_view_sha256'],
+                        'exclusions_sha256': result['exclusions_sha256'], 'split_sha256': result['split_sha256'],
+                        'membership_sha256': result['membership_sha256'],
+                        'age': result['rq1']['age'], 'rq1_n': result['rq1']['n'],
+                        'log_mileage': result['rq1']['log_mileage'],
+                        'cv': result['rq2']['cv_mean_mae_million_vnd'],
+                        'test': {name: result['rq2']['exploratory_test'][name]['all']
+                                 for name in ('median_mileage', 'no_mileage')}}
+            except (OSError, ValueError, TypeError, KeyError):
+                continue
+    except (OSError, ValueError, TypeError, KeyError):
+        pass
+    return None
+
+
+def _filtered_model_comparison_report(data_dir, dataset_id, reference, results_root=None):
+    """Show a completed four-model run only for the same verified cohort and split."""
+    if not isinstance(dataset_id, str) or not SAFE_ID.fullmatch(dataset_id) or not isinstance(reference, dict):
+        return None
+    root = Path(data_dir).resolve()
+    analysis = root / 'analysis' / dataset_id
+    results_root = Path(results_root) if results_root else Path(__file__).resolve().parent.parent / 'reports' / 'filtered_model_comparison'
+    names = ('baseline', 'ridge', 'hist_gradient_boosting', 'xgboost')
+    metrics = ('mae_million_vnd', 'rmse_million_vnd', 'mape_pct', 'mdape_pct')
+    def number(value):
+        return type(value) in (int, float) and math.isfinite(value) and value >= 0
+    try:
+        manifest = json.loads((root / 'datasets' / dataset_id / 'manifest.json').read_text(encoding='utf8'))
+        source = root / 'datasets' / dataset_id / 'observations.csv'
+        if (manifest['dataset_id'] != dataset_id or manifest['artifacts']['observations.csv'] != reference['dataset_sha256']
+                or sha256_file(source) != reference['dataset_sha256']):
+            return None
+        for run in sorted((p for p in results_root.iterdir() if p.is_dir() and not p.is_symlink()
+                           and re.fullmatch(r'\d{8}T\d{6}_\d{6}Z', p.name)), reverse=True):
+            try:
+                result_path = run / 'results.json'
+                predictions = run / 'test_predictions.csv'
+                if result_path.is_symlink() or predictions.is_symlink():
+                    continue
+                result = json.loads(result_path.read_text(encoding='utf8'),
+                                    parse_constant=lambda _: (_ for _ in ()).throw(ValueError('Invalid number')))
+                if (result['dataset_id'] != dataset_id or any(result[key] != reference[key] for key in
+                        ('dataset_sha256', 'derived_view_sha256', 'exclusions_sha256', 'split_sha256', 'membership_sha256'))
+                        or result['scope_rows'] != reference['rows']
+                        or result['train_rows'] != reference['train_rows'] or result['test_rows'] != reference['test_rows']
+                        or result['train_rows'] + result['test_rows'] != result['scope_rows']
+                        or sha256_file(predictions) != result['test_predictions_sha256']):
+                    continue
+                if any((run / (name + '.joblib')).is_symlink() or
+                       sha256_file(run / (name + '.joblib')) != result['model_sha256'][name] for name in names):
+                    continue
+                split_ok = any(not p.is_symlink() and (p / 'split.json').is_file() and
+                               (p / 'group_membership.csv').is_file() and
+                               sha256_file(p / 'split.json') == result['split_sha256'] and
+                               sha256_file(p / 'group_membership.csv') == result['membership_sha256']
+                               for p in (analysis / 'duplicate_group_sensitivity').iterdir() if p.is_dir())
+                policy_ok = any(not p.is_symlink() and (p / 'exclusions.csv').is_file() and
+                                (p / 'observations.csv').is_file() and
+                                sha256_file(p / 'exclusions.csv') == result['exclusions_sha256'] and
+                                sha256_file(p / 'observations.csv') == result['derived_view_sha256']
+                                for p in (analysis / 'price_policy_versions').iterdir() if p.is_dir())
+                folds = result['cv_folds']
+                if not split_ok or not policy_ok or len(folds) != 20:
+                    continue
+                for index in range(1, 6):
+                    fold = [entry for entry in folds if entry['fold'] == index]
+                    if (len(fold) != 4 or {entry['model'] for entry in fold} != set(names) or
+                            len({entry['fit_ids_sha256'] for entry in fold}) != 1 or
+                            len({entry['validation_ids_sha256'] for entry in fold}) != 1):
+                        raise ValueError('Inconsistent comparison fold')
+                cv, test = {}, {}
+                for name in names:
+                    c = result['cv_summary'][name]['all']
+                    t = result['exploratory_test'][name]['subgroups']['all']
+                    if (any(not number(c[key]) or not number(t[key]) for key in metrics)
+                            or c['total_n'] != result['train_rows'] or t['n'] != result['test_rows']):
+                        raise ValueError('Invalid comparison metric')
+                    cv[name] = {key: c[key] for key in metrics}
+                    test[name] = {key: t[key] for key in metrics}
+                winner = min(names, key=lambda name: cv[name]['mae_million_vnd'])
+                if winner != result['lowest_cv_mae']:
+                    continue
+                return {'run_id': run.name, 'rows': result['scope_rows'], 'train_rows': result['train_rows'],
+                        'test_rows': result['test_rows'], 'cv': cv, 'test': test, 'winner': winner,
+                        'fold_ids': [{'fold': index, 'fit_ids_sha256': next(e['fit_ids_sha256'] for e in folds if e['fold'] == index),
+                                      'validation_ids_sha256': next(e['validation_ids_sha256'] for e in folds if e['fold'] == index)}
+                                     for index in range(1, 6)],
+                        'h2_difference_pp': test['baseline']['mape_pct'] - test['hist_gradient_boosting']['mape_pct']}
+            except (OSError, ValueError, TypeError, KeyError, AttributeError):
+                continue
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        pass
+    return None
+
+
+def _filtered_hgb_nan_report(data_dir, dataset_id, reference, comparison, results_root=None):
+    """Find native-NaN HGB evaluated on exactly the verified comparison folds."""
+    if not isinstance(reference, dict) or not isinstance(comparison, dict):
+        return None
+    results_root = Path(results_root) if results_root else Path(__file__).resolve().parent.parent / 'reports' / 'filtered_hgb_nan'
+    metrics = ('mae_million_vnd', 'rmse_million_vnd', 'mape_pct', 'mdape_pct')
+    try:
+        for run in sorted((p for p in results_root.iterdir() if p.is_dir() and not p.is_symlink()
+                           and re.fullmatch(r'\d{8}T\d{6}_\d{6}Z', p.name)), reverse=True):
+            try:
+                paths = [run / name for name in ('results.json', 'model.joblib', 'test_predictions.csv')]
+                if any(p.is_symlink() for p in paths):
+                    continue
+                result = json.loads(paths[0].read_text(encoding='utf8'),
+                                    parse_constant=lambda _: (_ for _ in ()).throw(ValueError('Invalid number')))
+                if (result['dataset_id'] != dataset_id or result['strategy'] != 'hgb_native_nan' or
+                    any(result[key] != reference[key] for key in ('dataset_sha256', 'derived_view_sha256',
+                        'exclusions_sha256', 'split_sha256', 'membership_sha256')) or
+                    any(result[key] != reference[ref] for key, ref in
+                        (('scope_rows','rows'), ('train_rows','train_rows'), ('test_rows','test_rows'))) or
+                    sha256_file(paths[1]) != result['model_sha256'] or
+                    sha256_file(paths[2]) != result['predictions_sha256']):
+                    continue
+                folds = result['cv_folds']
+                if len(folds) != 5:
+                    continue
+                for expected in comparison['fold_ids']:
+                    matches = [entry for entry in folds if entry['fold'] == expected['fold']]
+                    if len(matches) != 1 or any(matches[0][key] != expected[key] for key in ('fit_ids_sha256','validation_ids_sha256')):
+                        raise ValueError('Fold membership differs from comparison')
+                cv, test = result['cv'], result['exploratory_test']['all']
+                for key in metrics:
+                    vals = [entry['scores']['all'][key] for entry in folds]
+                    if (not all(type(v) in (int, float) and math.isfinite(v) and v >= 0 for v in [cv[key], test[key], *vals]) or
+                            not math.isclose(cv[key], statistics.mean(vals), rel_tol=1e-10, abs_tol=1e-10)):
+                        raise ValueError('Invalid metric')
+                if cv['total_n'] != result['train_rows'] or test['n'] != result['test_rows']:
+                    continue
+                return {'run_id': run.name, 'rows': result['scope_rows'], 'train_rows': result['train_rows'],
+                        'test_rows': result['test_rows'], 'cv': {k: cv[k] for k in metrics},
+                        'test': {k: test[k] for k in metrics}}
+            except (OSError, ValueError, TypeError, KeyError, AttributeError):
+                continue
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        pass
+    return None
+
+
+def _predict_group_baseline(model_path, payload):
+    """Predict group median using an explicit year; never infer it from age."""
+    import joblib
+    import pandas as pd
+    brand, model = (str(payload.get(k) or '').strip() for k in ('brand', 'model'))
+    year = str(payload.get('year') or '').strip()
+    if not brand or not model or len(brand) > 100 or len(model) > 100:
+        raise ValueError('Cần nhập hãng và dòng xe để dùng trung vị nhóm.')
+    if not re.fullmatch(r'\d{4}', year) or not 1900 <= int(year) <= datetime.now(timezone.utc).year + 1:
+        raise ValueError('Cần nhập năm sản xuất hợp lệ để dùng trung vị nhóm.')
+    fitted = joblib.load(model_path)
+    value = float(fitted.predict(pd.DataFrame([{'brand':brand, 'model':model, 'year':int(year)}]))[0])
+    if not math.isfinite(value) or value <= 0:
+        raise ValueError('Không thể tính giá trung vị nhóm.')
+    return {'price_vnd':value, 'warning':'Trung vị giá rao để tham khảo, không phải giá giao dịch.'}
 
 
 def _supplemental_model_reports(result_path, dataset_id, report):
@@ -459,6 +755,12 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         if not self._local_origin():
             return self._json(403, {"error": "API requires the same local origin"})
         path = urlsplit(self.path).path
+        if path == "/api/price-policy" and self.jobs is not None:
+            dataset_id = parse_qs(urlsplit(self.path).query).get("dataset_id", [""])[0]
+            try:
+                return self._json(200, _reviewed_price_cohort(self.jobs.data_dir, dataset_id))
+            except (OSError, ValueError, TypeError, KeyError) as exc:
+                return self._json(400, {"error": str(exc)})
         if path == "/api/model/results" and self.jobs is not None:
             dataset_id = parse_qs(urlsplit(self.path).query).get("dataset_id", [""])[0]
             if not SAFE_ID.fullmatch(dataset_id):
@@ -472,6 +774,14 @@ class DashboardHandler(SimpleHTTPRequestHandler):
                 if review.is_file():
                     report["review"] = json.loads(review.read_text(encoding="utf-8"))
                 report.update(_supplemental_model_reports(result, dataset_id, report))
+                report["available_alternative_models"] = _available_alternative_models(result, dataset_id, report)
+                median = _mileage_median_model(self.jobs.data_dir, dataset_id)
+                report["mileage_median_model"] = median[1] if median else None
+                report["filtered_research"] = _filtered_research_report(self.jobs.data_dir, dataset_id)
+                report["filtered_model_comparison"] = _filtered_model_comparison_report(
+                    self.jobs.data_dir, dataset_id, report["filtered_research"])
+                report["filtered_hgb_nan"] = _filtered_hgb_nan_report(
+                    self.jobs.data_dir, dataset_id, report["filtered_research"], report["filtered_model_comparison"])
                 return self._json(200, report)
             except (OSError, ValueError) as exc:
                 return self._json(400, {"error": str(exc)})
@@ -516,6 +826,41 @@ class DashboardHandler(SimpleHTTPRequestHandler):
                 result = json.loads(result_path.read_text(encoding="utf-8"))
                 if result.get("metadata", {}).get("model_sha256") != sha256_file(model_path):
                     raise ValueError("Mô hình không khớp với kết quả huấn luyện.")
+                model_kind = payload.get("model_kind", "selected")
+                reviewed_models = {"reviewed_ridge": "ridge", "reviewed_xgboost": "xgboost",
+                                   "reviewed_hgb_median": "hist_gradient_boosting", "reviewed_baseline": "baseline"}
+                if model_kind in (*reviewed_models, "reviewed_hgb_nan"):
+                    reference = _filtered_research_report(self.jobs.data_dir, dataset_id)
+                    comparison = _filtered_model_comparison_report(self.jobs.data_dir, dataset_id, reference)
+                    if not comparison:
+                        raise ValueError("Mô hình tập rà soát giá chưa sẵn sàng hoặc không khớp dữ liệu.")
+                    if model_kind == "reviewed_hgb_nan":
+                        native = _filtered_hgb_nan_report(self.jobs.data_dir, dataset_id, reference, comparison)
+                        if not native or payload.get("model_version") != native['run_id']:
+                            raise ValueError("Mô hình HGB NaN chưa sẵn sàng hoặc phiên bản đã thay đổi.")
+                        model_path = Path(__file__).resolve().parent.parent / 'reports' / 'filtered_hgb_nan' / native['run_id'] / 'model.joblib'
+                    else:
+                        if payload.get("model_version") != comparison['run_id']:
+                            raise ValueError("Phiên bản mô hình đã thay đổi, vui lòng tải lại trang.")
+                        model_path = (Path(__file__).resolve().parent.parent / 'reports' / 'filtered_model_comparison' /
+                                      comparison['run_id'] / (reviewed_models[model_kind] + '.joblib'))
+                elif model_kind != "selected":
+                    if not isinstance(model_kind, str) or model_kind not in ("ridge", "xgboost", "mileage_median"):
+                        raise ValueError("Mô hình không hợp lệ.")
+                    if model_kind == "mileage_median":
+                        run_id = payload.get("model_version")
+                        if not isinstance(run_id, str):
+                            raise ValueError("Thiếu phiên bản mô hình trung vị.")
+                        median = _mileage_median_model(self.jobs.data_dir, dataset_id, run_id)
+                        if not median:
+                            raise ValueError("Mô hình trung vị chưa sẵn sàng hoặc không khớp dữ liệu.")
+                        model_path = median[0]
+                    else:
+                        if model_kind not in _available_alternative_models(result_path, dataset_id, result):
+                            raise ValueError("Mô hình chưa sẵn sàng hoặc không khớp với dataset.")
+                        model_path = result_path.parent.parent / "alternative_models" / f"{model_kind}.joblib"
+                if model_kind == "reviewed_baseline":
+                    return self._json(200, _predict_group_baseline(model_path, payload))
                 from car_data.modeling import predict_vehicle
                 return self._json(200, predict_vehicle(model_path, payload))
             job = action(payload)

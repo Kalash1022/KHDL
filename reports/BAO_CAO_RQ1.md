@@ -1,5 +1,7 @@
 # RQ1: Tuổi xe và các yếu tố liên hệ với giá rao
 
+> **Kết quả lịch sử — dataset gốc 48.664 tin.** Phạm vi chính đã chọn là tập 48.607 tin sau rà soát giá; xem [kết quả trên tập chính](BAO_CAO_RQ1_RQ2_TAP_RA_SOAT_GIA.md) và [đối chiếu phạm vi](PHAM_VI_KET_QUA_CHINH.md).
+
 ## Câu hỏi và kết luận
 
 **Câu hỏi:** Trong các tin rao xe ô tô cũ đã thu thập, tuổi xe liên hệ như thế nào với giá rao sau khi xét một số đặc điểm khác? Những nhóm thông tin nào quan trọng đối với mô hình dự đoán?

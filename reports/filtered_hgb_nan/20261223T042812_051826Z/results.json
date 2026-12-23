@@ -1,0 +1,245 @@
+{
+  "dataset_id": "used-cars-v1-cefc90b244c173b6",
+  "dataset_sha256": "8485e7f57efce5b7163676631ad3347f2fc27cc8f69c1f578a38d1b170a65044",
+  "derived_view_sha256": "5cf03423f45e833544ef163a036fa210cbbd24d77a2e78c81af8cfa189e01ae0",
+  "exclusions_sha256": "e31f8c4432391309958193ed5428643f533c1d04378f3b1f2cebb51bf0a114b6",
+  "split_sha256": "8cfbaafe451997b882cd2f8ef7fe1522615509369896c90ef473b4d833a94a96",
+  "membership_sha256": "ab716321ffcc3d2abbbf65b4c10a9c955502c14e0dd5819076c075e90ef52e50",
+  "scope_rows": 48607,
+  "train_rows": 38879,
+  "test_rows": 9728,
+  "model_sha256": "e944e0938c8ea33882790cc3659d39f896e993c99daf4313874aceacdb2257a8",
+  "predictions_sha256": "5a8deb8868d25971bb11506852911be6358eb9f1a63890bf3e3f4d8d123f07ee",
+  "code_sha256": {
+    "filtered_hgb_nan.py": "777a0d66fb19112b30849fc54dc5eb7290fa6d4c602be21cc91c42a92e19d256",
+    "modeling.py": "153e4f8ae10e51a1fa0d25e0a092e830f550697b64eaf4f7a52eb4f2ec8c2142",
+    "mileage_rq2_experiment.py": "33091bdadc2b557f06d7a2c1b8baeea902295c608087423ecbcc636dfffd1e78",
+    "filtered_research.py": "11bffe0ae317a08db34e0de75a7c6b935bdb511175394d91ead8683d3e7a0c8e",
+    "filtered_model_comparison.py": "f213d469d4508062eb57f1fd53aecb2e64f1833425e8b606839af5b714737ca9"
+  },
+  "features": [
+    "car_age",
+    "mileage_for_analysis",
+    "brand",
+    "model",
+    "fuel",
+    "transmission",
+    "body_type",
+    "origin"
+  ],
+  "strategy": "hgb_native_nan",
+  "target": "log(price)",
+  "cv": {
+    "mae_million_vnd": 157.05042633043618,
+    "rmse_million_vnd": 552.175475573487,
+    "mape_pct": 19.27039654249794,
+    "mdape_pct": 10.896083190937945,
+    "mae_fold_sd": 11.523178362586645,
+    "total_n": 38879
+  },
+  "cv_folds": [
+    {
+      "fold": 1,
+      "fit_rows": 31097,
+      "validation_rows": 7782,
+      "fit_ids_sha256": "fca602a4b83c3d149c967d673e3714ce84e7d98870424dc0690caa73a922656b",
+      "validation_ids_sha256": "4ac808b9fd157e9209df28a40cc1927706d9f5bb246c1582a91e17607edb84f0",
+      "scores": {
+        "all": {
+          "n": 7782,
+          "mae_million_vnd": 171.6806305174886,
+          "mape_pct": 19.80654702759309,
+          "mdape_pct": 11.100464298893328,
+          "r2_log": 0.8967265445059714,
+          "rmse_million_vnd": 883.3616092185198
+        },
+        "mileage_available": {
+          "n": 6530,
+          "mae_million_vnd": 171.17337300178272,
+          "mape_pct": 19.737366321311043,
+          "mdape_pct": 10.980503460348569,
+          "r2_log": 0.8970129081107504,
+          "rmse_million_vnd": 520.0755837890591
+        },
+        "mileage_unavailable": {
+          "n": 1252,
+          "mae_million_vnd": 174.32631069125802,
+          "mape_pct": 20.167369720901217,
+          "mdape_pct": 11.769483386276995,
+          "r2_log": 0.8854892397320985,
+          "rmse_million_vnd": 1854.5955944823322
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "fit_rows": 31103,
+      "validation_rows": 7776,
+      "fit_ids_sha256": "b09d34207efb253bc11f156cfc7af1d9e6a1fad77e9b8a380955a2fd453ef900",
+      "validation_ids_sha256": "16c326feb810b96e21531045be636991d1c49502d737fa271a3c81c862bbfa8f",
+      "scores": {
+        "all": {
+          "n": 7776,
+          "mae_million_vnd": 159.38737274374728,
+          "mape_pct": 19.653149346475452,
+          "mdape_pct": 10.968189754700443,
+          "r2_log": 0.9072670124251077,
+          "rmse_million_vnd": 455.7519129231436
+        },
+        "mileage_available": {
+          "n": 6532,
+          "mae_million_vnd": 166.94042055914628,
+          "mape_pct": 19.663022279011187,
+          "mdape_pct": 10.829453270025642,
+          "r2_log": 0.9054116249648355,
+          "rmse_million_vnd": 474.6393005079664
+        },
+        "mileage_unavailable": {
+          "n": 1244,
+          "mae_million_vnd": 119.72780013105725,
+          "mape_pct": 19.601308514221884,
+          "mdape_pct": 12.082995912941495,
+          "r2_log": 0.9061837371600544,
+          "rmse_million_vnd": 339.76347371331275
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "fit_rows": 31104,
+      "validation_rows": 7775,
+      "fit_ids_sha256": "6a1f61062c1ea0b7ec6571692ad1af1bdceddeab414bfaeb9ad528bb2b00ff8d",
+      "validation_ids_sha256": "629352841150d5997c0846ff9577d9a3552ccc7e6a4638f76862ec454a9c9642",
+      "scores": {
+        "all": {
+          "n": 7775,
+          "mae_million_vnd": 139.7928523743281,
+          "mape_pct": 18.601840957048427,
+          "mdape_pct": 10.798724743541932,
+          "r2_log": 0.9070709094385462,
+          "rmse_million_vnd": 378.307059319489
+        },
+        "mileage_available": {
+          "n": 6484,
+          "mae_million_vnd": 143.8768150824209,
+          "mape_pct": 18.605679807307098,
+          "mdape_pct": 10.609863991918047,
+          "r2_log": 0.9052382813670099,
+          "rmse_million_vnd": 388.8136774776386
+        },
+        "mileage_unavailable": {
+          "n": 1291,
+          "mae_million_vnd": 119.28129993492153,
+          "mape_pct": 18.582560472867772,
+          "mdape_pct": 12.415085908973095,
+          "r2_log": 0.9088498548260627,
+          "rmse_million_vnd": 320.3684720127175
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "fit_rows": 31101,
+      "validation_rows": 7778,
+      "fit_ids_sha256": "d8bb038bc21139be8426a62a3b2a625eaaf11646940f06eb3e50ec08e2a056c6",
+      "validation_ids_sha256": "fd76145ab5496d6bf58b3cd3c5d9a21e4246a1b18e3705150f53584629931903",
+      "scores": {
+        "all": {
+          "n": 7778,
+          "mae_million_vnd": 159.81902641808367,
+          "mape_pct": 20.643050227775248,
+          "mdape_pct": 10.89237277859641,
+          "r2_log": 0.8941162379228128,
+          "rmse_million_vnd": 527.254989188448
+        },
+        "mileage_available": {
+          "n": 6575,
+          "mae_million_vnd": 161.19621005363584,
+          "mape_pct": 20.891313737758875,
+          "mdape_pct": 10.744223360176372,
+          "r2_log": 0.8942871701615159,
+          "rmse_million_vnd": 511.9588857062299
+        },
+        "mileage_unavailable": {
+          "n": 1203,
+          "mae_million_vnd": 152.29202525120465,
+          "mape_pct": 19.286165291663572,
+          "mdape_pct": 11.955573593894938,
+          "r2_log": 0.8853334436126559,
+          "rmse_million_vnd": 604.0505250946467
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "fit_rows": 31111,
+      "validation_rows": 7768,
+      "fit_ids_sha256": "4a3c7302805f65f049776671eb28f89f11eee4f5ce88db7a17fcdd0d00b3e297",
+      "validation_ids_sha256": "cbf88d5e300f941c8785160129172c92b1ebbaaa39809dfe5f01c3210076ec28",
+      "scores": {
+        "all": {
+          "n": 7768,
+          "mae_million_vnd": 154.57224959853323,
+          "mape_pct": 17.647395153597493,
+          "mdape_pct": 10.720664378957615,
+          "r2_log": 0.9098314911596683,
+          "rmse_million_vnd": 516.2018072178344
+        },
+        "mileage_available": {
+          "n": 6514,
+          "mae_million_vnd": 157.82743120301862,
+          "mape_pct": 17.729931258483386,
+          "mdape_pct": 10.528811636038412,
+          "r2_log": 0.9054463167010594,
+          "rmse_million_vnd": 471.64080384150833
+        },
+        "mileage_unavailable": {
+          "n": 1254,
+          "mae_million_vnd": 137.66295695768983,
+          "mape_pct": 17.218654972395985,
+          "mdape_pct": 12.448365604961555,
+          "r2_log": 0.9246863828863907,
+          "rmse_million_vnd": 703.6517221421341
+        }
+      }
+    }
+  ],
+  "exploratory_test": {
+    "all": {
+      "n": 9728,
+      "mae_million_vnd": 153.23948154799442,
+      "mape_pct": 19.807394200379463,
+      "mdape_pct": 10.64087927830727,
+      "r2_log": 0.9023235508247746,
+      "rmse_million_vnd": 488.5637250924644
+    },
+    "mileage_available": {
+      "n": 8230,
+      "mae_million_vnd": 156.2800941550053,
+      "mape_pct": 19.646196163101738,
+      "mdape_pct": 10.517284099684126,
+      "r2_log": 0.9041328783027885,
+      "rmse_million_vnd": 462.7173075537223
+    },
+    "mileage_unavailable": {
+      "n": 1498,
+      "mae_million_vnd": 136.53438024245406,
+      "mape_pct": 20.693014925877268,
+      "mdape_pct": 11.183859930707264,
+      "r2_log": 0.8848916131190157,
+      "rmse_million_vnd": 611.3725791126744
+    }
+  },
+  "python": "3.11.9",
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "duration_seconds": 16.47,
+  "limitations": [
+    "Previously inspected holdout and duplicate evidence; test results are exploratory.",
+    "Asking prices, not transaction prices."
+  ]
+}

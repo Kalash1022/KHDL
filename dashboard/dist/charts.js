@@ -39,14 +39,28 @@ export function barChart(rows,field,{limit=7,labelMap={},color=C.navy,unitLabel=
  });body+=text(left+plotW/2,h-9,unitLabel,'middle',13);
  return svg(body,`Số tin theo ${field}; ${items.length} nhóm nhiều tin nhất.`,width,h);
 }
-export function scatterChart(rows,{field='car_age'}={}){
- const points=rows.filter(r=>(field!=='mileage'||!r.mileage_status||r.mileage_for_analysis!==null)&&typeof r[field]==='number'&&Number.isFinite(r[field])&&typeof r.price==='number');if(!points.length)return empty('Không có đủ cặp giá trị cho biểu đồ này.');
- const maxX=Math.max(...points.map(r=>r[field]),1)*1.04,maxY=Math.max(...points.map(r=>r.price/1e9),1)*1.06;
+export function mileageScatterPoints(rows,{includeEstimated=false}={}){
+ const points=[];
+ for(const row of rows){
+  if(typeof row.price!=='number'||!Number.isFinite(row.price))continue;
+  const observed=row.mileage_status?row.mileage_for_analysis:row.mileage;
+  if(typeof observed==='number'&&Number.isFinite(observed)&&observed>=0)points.push({row,value:observed,estimated:false});
+  else if(includeEstimated&&row.mileage_status&&typeof row.mileage_estimated==='number'&&Number.isFinite(row.mileage_estimated)&&row.mileage_estimated>=0)points.push({row,value:row.mileage_estimated,estimated:true});
+ }
+ return points;
+}
+export function scatterChart(rows,{field='car_age',includeEstimated=false}={}){
+ const points=field==='mileage'?mileageScatterPoints(rows,{includeEstimated}):rows.filter(r=>typeof r[field]==='number'&&Number.isFinite(r[field])&&typeof r.price==='number'&&Number.isFinite(r.price)).map(row=>({row,value:row[field],estimated:false}));if(!points.length)return empty('Không có đủ cặp giá trị cho biểu đồ này.');
+ const maxX=Math.max(...points.map(p=>p.value),1)*1.04,maxY=Math.max(...points.map(p=>p.row.price/1e9),1)*1.06;
  const x=62,y=24,w=534,h=222,sx=v=>x+w*v/maxX,sy=v=>y+h-h*v/maxY;
  const label=field==='car_age'?'Tuổi xe tại thời điểm quan sát (năm)':'Quãng đường đã đi (km)';
- const axis=axes({x,y,w,h,maxX,maxY,xLabel:label,yLabel:'Giá rao (tỷ đồng)',tickX:v=>fmt(field==='car_age'?Math.round(v):Math.round(v/1000)*1000)});let body='';
- for(const r of points){body+=`<circle class="scatter-point" data-row-id="${e(r.observation_id)}" cx="${sx(r[field])}" cy="${sy(r.price/1e9)}" r="3.7" fill="${C.blue}" fill-opacity=".58" stroke="white" stroke-width=".6"><title>${e(`${r.brand} ${r.model} · ${fmt(r[field])} ${field==='car_age'?'năm':'km'} · ${fmt(r.price/1e6)} triệu đồng`)}</title></circle>`;}
- return plotFrame(axis,body,`Giá rao bán và ${label.toLowerCase()} của ${points.length} tin.`,{x,y,w,h,maxX,maxY,kind:field});
+ let axis=axes({x,y,w,h,maxX,maxY,xLabel:label,yLabel:'Giá rao (tỷ đồng)',tickX:v=>fmt(field==='car_age'?Math.round(v):Math.round(v/1000)*1000)});let body='';
+ if(field==='mileage'&&includeEstimated)axis+=`<circle cx="338" cy="10" r="4" fill="${C.teal}"/>`+text(347,14,'Quan sát','start',11)+`<path d="M 445 5 L 450 14 L 440 14 Z" fill="#a65200"/>`+text(455,14,'Ước lượng','start',11);
+ for(const point of points){const r=point.row,px=sx(point.value),py=sy(r.price/1e9),description=`${r.brand} ${r.model} · ${fmt(point.value)} ${field==='car_age'?'năm':'km'}${point.estimated?' · ƯỚC LƯỢNG từ trung vị nhóm tương tự':''} · ${fmt(r.price/1e6)} triệu đồng`;
+  body+=point.estimated?`<path class="estimated-point" data-row-id="${e(r.observation_id)}" d="M ${px} ${py-5} L ${px+5} ${py+4} L ${px-5} ${py+4} Z" fill="#a65200" fill-opacity=".8" stroke="white" stroke-width=".6"><title>${e(description)}</title></path>`:`<circle class="scatter-point" data-row-id="${e(r.observation_id)}" cx="${px}" cy="${py}" r="3.7" fill="${C.blue}" fill-opacity=".58" stroke="white" stroke-width=".6"><title>${e(description)}</title></circle>`;
+ }
+ const estimated=points.filter(p=>p.estimated).length;
+ return plotFrame(axis,body,`Giá rao bán và ${label.toLowerCase()} của ${points.length} tin${field==='mileage'?`, gồm ${estimated} giá trị ước lượng`:''}.`,{x,y,w,h,maxX,maxY,kind:field});
 }
 export function boxplotChart(rows,{field='brand'}={}){
  const map=field==='body_type'?BODY_LABELS:field==='fuel'?FUEL_LABELS:{};

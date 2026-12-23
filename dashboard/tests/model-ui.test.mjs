@@ -17,6 +17,7 @@ function fixture() {
     duplicate_review: {pairs: 72, labels: {bien_so_trung_trong_mo_ta: 6, anh_cung_khung_hinh_va_mo_ta_giong: 27}},
     sensitivity: {metadata: {train: 101, test: 19, old_new_test_overlap: 3}, new_split_rq2: {selected_model: 'ridge', test_selected: metric},
       fixed_test_sensitivity: {same_test_rows: 20, train_rows_removed_due_to_test_groups: 33, old_model_old_test: metric, refit_after_train_removal_same_test: metric, delta_new_minus_old: {mae_million_vnd: -.35}}},
+    available_alternative_models: {xgboost: {training_device: 'cuda:0', train_rows: 100}},
     supplemental_status: {rq1: 'available', sensitivity: 'available'}
   };
 }
@@ -45,6 +46,9 @@ test('extended RQ1 and duplicate experiment are distinguished and escaped', () =
   assert.match(html, /id="model-age-curve"/);
   assert.match(html, /id="model-mileage-curve"/);
   assert.match(html, /id="model-predict-form"/);
+  assert.match(html, /name="model_kind"/);
+  assert.match(html, /value="xgboost"/);
+  assert.match(html, /Các lựa chọn được ghi rõ tập huấn luyện/);
 });
 
 test('missing supplemental data does not suppress the original model', () => {

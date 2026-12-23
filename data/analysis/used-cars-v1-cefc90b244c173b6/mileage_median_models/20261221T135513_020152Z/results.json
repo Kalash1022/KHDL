@@ -1,0 +1,215 @@
+{
+  "dataset_id": "used-cars-v1-cefc90b244c173b6",
+  "dataset_sha256": "8485e7f57efce5b7163676631ad3347f2fc27cc8f69c1f578a38d1b170a65044",
+  "split_sha256": "8cfbaafe451997b882cd2f8ef7fe1522615509369896c90ef473b4d833a94a96",
+  "membership_sha256": "ab716321ffcc3d2abbbf65b4c10a9c955502c14e0dd5819076c075e90ef52e50",
+  "price_exclusions_sha256": "e31f8c4432391309958193ed5428643f533c1d04378f3b1f2cebb51bf0a114b6",
+  "script_sha256": "783c1018651b5759cade8ffe6821cf3da0b9fb06c5e1a826e3c65861233e4e27",
+  "modeling_code_sha256": "153e4f8ae10e51a1fa0d25e0a092e830f550697b64eaf4f7a52eb4f2ec8c2142",
+  "model_sha256": "899834695e048009412300c4a1a724605e62b0c6a7f715d1745124304ca495e6",
+  "predictions_sha256": "1559b0fd99f41448040d8d33f88f265429ca559e3203321c6080ed0878f24d08",
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1"
+  },
+  "train_rows": 38879,
+  "test_rows": 9728,
+  "excluded_train": 43,
+  "excluded_test": 14,
+  "strategy": "HistGradientBoosting, train median and missing indicator; log(price)",
+  "training_mileage_median_km": 65000.0,
+  "cv_folds": [
+    {
+      "fold": 1,
+      "train_rows": 31097,
+      "train_mileage_median": 65000.0,
+      "validation": {
+        "all": {
+          "n": 7782,
+          "mae_million_vnd": 172.89342199332935,
+          "mape_pct": 19.783455121949938,
+          "mdape_pct": 11.023688096183252,
+          "r2_log": 0.8967106974548628,
+          "rmse_million_vnd": 889.5783543354196
+        },
+        "mileage_available": {
+          "n": 6530,
+          "mae_million_vnd": 172.60072157084454,
+          "mape_pct": 19.72828536746978,
+          "mdape_pct": 10.955603136672416,
+          "r2_log": 0.8966009987575748,
+          "rmse_million_vnd": 527.0357492805285
+        },
+        "mileage_unavailable": {
+          "n": 1252,
+          "mae_million_vnd": 174.42004640133715,
+          "mape_pct": 20.07120152510922,
+          "mdape_pct": 11.449988115232665,
+          "r2_log": 0.8875483661347447,
+          "rmse_million_vnd": 1862.7992903568702
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "train_rows": 31103,
+      "train_mileage_median": 65000.0,
+      "validation": {
+        "all": {
+          "n": 7776,
+          "mae_million_vnd": 159.6381187089946,
+          "mape_pct": 19.763578629609825,
+          "mdape_pct": 11.160133194874021,
+          "r2_log": 0.9067494978864878,
+          "rmse_million_vnd": 457.2246442671295
+        },
+        "mileage_available": {
+          "n": 6532,
+          "mae_million_vnd": 167.58760277395055,
+          "mape_pct": 19.761947015092737,
+          "mdape_pct": 11.06621918423396,
+          "r2_log": 0.9047702049445072,
+          "rmse_million_vnd": 476.89022451839304
+        },
+        "mileage_unavailable": {
+          "n": 1244,
+          "mae_million_vnd": 117.89693710747356,
+          "mape_pct": 19.772145917411766,
+          "mdape_pct": 11.850864101900195,
+          "r2_log": 0.9062676125159403,
+          "rmse_million_vnd": 335.5556231190054
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "train_rows": 31104,
+      "train_mileage_median": 65000.0,
+      "validation": {
+        "all": {
+          "n": 7775,
+          "mae_million_vnd": 139.90808655590564,
+          "mape_pct": 18.70045193209867,
+          "mdape_pct": 10.698430007075705,
+          "r2_log": 0.9069197416204531,
+          "rmse_million_vnd": 380.15264161607706
+        },
+        "mileage_available": {
+          "n": 6484,
+          "mae_million_vnd": 143.831288430582,
+          "mape_pct": 18.718956937995173,
+          "mdape_pct": 10.470807069280202,
+          "r2_log": 0.9048933767982749,
+          "rmse_million_vnd": 389.39165680653497
+        },
+        "mileage_unavailable": {
+          "n": 1291,
+          "mae_million_vnd": 120.20394948743038,
+          "mape_pct": 18.607511220841534,
+          "mdape_pct": 12.056987786015355,
+          "r2_log": 0.9096843579237506,
+          "rmse_million_vnd": 329.8593094014741
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "train_rows": 31101,
+      "train_mileage_median": 64000.0,
+      "validation": {
+        "all": {
+          "n": 7778,
+          "mae_million_vnd": 158.46147833068213,
+          "mape_pct": 20.689705002763823,
+          "mdape_pct": 10.96579275193969,
+          "r2_log": 0.8939298607837958,
+          "rmse_million_vnd": 524.7394966986733
+        },
+        "mileage_available": {
+          "n": 6575,
+          "mae_million_vnd": 159.92788780573045,
+          "mape_pct": 20.947874754314036,
+          "mdape_pct": 10.7647897881545,
+          "r2_log": 0.893715688436506,
+          "rmse_million_vnd": 509.70969445335095
+        },
+        "mileage_unavailable": {
+          "n": 1203,
+          "mae_million_vnd": 150.44681307844382,
+          "mape_pct": 19.278677474548818,
+          "mdape_pct": 11.96558190221708,
+          "r2_log": 0.8872763456975474,
+          "rmse_million_vnd": 600.272280588536
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "train_rows": 31111,
+      "train_mileage_median": 65000.0,
+      "validation": {
+        "all": {
+          "n": 7768,
+          "mae_million_vnd": 153.47736156904284,
+          "mape_pct": 17.667548482514846,
+          "mdape_pct": 10.746184716601583,
+          "r2_log": 0.9102265428472076,
+          "rmse_million_vnd": 503.30321843379096
+        },
+        "mileage_available": {
+          "n": 6514,
+          "mae_million_vnd": 157.31415271570796,
+          "mape_pct": 17.77141653106589,
+          "mdape_pct": 10.55494635506243,
+          "r2_log": 0.9057631204295487,
+          "rmse_million_vnd": 467.4320460933182
+        },
+        "mileage_unavailable": {
+          "n": 1254,
+          "mae_million_vnd": 133.5468531724109,
+          "mape_pct": 17.127997869866135,
+          "mdape_pct": 11.626550011698948,
+          "r2_log": 0.9255089306376795,
+          "rmse_million_vnd": 658.935996657162
+        }
+      }
+    }
+  ],
+  "cv_mean_mae_million_vnd": 156.87569343159092,
+  "exploratory_test": {
+    "all": {
+      "n": 9728,
+      "mae_million_vnd": 152.8247770276647,
+      "mape_pct": 19.80641659151322,
+      "mdape_pct": 10.590137446464702,
+      "r2_log": 0.9017000072961785,
+      "rmse_million_vnd": 497.7161929936802
+    },
+    "mileage_available": {
+      "n": 8230,
+      "mae_million_vnd": 155.75687723355074,
+      "mape_pct": 19.671909271602,
+      "mdape_pct": 10.470850688767316,
+      "r2_log": 0.9033203608049465,
+      "rmse_million_vnd": 466.60213559367133
+    },
+    "mileage_unavailable": {
+      "n": 1498,
+      "mae_million_vnd": 136.71584198464623,
+      "mape_pct": 20.545398729610206,
+      "mdape_pct": 11.346301635173022,
+      "r2_log": 0.885201635948935,
+      "rmse_million_vnd": 642.3101683247379
+    }
+  },
+  "duration_seconds": 11.2,
+  "limitations": [
+    "The test and reviewed groups were previously inspected; test results are exploratory.",
+    "Flagged mileage is not necessarily missing in the original source.",
+    "Remaining suspicious prices and duplicate listings have not all been verified.",
+    "Price is an asking price, not a transaction price.",
+    "This model is separate and does not replace the dashboard model."
+  ],
+  "output_dir": "D:\\DATA\\data\\analysis\\used-cars-v1-cefc90b244c173b6\\mileage_median_models\\20261221T135513_020152Z"
+}

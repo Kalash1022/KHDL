@@ -1,0 +1,16 @@
+{
+  "reviewed_unique_subset": 57,
+  "categories": {
+    "gia_tra_truoc": 4,
+    "tin_cho_thue": 17,
+    "gia_mau_thuan": 27,
+    "ban_hoac_thue_chua_ro": 5,
+    "gia_thue_gop_chua_ro": 2,
+    "khong_phai_tin_ban_xe": 2
+  },
+  "previous_review_sha256": "3fbaaaaf3a65b127a63424b729955cc1b4b5d182b78e30467057cc398e42ddf5",
+  "rental_review_sha256": "7bd5c843a6bef999966009cb2f6d9bceedee4f366375bae3b5d470f0479abd34",
+  "conflict_sample_sha256": "3bb4f6d5d871a4500c35217633145199ef036683ff4d0f0e61f8b683ee8f2246",
+  "subset_sha256": "5a83689a7881efe6ab2b64632a8297623973a613e465d2c6aa5914c51a0df64d",
+  "note": "Review subset only, not total exclusions. Tentative decisions based on archived evidence."
+}

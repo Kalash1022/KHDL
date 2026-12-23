@@ -184,6 +184,11 @@ svg { flex-shrink: 0; vertical-align: middle; }
 .dataset-meta strong { color: var(--navy); font-weight: 600; }
 .dataset-meta .status-badge { margin-right: 2px; }
 .dataset-meta-main { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 15px; min-width: 0; }
+.legacy-results { padding: 20px; }
+.legacy-results > summary { cursor: pointer; color: var(--navy); font-size: 18px; font-weight: 700; }
+.legacy-results > summary:focus-visible { outline: 3px solid #1984d4; outline-offset: 4px; }
+.legacy-results[open] > summary { margin-bottom: 12px; }
+.legacy-results .metric-grid { margin: 18px 0; }
 .dataset-id { max-width: 100%; margin-left: auto; overflow: hidden; color: #7e8fa0; font-family: "Consolas", "SFMono-Regular", monospace; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 .dataset-select {
   width: min(100%, 315px);
@@ -356,6 +361,8 @@ body.chart-dialog-open { overflow: hidden; }
 .bar-label { fill: #4c6379; font-family: inherit; font-size: 14px; }
 .scatter-point { fill: var(--teal); fill-opacity: .57; stroke: #fff; stroke-width: .5; }
 .scatter-point:hover { fill: var(--crimson); fill-opacity: 1; stroke-width: 1.5; }
+.estimated-point { cursor: pointer; }
+.estimated-point:hover { fill: #743800; fill-opacity: 1; stroke-width: 1.5; }
 .chart rect[data-tooltip], .chart circle[data-tooltip] { cursor: help; }
 .chart-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-height: 240px; padding: 32px; color: var(--text-secondary); text-align: center; font-size: 14px; }
 .chart-empty > span { color: var(--navy); font-weight: 600; }

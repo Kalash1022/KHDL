@@ -6,15 +6,18 @@
 
 ```powershell
 git lfs install
-git clone https://github.com/Kalash1022/car-data-lab.git
-cd car-data-lab
+git clone https://github.com/Kalash1022/KHDL.git
+cd KHDL
 git lfs pull
 python -m venv .venv
 & '.\.venv\Scripts\python.exe' -m pip install -r requirements.txt
+& '.\.venv\Scripts\python.exe' -m pip install -r requirements-models.txt
 & '.\.venv\Scripts\python.exe' -m car_data dashboard
 ```
 
 Mở **http://127.0.0.1:8501/**. Repo kèm dữ liệu thô, dữ liệu đã xử lý, các dataset có phiên bản và kết quả EDA trong `data/`; có thể xem giao diện và chạy notebook ngay sau khi clone. Dashboard kiểm tra manifest và hash CSV rồi xuất dữ liệu cho giao diện (`mode: verified_source_datasets`). Vào **Thu thập dữ liệu** để crawl và xử lý dữ liệu mới trên máy.
+
+`requirements-models.txt` cố định các thư viện của môi trường Python 3.11 đã dùng để lưu các mô hình trên tập 48.607 tin; mô hình joblib có thể không tương thích với phiên bản scikit-learn khác. Chỉ nạp mô hình từ nguồn tin cậy. Xem hướng dẫn và phạm vi test tại [báo cáo HGB NaN](reports/BAO_CAO_HGB_NAN_TAP_RA_SOAT_GIA.md).
 
 Dữ liệu được mô tả tại [data/README.md](data/README.md). Cần cài Git LFS để tải `data/raw/all_sources.csv`; chạy `git lfs pull` nếu bản clone chỉ chứa tệp con trỏ LFS. Checkpoint SQLite đang chạy, tệp khóa và log được giữ cục bộ; bản clone có dữ liệu lịch sử để phân tích nhưng cần tạo checkpoint mới cho lần crawl mới. Repo riêng tư cần tài khoản GitHub được cấp quyền để clone. Nếu dùng riêng bản giao diện tĩnh mà không có dataset nguồn, dashboard vẫn hỗ trợ snapshot JSON đóng gói (`mode: packaged_snapshot`).
 
@@ -138,6 +141,8 @@ Dashboard có sáu trang: **Tổng quan**, **Khám phá dữ liệu**, **Phân t
 Trong **Mô hình và kết quả**, chọn dataset có báo cáo để xem RQ1 mở rộng, các khoảng tin cậy và kiểm tra độ nhạy với tin nghi trùng. Phần so sánh trên cùng tập test gốc và phần chia tập lại được trình bày riêng; chức năng ước lượng vẫn dùng mô hình gốc. Báo cáo bổ sung chỉ được hiển thị nếu thông tin dataset, tập chia và các tệp liên quan khớp với kết quả gốc. Biểu đồ của mô hình có nút phóng to, thu nhỏ và mở rộng.
 
 Phần RQ2 bổ sung phân tích sai số theo giá, tuổi, hãng, nguồn và kilomet, kèm sàng lọc tiêu đề nghi giá thuê/trả trước; các cờ cần kiểm tra thủ công. Xem [báo cáo RQ2](reports/BAO_CAO_RQ2.md). Có thể tạo lại báo cáo từ các dự đoán gốc bằng `python -m car_data rq2-review --dataset-id <dataset_id>`; lệnh kiểm tra dữ liệu, mô hình và dự đoán trước khi phân tích, không huấn luyện lại.
+
+Form ước lượng cho phép chọn mô hình được chọn ban đầu hoặc Ridge và XGBoost nếu hai mô hình này đã được huấn luyện lại cho đúng dataset. Có thể tạo lại bằng `python -m car_data fit-alternatives --dataset-id <dataset_id> --device cuda` (hoặc `--device cpu`). Lệnh dùng đúng tập train, cấu hình và phiên bản thư viện gốc; không đánh giá lại trên test hay thay thế mô hình gốc. XGBoost lưu với thiết bị dự đoán CPU để có thể dùng trên máy không có GPU. Bảng cross-validation là kết quả so sánh cũ; chỉ mô hình gốc có chỉ số test trong báo cáo.
 
 Chạy từ thư mục dự án:
 
