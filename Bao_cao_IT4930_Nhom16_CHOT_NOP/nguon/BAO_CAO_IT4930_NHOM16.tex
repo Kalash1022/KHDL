@@ -26,117 +26,298 @@ Lê Quang Lợi&20235767\\Ngô Thanh Thảo&20235837\\Nguyễn Thị Khánh Vân
 \vfill{\normalsize Hà Nội, tháng 12 năm 2026\par}\end{center}\clearpage
 
 \section*{Tóm tắt}\addcontentsline{toc}{section}{Tóm tắt}
-Đồ án phân tích dữ liệu tin rao xe ô tô cũ và đánh giá khả năng dự đoán \textbf{giá rao bán}. Từ 64.501 quan sát thu thập, dataset gốc giữ 48.664 tin; sau khi tạm loại 57 tin đã rà soát giá, tập chính có 48.607 tin. Phép chia theo nhóm đã rà soát gồm 38.879 tin train, 9.728 tin test và 5 fold validation trong train. Tin rao không đồng nhất với xe độc lập; giá rao không phải giá giao dịch.
+Giá rao bán ô tô đã qua sử dụng chịu ảnh hưởng của nhiều yếu tố như thương hiệu, tuổi xe, quãng đường đã di chuyển và đặc điểm kỹ thuật, gây khó khăn cho việc tham khảo và ước lượng giá. Đồ án hướng đến việc ứng dụng khoa học dữ liệu để phân tích mối liên hệ giữa tuổi xe và giá rao bán, đồng thời xây dựng và đánh giá các mô hình học máy phục vụ bài toán dự đoán giá.
 
-Với RQ1, OLS trên 31.604 tin train có kilomet đủ điều kiện và hãng đủ mẫu cho liên hệ $-7,48\%$ theo một năm tuổi, khoảng tin cậy HC3 được xem xét trong phân tích độ nhạy. Kiểm tra mới trên cùng mẫu cho thấy thêm tuổi bình phương chỉ cải thiện $R^2$ trong mẫu khoảng 0,000006, trong khi hệ số tuổi của mô hình thêm nhóm dòng xe tương ứng $-8,68\%$. Đây là liên hệ có điều kiện, chưa phải khấu hao của cùng một xe. Với RQ2, HGB không dùng kilomet đạt MAE validation trung bình 156,06 triệu, HGB trung vị 156,88 triệu và HGB NaN 157,05 triệu; chênh lệch giữa các phương án nhỏ so với biến thiên qua fold.
+Dự án sử dụng bộ dữ liệu gồm 48.607 tin rao ô tô đã qua sử dụng từ 4 đến 9 chỗ, được thu thập từ các sàn mua bán xe ô tô trực tuyến trong khoảng 2 tháng. Trên cơ sở dữ liệu đã được làm sạch và tích hợp, dự án thực hiện khám phá và trực quan hóa dữ liệu, phân tích hồi quy và đánh giá các mô hình dự đoán thông qua kiểm định chéo theo nhóm.
 
-Trên test đã xem, HGB trung vị có MAE 152,82 triệu và MAPE 19,81\%, so với baseline 162,34 triệu và 34,31\%; HGB dự đoán gần giá rao hơn baseline ở 46,40\% tin. Cả HGB trung vị và HGB không km đều vượt ngưỡng H2 trên phép thử hiện có, nhưng test và bằng chứng nhóm đã được xem nên đây là kết quả \textbf{thăm dò}, chưa phải xác nhận trên tập độc lập mới.
+Kết quả nghiên cứu cho thấy mỗi năm tuổi xe tăng thêm có liên hệ với mức giá rao bán thấp hơn khoảng 7,48\% khi xét đến các đặc điểm khác trong mô hình hồi quy. Trong bài toán dự đoán, mô hình HistGradientBoosting đạt kết quả khả quan khi giảm sai số tuyệt đối trung bình 14,6\% so với mô hình cơ sở trong kiểm định chéo. 
+
+Bên cạnh các kết quả phân tích và dự đoán, dự án xây dựng quy trình xử lý dữ liệu đa nguồn và tích hợp các kết quả nghiên cứu vào dashboard hỗ trợ người dùng khám phá dữ liệu và tham khảo giá rao bán ô tô đã qua sử dụng dựa trên đặc điểm của phương tiện.
+
+\textbf{Mã nguồn:} \url{https://github.com/Kalash1022/KHDL}
 \clearpage\tableofcontents\clearpage
 
 \section{Bài toán và câu hỏi nghiên cứu}
-Tin rao bán phản ánh giá kỳ vọng của người bán tại thời điểm quan sát; cấu hình, tình trạng, khu vực và mức độ đầy đủ của tin có thể khác nhau. Mỗi quan sát trong báo cáo là một tin thuộc phạm vi xe đã qua sử dụng 4--9 chỗ, không khẳng định mỗi tin ứng với một xe riêng.
+
+Giá rao bán ô tô đã qua sử dụng có sự chênh lệch đáng kể ngay cả giữa các xe cùng hãng và dòng xe do sự khác biệt về năm sản xuất, quãng đường đã đi và các đặc điểm kỹ thuật. Trong đó, tuổi xe là một đặc trưng quan trọng cần xem xét khi định giá. Tuy nhiên, việc chỉ so sánh giá giữa các xe có độ tuổi khác nhau chưa phản ánh được mối liên hệ giữa tuổi xe và giá rao bán khi các đặc điểm khác của xe cũng thay đổi. Điều này đặt ra nhu cầu sử dụng các phương pháp phân tích thống kê để ước lượng mối liên hệ giữa tuổi xe và giá rao bán, đồng thời khai thác các đặc trưng của xe để xây dựng mô hình dự đoán giá.
+
+Trong bài toán phân tích và dự đoán giá ô tô đã qua sử dụng, các nghiên cứu trước đã xem xét cả phương pháp hồi quy tuyến tính và các mô hình học máy phi tuyến. Bukvić và cộng sự sử dụng năm sản xuất, quãng đường đã đi và hãng xe để dự đoán giá ô tô trên thị trường Croatia \cite{bukvic}. Trong khi đó, Cui và cộng sự cho thấy mô hình kết hợp XGBoost và LightGBM đạt hiệu năng dự đoán tốt hơn mô hình hồi quy tuyến tính trên tập dữ liệu nghiên cứu \cite{cui}. Dựa trên các hướng tiếp cận này, nghiên cứu sử dụng mô hình hồi quy để phân tích mối liên hệ giữa tuổi xe và giá rao bán, đồng thời khảo sát khả năng dự đoán giá của các mô hình học máy.
+
+Nghiên cứu được thực hiện trên dữ liệu tin rao bán ô tô đã qua sử dụng từ 4 đến 9 chỗ tại Việt Nam, thu thập từ  \href{https://bonbanh.com/}{Bonbanh}, \href{https://xe.chotot.com/}{Chợ Tốt Xe} và \href{https://oto.com.vn/}{Oto.com.vn}. Mỗi tin rao được xem là một đơn vị quan sát. Giá rao bán do người bán công bố là biến mục tiêu của nghiên cứu và không đồng nhất với giá giao dịch thực tế. Trên tập dữ liệu này, nghiên cứu hướng đến hai mục tiêu: định lượng mối liên hệ giữa tuổi xe và giá rao bán khi kiểm soát các đặc điểm khác của xe, và đánh giá hiệu năng dự đoán giá của các mô hình học máy so với baseline.
+
+Tương ứng với hai mục tiêu trên, nghiên cứu đặt ra hai câu hỏi:
+
 \begin{itemize}
-\item \textbf{RQ1:} Tuổi xe và các đặc điểm quan sát được, bao gồm quãng đường đã đi, có liên hệ như thế nào với giá rao trong mẫu?
-\item \textbf{RQ2:} Mô hình học máy dự đoán giá rao bán chính xác đến đâu so với baseline trung vị theo nhóm xe tương tự?
-\item \textbf{H1:} Giá rao có xu hướng thấp hơn ở nhóm xe nhiều tuổi hơn; kiểm tra giả định mức liên hệ theo tuổi gần tuyến tính trên thang log giá.
-\item \textbf{H2:} MAPE của mô hình chọn theo validation thấp hơn baseline ít nhất 5 điểm phần trăm. Đánh giá hiện có trên test đã xem chỉ có tính thăm dò.
+    \item \textbf{RQ1:} Khi kiểm soát các đặc điểm khác của xe, giá rao bán thay đổi như thế nào khi tuổi xe tăng thêm một năm?
+
+    \item \textbf{RQ2:} Sai số dự đoán giá rao bán của các mô hình học máy khác biệt như thế nào so với baseline dựa trên trung vị giá rao bán theo nhóm xe?
 \end{itemize}
-Các nghiên cứu về xe cũ của Bukvić và cộng sự dùng đặc trưng năm sản xuất, quãng đường và hãng với mô hình tuyến tính trên thị trường Croatia \cite{bukvic}; Cui và cộng sự xét khung XGBoost--LightGBM cho dự đoán giá xe cũ \cite{cui}. Các nghiên cứu này gợi ý xét cả đặc trưng xe và mô hình phi tuyến, song bộ dữ liệu và thị trường khác nhau nên không so sánh trực tiếp điểm số. Mô hình dự đoán giá rao trong bối cảnh mẫu hiện tại, không dự báo giá tương lai hoặc thay thế thẩm định chiếc xe. Nghiên cứu về gradient boosting đặt cơ sở cho việc cộng tuần tự các mô hình yếu \cite{friedman}; XGBoost là một triển khai tăng cường cây riêng \cite{xgb}. Khi đặc trưng phụ thuộc nhau, đồ thị phụ thuộc một phần có thể xét các tổ hợp ít thực tế \cite{molnar}; vì vậy PDP được dùng để mô tả mô hình, không xác lập nguyên nhân.
 
-\section{Dữ liệu và xử lý}
-\subsection{Nguồn và phiên bản}
-Nhóm thu thập tin từ Bonbanh, Chợ Tốt và Oto.com.vn, thời gian quan sát 12/11--10/12/2026 theo UTC+7. Crawler đi từ danh sách tới trang chi tiết, lưu phản hồi và checkpoint, chuẩn hóa URL, dừng khi gặp tín hiệu chặn và hạn chế xử lý lặp. Parser theo từng nguồn chuyển thông tin hiển thị và mô tả về lược đồ chung. Bằng chứng và phạm vi thu thập phụ thuộc cấu trúc trang và khả năng truy cập; không khẳng định đã có toàn bộ thị trường.
+Các giả thuyết nghiên cứu tương ứng với hai câu hỏi trên được xác định như sau:
 
-Từ 64.501 quan sát đầu vào, bước tạo dataset giữ 48.664 tin theo điều kiện xe cũ, 4--9 chỗ và tính hợp lệ; quan sát cùng nguồn và mã tin được xử lý để giữ bản hợp lệ mới nhất. Sau đó danh sách 57 quan sát giá được đối chiếu và tạm loại, tạo bản nhìn 48.607 tin. Đây là hai bước khác nhau: 57 không được cộng vào 15.837 quan sát loại ở bước tạo dataset. Các lý do tạm loại gồm 17 tin thuê, 4 tin giá trả trước hoặc nợ, 27 tin giá mâu thuẫn, 2 tin không bán xe, 5 tin chưa rõ bán hay thuê và 2 tin chưa rõ giá thuê hay trả góp. Dataset nguồn có mã \path{used-cars-v1-cefc90b244c173b6}; các hash và danh sách loại được kiểm tra trước phân tích.
-\begin{table}[H]\centering\small\begin{tabular}{lrr}\toprule Nguồn & Số tin & Tỷ lệ\\\midrule
-Bonbanh & 22.142 & 45,55\%\\Chợ Tốt & 20.227 & 41,61\%\\Oto.com.vn & 6.238 & 12,83\%\\\midrule Tổng & 48.607 & 100\%\\\bottomrule\end{tabular}
-\caption{Nguồn của tập chính; tỷ lệ làm tròn.}\end{table}
+\begin{itemize}
+    \item \textbf{H1:} Khi kiểm soát các đặc điểm khác của xe, xe có tuổi đời cao hơn có xu hướng được rao bán với mức giá thấp hơn.
 
-\subsection{Chuẩn hóa, chất lượng và quãng đường thiếu}
-Giá được chuẩn hóa về VND, quãng đường về km, thời điểm về múi giờ có thể đối chiếu; tuổi xe bằng năm quan sát trừ năm sản xuất. Mô tả có thể bổ sung trường thiếu khi có một phát biểu rõ nghĩa, đồng thời ghi bằng chứng. Ví dụ 11 vạn km bằng 110.000 km; một số không rõ đơn vị không được tự chuyển thành số km. Mâu thuẫn hoặc nhiều ứng viên được đánh dấu để rà soát.
+    \item \textbf{H2:} Mô hình học máy dự đoán giá rao bán có MAPE trên tập test thấp hơn baseline.
+\end{itemize}
 
-Giá dưới 10 triệu hoặc trên 100 tỷ VND là ngưỡng kiểm tra trong bộ xử lý, không phải giới hạn thị trường. Giá cọc, trả trước và giá thuê có thể khác giá bán toàn xe; quyết định tạm loại trong tập chính gắn với đúng tin đã duyệt, không tự áp cho tin mới. Các tin còn lại vẫn có thể có sai lệch.
+\section{Dữ liệu và tiền xử lý dữ liệu}
+\subsection{Nguồn và phương pháp thu thập dữ liệu}
+Nghiên cứu sử dụng tin rao công khai trên \href{https://bonbanh.com/}{Bonbanh}, \href{https://xe.chotot.com/}{Chợ Tốt Xe} và \href{https://oto.com.vn/}{Oto.com.vn}, ba nguồn có thông tin về ô tô đã qua sử dụng tại Việt Nam. Việc kết hợp các sàn giúp mở rộng phạm vi tin quan sát so với một nguồn đơn lẻ; dữ liệu không được chọn theo thiết kế lấy mẫu xác suất. Thời gian thu thập từ 12/11 đến 10/12/2026 theo UTC+7. Đối tượng được lựa chọn là tin bán xe đã qua sử dụng có từ 4 đến 9 chỗ, có giá rao và năm sản xuất hợp lệ.
 
-Đối với kilomet, cần phân biệt: \textbf{(1)} giá trị nguồn để truy vết; \textbf{(2)} kilomet đủ điều kiện phân tích; \textbf{(3)} kilomet ước lượng riêng cho EDA; \textbf{(4)} giá trị được điền trong pipeline của mỗi fold. Trong 48.607 tin có 40.865 giá trị đủ điều kiện và 7.742 giá trị không đủ điều kiện; nhóm sau gồm số 0 chưa xác minh, mâu thuẫn mô tả, trường hợp thấp/cao cần xem lại và thiếu. Không gọi toàn bộ các giá trị đó là sai.
+Chương trình thu thập tự động đi từ trang danh sách đến thông tin chi tiết của tin. Bộ phân tích riêng cho mỗi nguồn trích xuất các trường hiển thị và, khi có, nội dung mô tả; phản hồi nguồn và thời điểm thu thập được lưu để đối chiếu. Các nguồn khác nhau về nhãn, cách biểu diễn đơn vị và mức độ đầy đủ của thông tin: chẳng hạn thông số có thể nằm trong trường cấu trúc hoặc trong mô tả tự do. Các trường được ánh xạ sang cùng lược đồ trước khi kiểm tra; thông tin không trích xuất được để trống, không suy đoán từ nguồn khác.
 
-Quy tắc EDA gắn cờ xe từ 2 năm tuổi có dưới 1.000 km hoặc quá 100.000 km/năm; xe dưới 2 năm tuổi từ 500.000 km trở lên cần xem lại. Chúng là ngưỡng rà soát. Ước lượng EDA dùng trung vị nhóm hãng--dòng--năm--nhiên liệu--hộp số khi có ít nhất 10 quan sát đủ tiêu chí; 2.827 giá trị ước lượng được tạo trên dataset gốc trước chính sách giá. Chúng không được xem là số đo hoặc dùng thay kilomet quan sát trong OLS. Bộ điền cho mô hình là phép tính khác và học từ phần fit của từng fold.
+Ba nguồn cung cấp các nhóm thông tin chung: định danh và đường dẫn tin, tiêu đề, giá, đặc điểm xe, địa điểm, thời gian và thông tin người bán khi có. Độ phủ từng trường được trình bày ở Bảng~\ref{tab:coverage}. Khả năng truy cập và cấu trúc từng trang ảnh hưởng đến dữ liệu thu được; mẫu không bao gồm đầy đủ mọi kênh bán, mọi tin hay giao dịch trong thị trường. Một xe có thể được rao nhiều lần hoặc trên nhiều sàn; do đó tỷ lệ theo nguồn là tỷ lệ tin trong mẫu, không phải thị phần.
+
+\subsection{Cấu trúc tập dữ liệu}
+Đơn vị quan sát là một tin rao được giữ sau xử lý, không phải một phương tiện đã xác minh duy nhất. Biến mục tiêu \texttt{price} là giá người bán công bố, tính bằng VND, không phải giá giao dịch. Các đặc điểm xe dùng để mô tả mẫu, phân tích mối liên hệ và dự đoán giá; thông tin định danh và nguồn phục vụ truy vết. Bảng~\ref{tab:variables} mô tả các trường nghiệp vụ trong lược đồ chung. Các trường này được trích xuất từ nguồn rồi chuẩn hóa; giá trị thiếu có thể được bổ sung từ mô tả khi có căn cứ rõ ràng.
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}p{37mm}p{27mm}Y@{}}\toprule
+Trường & Kiểu; đơn vị & Ý nghĩa và vai trò\\\midrule
+\texttt{source}, \texttt{listing\_id} & Phân loại, chuỗi & Nguồn và mã tin; định danh, truy vết.\\
+\texttt{title}, \texttt{url}, \texttt{image} & Chuỗi, URL & Tiêu đề, liên kết tin và ảnh; mô tả và đối chiếu.\\
+\texttt{brand}, \texttt{model}, \texttt{trim} & Phân loại & Hãng, dòng và phiên bản xe.\\
+\texttt{year}, \texttt{condition}, \texttt{seats} & Số nguyên (năm, chỗ); phân loại & Năm sản xuất, tình trạng xe và số chỗ; lựa chọn mẫu và mô tả xe.\\
+\texttt{price}, \texttt{mileage} & Số; VND, km & Giá rao và quãng đường được khai báo; mục tiêu và đặc trưng.\\
+\texttt{fuel}, \texttt{transmission}, \texttt{body\_type}, \texttt{origin} & Phân loại & Nhiên liệu, hộp số, kiểu dáng và xuất xứ.\\
+\texttt{engine\_capacity\_l} & Số; lít & Dung tích động cơ.\\
+\texttt{location}, \texttt{seller\_type} & Phân loại & Địa điểm và loại người bán khi có.\\
+\texttt{posted\_at}, \texttt{crawl\_time} & Ngày hoặc thời điểm & Ngày đăng và thời điểm thu thập; xác định thời gian quan sát.\\\bottomrule
+\end{tabularx}\caption{Các trường thu thập và chuẩn hóa trong lược đồ chung.}\label{tab:variables}\end{table}
+
+Ngoài các trường trên, tập dữ liệu lưu các biến dẫn xuất:
+\begin{itemize} 
+
+\item \texttt{car\_age} bằng năm thu thập trừ năm sản xuất, \texttt{mileage\_per\_year} bằng quãng đường chia tuổi khi tuổi dương, \texttt{mileage\_missing} và \texttt{engine\_capacity\_status} biểu thị trạng thái thiếu hoặc không áp dụng. 
+
+\item Các trường \texttt{mileage\_original}, \texttt{mileage\_description}, \texttt{mileage\_status}, \texttt{mileage\_for\_analysis}, \texttt{mileage\_estimated}, \texttt{mileage\_estimate\_n} và \texttt{mileage\_estimate\_method} lưu giá trị nguồn, thông tin đối chiếu và kết quả xử lý kilomet. 
+
+\item Các trường \texttt{new\_car\_reference\_price}, \texttt{new\_car\_reference\_date}, \texttt{new\_car\_reference\_url}, \texttt{new\_car\_reference\_trim} lưu tham chiếu giá xe mới khi ghép được thông tin tương ứng. Các trường \texttt{snapshot\_id}, \texttt{observation\_id}, \texttt{group\_id}, \texttt{first\_seen\_at}, \texttt{source\_file}, \texttt{source\_row}, \texttt{response\_file} và \texttt{quality\_flags} phục vụ truy vết và kiểm tra chất lượng.
+\end{itemize}
+
+\subsection{Tích hợp và chuẩn hóa dữ liệu}
+Dữ liệu thô của ba nguồn được phân tích theo cấu trúc riêng rồi đưa về các tên trường trong Bảng~\ref{tab:variables}. Giá được quy đổi về VND, quãng đường về km; năm và số chỗ được chuyển thành số, thời điểm thu thập được quy về UTC+7. Các nhãn nhiên liệu, hộp số, kiểu dáng, xuất xứ và một số tên hãng, địa điểm được ánh xạ theo từ điển; giá trị chưa có trong từ điển không mặc nhiên được coi là đã chuẩn hóa hoàn toàn. Khi mô tả có một phát biểu rõ nghĩa, bộ xử lý có thể bổ sung trường thiếu; giá trị dương đã có được giữ lại khi có mâu thuẫn và được gắn cờ. Không quy đổi số không rõ đơn vị thành kilomet.
+
+Sau chuẩn hóa, các quan sát được kiểm tra điều kiện hợp lệ và phạm vi nghiên cứu. Với các lần thu thập cùng nguồn và mã tin, hệ thống giữ quan sát hợp lệ mới nhất. Các tin giống nhau nhưng khác mã hoặc khác nguồn không tự động bị gộp: việc giống đặc điểm hay nội dung chưa đủ chứng minh cùng một xe. Rà soát các cặp nghi trùng được dùng thêm trong thiết kế chia dữ liệu ở phần phương pháp; bước đó không xóa tin khỏi tập chính.
+
+\begin{table}[H]\centering\small\begin{tabular}{lr}\toprule Giai đoạn & Số quan sát\\\midrule
+Đầu vào từ ba nguồn & 64.501\\
+Sau kiểm tra phạm vi, tính hợp lệ và trùng mã tin & 48.664\\
+Sau rà soát giá bổ sung & 48.607\\\bottomrule\end{tabular}
+\caption{Quy mô dữ liệu qua các giai đoạn chính.}\label{tab:stages}\end{table}
+
+\subsection{Làm sạch và đánh giá tính hợp lý của dữ liệu}
+Trong 64.501 quan sát đầu vào, 15.837 quan sát không được giữ ở bước tạo tập gốc. Các lý do được ghi nhận gồm 8.185 quan sát là xe mới, 6.334 không xác định được số chỗ, 1.734 ngoài khoảng 4--9 chỗ, 78 không hợp lệ và 49 có giá cần xác minh. Một quan sát có thể có nhiều lý do nên không cộng các số này để suy ra số bị loại. Kiểm tra tính hợp lệ bao gồm giá dương, năm sản xuất và thời điểm quan sát hợp lệ, kilomet không âm, định danh và URL hợp lệ; năm sau năm quan sát bị loại. Các tiêu chí này xác định phạm vi và khả năng sử dụng dữ liệu, không xác minh tình trạng thực tế của xe.
+
+Giá dưới 10 triệu hoặc trên 100 tỷ VND được dùng làm tín hiệu rà soát, không phải giới hạn thị trường. Khi giá nằm ngoài khoảng này, bộ xử lý chỉ thay bằng giá trong mô tả nếu có một phát biểu giá bán toàn xe rõ ràng và thỏa điều kiện kiểm tra; các trường hợp không đủ căn cứ được giữ để rà soát hoặc loại theo quy tắc. Ngoài ra giá dưới 50 triệu được gắn cờ kiểm tra. Các ngưỡng là lựa chọn nghiệp vụ để tìm trường hợp cần xem xét, không chứng minh một giá trị cực đoan là sai.
+
+Sau bước tạo tập gốc, nhóm đối chiếu bổ sung và tạm loại 57 tin: 17 tin thuê, 4 tin giá trả trước hoặc nợ, 27 tin có giá mâu thuẫn, 2 tin không bán xe, 5 tin chưa rõ bán hay thuê và 2 tin chưa rõ giá thuê hay trả góp. Quyết định áp dụng cho các tin đã được rà soát; những tin còn lại không đồng nghĩa đã được xác minh toàn bộ. Tập chính còn 48.607 tin.
+
+Trên tập gốc 48.664 tin, đối chiếu mô tả ghi nhận 1.900 cờ mâu thuẫn kilomet, 508 cờ số chỗ, 344 cờ nhiên liệu, 217 cờ hộp số và 212 cờ năm sản xuất; các cờ có thể cùng xuất hiện và biểu thị thông tin cần xác minh, không đồng nghĩa giá trị nguồn sai. Từ mô tả, bộ xử lý đã bổ sung 921 giá trị dung tích, 660 kilomet, 253 số chỗ, một hộp số và hai năm sản xuất. Các số này mô tả tập gốc trước khi loại 57 tin.
+
+\begin{table}[H]\centering\small\begin{tabular}{lrrrr}\toprule
+Trường thiếu & Bonbanh & Chợ Tốt & Oto.com.vn & Tổng\\\midrule
+Kiểu dáng & 0 & 4.151 & 211 & 4.362\\
+Xuất xứ & 0 & 0 & 137 & 137\\
+Loại người bán & 9.756 & 7.460 & 6.238 & 23.454\\
+Dung tích động cơ & 868 & 19.621 & 5.925 & 26.414\\
+Phiên bản & 21 & 20.227 & 1.909 & 22.157\\\bottomrule\end{tabular}
+\caption{Số ô trống trên tập chính, theo nguồn; mẫu tương ứng là 22.142, 20.227 và 6.238 tin.}\label{tab:coverage}\end{table}
+Trên tập chính, các tỷ lệ thiếu tương ứng là 8,97\%, 0,28\%, 48,25\%, 54,34\% và 45,58\%. Có thêm 3 giá trị hộp số và 4 giá trị kilomet trống; các trường hãng, dòng, năm, giá, nhiên liệu, số chỗ và thời điểm đăng không trống. Ô có nội dung không nhất thiết đã chính xác: sự khác nhau về cấu trúc nguồn và nhãn chưa chuẩn hóa hết vẫn ảnh hưởng đến khả năng so sánh.
+
+\subsection{Xử lý dữ liệu quãng đường đã đi}
+Bộ xử lý giữ kilomet nguồn và tạo trường riêng cho phân tích. Giá trị thiếu, bằng 0 chưa xác minh, mâu thuẫn với mô tả hoặc vượt ngưỡng rà soát không được tính là kilomet quan sát đủ điều kiện. Với xe từ 2 năm tuổi, ngưỡng rà soát là dưới 1.000 km hoặc trên 100.000 km/năm; với xe dưới 2 năm tuổi là từ 500.000 km. Đây là quy tắc sàng lọc theo tính hợp lý, không phải kết luận xe có số đo sai hay căn cứ loại toàn bộ tin.
+
+\begin{table}[H]\centering\small\begin{tabular}{lrr}\toprule Trạng thái kilomet & Số tin & Tỷ lệ\\\midrule
+Quan sát đủ điều kiện & 40.865 & 84,07\%\\
+Bằng 0 chưa xác minh & 4.547 & 9,35\%\\
+Mâu thuẫn mô tả & 1.900 & 3,91\%\\
+Thấp cần rà soát & 1.181 & 2,43\%\\
+Cao cần rà soát & 110 & 0,23\%\\
+Thiếu & 4 & 0,01\%\\\midrule Tổng & 48.607 & 100\%\\\bottomrule\end{tabular}
+\caption{Phân loại kilomet trên tập chính; mỗi tin có một trạng thái theo thứ tự kiểm tra của bộ xử lý.}\label{tab:mileagequality}\end{table}
+
+Để hỗ trợ EDA, các giá trị thiếu hoặc bằng 0 chưa xác minh có thể được ước lượng bằng trung vị kilomet của nhóm cùng hãng, dòng, năm sản xuất, nhiên liệu và hộp số, nếu nhóm có ít nhất 10 giá trị quan sát đủ điều kiện theo quy tắc của bộ xử lý. Ngưỡng 10 là lựa chọn thực nghiệm về số quan sát tối thiểu, không bảo đảm độ chính xác của từng ước lượng. Trên tập gốc trước rà soát giá có 2.827 giá trị ước lượng; chúng được lưu riêng, không thay số nguồn và không được coi là số đo. Phân tích OLS sử dụng kilomet quan sát đủ điều kiện; cách xử lý thiếu cho dự đoán được trình bày trong phần thiết kế mô hình.
+
+\subsection{Tập dữ liệu sau tiền xử lý}
+Tập chính gồm 48.607 tin: 22.142 từ Bonbanh (45,55\%), 20.227 từ Chợ Tốt (41,61\%) và 6.238 từ Oto.com.vn (12,83\%). Tập được dùng cho EDA, phân tích RQ1 và đánh giá RQ2; mỗi phương pháp có thể sử dụng tập con hoặc cách xử lý thiếu khác nhau. Trong đó 40.865 tin có kilomet đủ điều kiện phân tích, còn 7.742 tin thuộc các trạng thái khác ở Bảng~\ref{tab:mileagequality}. Sự thiếu hụt khác nhau giữa các nguồn và khả năng còn tin đăng lại hoặc thông tin chưa xác minh hạn chế tính đại diện và khả năng khái quát kết quả.
 
 \section{Khám phá dữ liệu}
-\subsection{Phân bố toàn tập chính}
-\begin{table}[H]\centering\small\begin{tabular}{lrrrrrr}\toprule Biến & $n$ & P5 & P25 & Trung vị & P75 & P95\\\midrule
-Giá (triệu VND) & 48.607 & 123 & 310 & 490 & 805 & 2.679\\
-Tuổi (năm) & 48.607 & 1 & 3 & 6 & 10 & 18\\
-Kilomet (nghìn km) & 40.865 & 8,0 & 31,4 & 65,0 & 100,0 & 179,0\\\bottomrule\end{tabular}
-\caption{Thống kê mô tả trên 48.607 tin; kilomet chỉ tính giá trị quan sát đủ điều kiện.}\label{tab:eda}\end{table}
-Trên 48.607 tin, giá rao trung vị là 490 triệu đồng và giá rao trung bình khoảng 795,1 triệu đồng. Các tin ở đuôi giá cao kéo trung bình lên đáng kể so với trung vị. Với kilomet, phân vị 95 là 179.000 km, mô tả độ phân tán của nhóm đủ điều kiện chứ không phản ánh 7.742 tin còn lại.
-\begin{figure}[H]\centering\includegraphics[width=\linewidth]{hinh/phan_bo_gia_log.pdf}\caption{Giá gốc chỉ hiển thị 0--2 tỷ; đường đỏ nét đứt biểu thị trung vị 490 triệu đồng. Log giá hiển thị toàn tập 48.607 tin.}\label{fig:price}\end{figure}
-Hình \ref{fig:price} cho thấy giá ở thang gốc lệch phải; 3.539 tin trên 2 tỷ nằm ngoài trục bên trái. Biến đổi log nén đuôi và là thang mục tiêu của Ridge, HGB và XGBoost; biểu đồ không chứng minh log làm mọi sai số phân phối chuẩn.
 
-\subsection{Mức độ thiếu kilomet và khác biệt mẫu}
-\begin{figure}[H]\centering\includegraphics[width=\linewidth]{hinh/km_theo_nguon.pdf}\caption{Tỷ lệ kilomet không đủ điều kiện theo nguồn và nhóm tuổi trên tập chính; số dưới tỷ lệ là cỡ mẫu của từng nhóm.}\label{fig:missing}\end{figure}
-Hình \ref{fig:missing}: Bonbanh có 4.464/22.142 tin chưa đủ điều kiện (20,16\%), Chợ Tốt 2.089/20.227 (10,33\%), Oto.com.vn 1.189/6.238 (19,06\%). Tỷ lệ cũng tăng từ 9,74\% ở nhóm 0--2 năm lên 25,06\% ở nhóm 16--25 năm; các tỷ lệ mô tả cách dữ liệu được ghi và kiểm tra, không kết luận nguồn nào có chất lượng xe tốt hơn.
+\subsection{Phân bố giá và đặc điểm xe}
 
-Trên 38.879 tin train, mẫu OLS giữ 31.604 tin có giá trung vị 510 triệu, tuổi trung vị 5 năm. Nhóm không vào OLS có 7.275 tin, giá trung vị 399 triệu và tuổi trung vị 7 năm; chỉ 14,17\% nhóm này có kilomet đủ điều kiện, số còn lại không đáp ứng điều kiện kilomet và/hoặc hãng đủ mẫu. Sự khác biệt gợi ý phân tích complete-case có thể không đại diện cho toàn train.
+Bảng~\ref{tab:eda} mô tả tập chính gồm 48.607 tin rao sau rà soát giá. Tuổi xe được tính bằng năm; giá là giá rao bán, không phải giá giao dịch. Thống kê quãng đường chỉ sử dụng 40.865 tin có giá trị quan sát đủ điều kiện theo quy tắc trình bày ở Bảng~\ref{tab:mileagequality}.
 
-\subsection{Giá theo tuổi và kilomet trong cùng dòng xe}
-Ba dòng được chọn \textbf{chỉ trên train} theo số tin có kilomet đủ điều kiện lớn nhất: Ford Ranger 1.227, Toyota Innova 1.192, Toyota Fortuner 1.017. Giá trung vị được tính theo từng khoảng tuổi hoặc km; chỉ hiện ô có ít nhất 20 tin. Nhóm lưu bảng cỡ mẫu từng ô trong hồ sơ kết quả phân tích của đồ án.
-\begin{figure}[H]\centering\includegraphics[width=\linewidth]{hinh/gia_theo_dong.pdf}\caption{Giá trung vị của ba dòng xe chọn trên train; biểu đồ dưới biểu diễn quãng đường theo nghìn km.}\label{fig:model}\end{figure}
-Trong Hình \ref{fig:model}, Ford Ranger nhóm 0--2 năm có trung vị 797,5 triệu ($n=362$), nhóm 9--12 năm là 358 triệu ($n=177$). Tuy nhiên Toyota Innova nhóm tới 30.000 km có trung vị 327,5 triệu ($n=82$), thấp hơn nhóm 30.000--60.000 km là 560 triệu ($n=70$). Phân bố trong cùng dòng vẫn có thể khác về năm, phiên bản và tình trạng; không xem các đường này là tác động riêng của tuổi hay kilomet.
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Biến & $n$ & P5 & P25 & Trung vị & P75 & P95\\
+\midrule
+Giá (triệu đồng) & 48.607 & 123 & 310 & 490 & 805 & 2.679\\
+Tuổi xe (năm) & 48.607 & 1 & 3 & 6 & 10 & 18\\
+Quãng đường (nghìn km) & 40.865 & 8,0 & 31,4 & 65,0 & 100,0 & 179,0\\
+\bottomrule
+\end{tabular}
+\caption{Thống kê mô tả tập chính; quãng đường chỉ tính các giá trị quan sát đủ điều kiện.}
+\label{tab:eda}
+\end{table}
 
-\section{Thiết kế đánh giá và kiểm tra pipeline}
-Trong 72 cặp ưu tiên rà soát giữa train và test của phép chia cũ, 33 cặp có bằng chứng mạnh về nội dung rao được dùng lại; đây không phải tỷ lệ trùng của toàn bộ dữ liệu hay xác nhận danh tính xe. Tin có thể đăng lại. Nhóm ban đầu gồm ID theo nguồn và các khóa nghi trùng xuyên nguồn; sau rà soát thủ công, các cạnh bằng chứng mạnh được nối thành nhóm để chia. Phép chia mới được hình thành sau khi xem một phần bằng chứng liên quan phép chia trước. Vì vậy nó giảm giao nhau của \emph{nhóm đã biết} nhưng không chứng minh mọi xe trùng đã được phát hiện.
+Giá rao trung vị là 490 triệu đồng, trong khi giá trung bình khoảng 795,1 triệu đồng. Chênh lệch này cùng phân vị 95 ở mức 2.679 triệu đồng cho thấy phân bố lệch phải và có đuôi giá cao. Với quãng đường, khoảng tứ phân vị từ 31.400 đến 100.000 km cho thấy mức độ phân tán đáng kể ngay trong nhóm có số đo đủ điều kiện.
 
-Kiểm tra trực tiếp sau lọc xác nhận không có ID hoặc nhóm trong membership đã lưu xuất hiện ở cả train và test, hoặc ở hai phía cùng một fold; năm fold bao phủ mỗi ID train đúng một lần và không có ID ngoài train. Mỗi tổ hợp trong sáu cấu hình và năm fold có đúng một dòng kết quả. Hash ID fit và validation của cả 5 fold khớp giữa kết quả bốn phương pháp, HGB NaN và phép thử HGB có/không kilomet. GroupKFold bảo đảm các nhóm được cung cấp không chồng lấp giữa phần fit và validation \cite{group}; nó không tự tìm thêm xe đăng lại.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh/phan_bo_gia_log.pdf}
+\caption{Giá gốc chỉ hiển thị 0--2 tỷ đồng; đường đỏ nét đứt biểu thị trung vị 490 triệu đồng. Log giá hiển thị toàn bộ 48.607 tin.}
+\label{fig:price}
+\end{figure}
 
-Ridge, HGB và XGBoost nhận tuổi, kilomet đủ điều kiện, hãng, dòng, nhiên liệu, hộp số, kiểu dáng và xuất xứ; riêng HGB không km loại cả kilomet và cờ thiếu kilomet khỏi đầu vào. Giá, mã tin, URL và nguồn không là đặc trưng trực tiếp. Ở cấu hình trung vị, \texttt{SimpleImputer} và bộ mã hóa one-hot được fit trong từng fold; kilomet thiếu được điền bằng trung vị của phần fit và có chỉ báo thiếu khi phù hợp. HGB NaN dùng nhánh số giữ thiếu. Cột kilomet ước lượng EDA không đưa vào mô hình. Mã và hash của các mô-đun dùng khi chạy kết quả được đối chiếu với tệp hiện hành.
+Hình~\ref{fig:price} cho thấy 3.539 tin có giá trên 2 tỷ đồng nằm ngoài phạm vi trục giá gốc. Biến đổi log nén đuôi phải và giúp biểu diễn chênh lệch giá theo tỷ lệ; đây là cơ sở thực nghiệm phù hợp với việc dùng log giá trong hồi quy và các mô hình học máy ở phần sau. Hình phân bố không đủ để kết luận phần dư của các mô hình có phân phối chuẩn.
 
-Việc xem test và sử dụng bằng chứng nghi trùng trước khi chốt phép chia làm giảm tính độc lập của đánh giá; chỉ riêng việc xem test không đủ chứng minh đã có rò rỉ nhãn. Danh sách loại giá và quy tắc nhóm được hình thành sau các vòng rà soát, vì vậy cần tập thu thập sau và quy trình chốt trước để xác nhận.
+Giá cao không tự thân là giá không hợp lệ: nhóm này có thể bao gồm các xe thuộc phân khúc giá cao nhưng cũng có thể còn tin cần kiểm tra. Quy tắc rà soát đã tạm loại 57 tin khỏi 48.664 tin ban đầu dựa trên bằng chứng về nội dung hoặc giá, chẳng hạn tin chỉ cho thuê, giá trả trước hoặc giá lưu mâu thuẫn với mô tả; không loại tin chỉ vì giá cao. Những tin còn lại được giữ trong phân tích, đồng thời đuôi giá cao cần được xét khi đánh giá sai số và độ nhạy của kết quả.
 
-\subsection{Chỉ số và ý nghĩa}
-Với $y_i>0$ là giá rao và $\widehat y_i$ là dự đoán, bốn chỉ số là:
+Cơ cấu các biến phân loại không đồng đều và các nhóm có mức giá khác nhau. Bảng~\ref{tab:eda-categories} trình bày một số nhóm lớn hoặc có ý nghĩa so sánh; tỷ lệ tính trên toàn bộ 48.607 tin. Tên dòng xe phản ánh nhãn trong dữ liệu và được xét cùng tên hãng khi sử dụng trong mô hình.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llrrr}
+\toprule
+Đặc điểm & Nhóm & Số tin & Tỷ lệ & Giá trung vị\\
+& & & (\%) & (triệu đồng)\\
+\midrule
+Hãng & Toyota & 10.024 & 20,62 & 420\\
+& Hyundai & 4.774 & 9,82 & 415\\
+& Ford & 4.765 & 9,80 & 615\\
+& Kia & 4.592 & 9,45 & 450\\
+& Mercedes Benz & 4.536 & 9,33 & 1.179\\
+\midrule
+Dòng & Innova & 1.937 & 3,99 & 328\\
+& Ranger & 1.834 & 3,77 & 580\\
+& Fortuner & 1.550 & 3,19 & 599\\
+\midrule
+Nhiên liệu & Xăng & 37.689 & 77,54 & 455\\
+& Diesel & 7.858 & 16,17 & 639,5\\
+& Điện & 1.956 & 4,02 & 555\\
+& Hybrid & 1.104 & 2,27 & 1.599,5\\
+\midrule
+Hộp số & Tự động & 40.915 & 84,18 & 560\\
+& Số sàn & 7.596 & 15,63 & 209\\
+\bottomrule
+\end{tabular}
+\caption{Quy mô và giá trung vị của một số nhóm phân loại trên tập chính.}
+\label{tab:eda-categories}
+\end{table}
+
+Toyota chiếm khoảng một phần năm số tin, còn ba dòng nhiều tin nhất mỗi dòng chỉ chiếm dưới 4\%; vì vậy dữ liệu vừa tập trung ở một số hãng, vừa phân tán theo dòng xe. Giá trung vị của Mercedes Benz cao hơn các hãng còn lại trong bảng, trong khi xe xăng và xe số tự động chiếm đa số. Chênh lệch giá giữa các nhóm nhiên liệu hoặc hộp số có thể đồng thời phản ánh khác biệt về hãng, dòng, tuổi và phiên bản; không thể quy riêng chênh lệch đó cho một đặc điểm. Cơ cấu mất cân bằng cũng khiến các nhóm hiếm có ít thông tin hơn để ước lượng và dự đoán.
+
+\subsection{Chất lượng dữ liệu và phạm vi mẫu}
+
+Trên tập chính, giá và tuổi xe không thiếu; các trường hãng, dòng và nhiên liệu không có ô trống. Hộp số có 3 ô trống, kiểu dáng có 4.362 ô trống và xuất xứ có 137 ô trống. Các số này chỉ đếm ô trống trong dữ liệu đã xử lý; một nhãn có giá trị không nhất thiết đồng nghĩa với thông tin đã được xác minh hoặc chuẩn hóa đầy đủ.
+
+Đối với quãng đường, cần phân biệt giá trị thiếu với giá trị không đủ điều kiện phân tích. Trong 48.607 tin có 4 giá trị thiếu, 4.547 giá trị bằng 0 chưa được xác minh, 1.900 giá trị mâu thuẫn với mô tả, 1.181 giá trị thấp và 110 giá trị cao cần rà soát. Các trạng thái này loại trừ nhau theo thứ tự kiểm tra trong Bảng~\ref{tab:mileagequality}. Giá trị bằng 0 chưa xác minh hoặc vượt ngưỡng rà soát không mặc nhiên là số đo sai; chúng chỉ chưa đáp ứng tiêu chí sử dụng làm quãng đường quan sát trong phân tích.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh/km_theo_nguon.pdf}
+\caption{Tỷ lệ quãng đường không đủ điều kiện theo nguồn và nhóm tuổi trên tập chính; số dưới tỷ lệ là cỡ mẫu của từng nhóm.}
+\label{fig:missing}
+\end{figure}
+
+Theo Hình~\ref{fig:missing}, tỷ lệ quãng đường không đủ điều kiện là 20,16\% ở Bonbanh, 10,33\% ở Chợ Tốt và 19,06\% ở Oto.com.vn; tỷ lệ này tăng từ 9,74\% ở nhóm xe 0--2 năm lên 25,06\% ở nhóm 16--25 năm. Do mức thiếu hụt khác nhau theo nguồn và tuổi, phân tích chỉ dùng quãng đường đủ điều kiện có thể thay đổi cơ cấu mẫu. Điều này cũng tạo cơ sở để so sánh các cách xử lý thiếu trong mô hình dự đoán, thay vì giả định các giá trị không đủ điều kiện phân bố ngẫu nhiên.
+
+Tập chính được dùng để mô tả dữ liệu và hình thành phép chia; tập train gồm 38.879 tin được dùng cho phân tích OLS, huấn luyện và so sánh mô hình bằng validation. Mẫu OLS là một tập con của train: 31.604 tin có quãng đường đủ điều kiện và thuộc hãng có ít nhất 300 tin train. Nhóm này có giá trung vị 510 triệu đồng và tuổi trung vị 5 năm. Trong 7.275 tin train không vào OLS, giá trung vị là 399 triệu đồng, tuổi trung vị là 7 năm và chỉ 14,17\% có quãng đường đủ điều kiện. Như vậy, kết quả hồi quy trước hết mô tả liên hệ trong mẫu OLS; không nên mặc nhiên khái quát mức liên hệ đó cho toàn bộ train hoặc thị trường.
+
+Tập test gồm 9.728 tin được dùng để đánh giá các cấu hình, không dùng kết quả test để chọn lại mô hình. Tuy nhiên, tập test và một phần bằng chứng về tin nghi trùng đã từng được xem trong quá trình rà soát phép chia, nên kết quả test hiện có mang tính thăm dò và không thay thế được đánh giá trên một tập độc lập mới.
+
+\subsection{Liên hệ giữa tuổi xe, quãng đường và giá}
+
+Trên toàn tập chính, giá trung vị giảm từ 655 triệu đồng ở nhóm xe 0--2 năm xuống 639 triệu ở nhóm 3--5 năm, 485 triệu ở nhóm 6--8 năm và 365 triệu ở nhóm 9--12 năm. Các nhóm 13--15 và 16--25 năm có giá trung vị lần lượt là 250 và 155,3 triệu đồng. Xu hướng tổng thể phù hợp với giả thuyết giá rao thấp hơn ở các nhóm xe nhiều tuổi hơn, nhưng các nhóm tuổi có thể khác nhau về cơ cấu hãng, dòng và tình trạng xe.
+
+Trên 40.865 tin có quãng đường đủ điều kiện, hệ số tương quan Pearson giữa tuổi và quãng đường là $r=0,513$; giữa tuổi và giá là $r=-0,242$; giữa quãng đường và giá là $r=-0,206$. Hai hệ số với giá được tính trên thang giá gốc và cùng một tập con, nên chịu ảnh hưởng của đuôi giá cao và không mô tả đầy đủ các quan hệ phi tuyến. Tương quan dương mức vừa giữa tuổi và quãng đường cho thấy cần xét đồng thời hai biến khi phân tích liên hệ với giá. Hệ số này chưa đủ để kết luận có hay không đa cộng tuyến trong toàn bộ ma trận hồi quy, vốn còn gồm các biến kiểm soát và biến đổi log của quãng đường.
+
+Để xem xu hướng trong các nhóm xe cụ thể, ba dòng được chọn trên train theo số tin có quãng đường đủ điều kiện lớn nhất: Ford Ranger 1.227 tin, Toyota Innova 1.192 tin và Toyota Fortuner 1.017 tin. Giá trung vị được tính theo khoảng tuổi hoặc quãng đường; chỉ hiển thị các nhóm có ít nhất 20 tin.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.80\linewidth]{hinh/gia_theo_dong.pdf}
+\caption{Giá trung vị của ba dòng xe chọn trên train; biểu đồ dưới biểu diễn quãng đường theo nghìn km.}
+\label{fig:model}
+\end{figure}
+
+Trong Hình~\ref{fig:model}, giá trung vị của cả ba dòng nhìn chung giảm theo nhóm tuổi. Chẳng hạn, Ford Ranger giảm từ 797,5 triệu đồng ở nhóm 0--2 năm ($n=362$) xuống 358 triệu đồng ở nhóm 9--12 năm ($n=177$); Toyota Fortuner giảm từ 945 xuống 475 triệu đồng ở hai nhóm tuổi tương ứng. Theo quãng đường, Ranger và Fortuner cũng có xu hướng giá trung vị thấp hơn ở các nhóm đi xa hơn, nhưng xu hướng không hoàn toàn đơn điệu ở mọi dòng. Cụ thể, Toyota Innova đến 30.000 km có giá trung vị 327,5 triệu đồng ($n=82$), thấp hơn mức 560 triệu đồng của nhóm trên 30.000--60.000 km ($n=70$). Sự khác biệt về năm sản xuất, phiên bản và tình trạng giữa các nhóm là những khả năng cần xem xét; biểu đồ chưa xác định được nguyên nhân của ngoại lệ này.
+
+Các kết quả mô tả cho thấy tuổi, quãng đường và đặc điểm phân loại đều cần được xem xét khi nghiên cứu giá rao. Chúng hỗ trợ đưa quãng đường và các đặc điểm xe vào vai trò biến kiểm soát trong OLS, đồng thời gợi ý rằng mô hình dự đoán có thể cần biểu diễn quan hệ phi tuyến và khác biệt giữa các nhóm. Đây là cơ sở để kiểm tra bằng mô hình và validation, chưa phải bằng chứng rằng một dạng hàm hoặc phương pháp dự đoán cụ thể là tốt nhất. Phần tiếp theo trình bày thiết kế đánh giá, cách xử lý giá trị thiếu trong từng tập huấn luyện và các phép kiểm tra mô hình.
+
+\section{Thiết kế thực nghiệm và đánh giá}
+\subsection{Phương pháp phân chia dữ liệu}
+Dữ liệu sau rà soát được chia theo nhóm tin bằng GroupShuffleSplit, với tỷ lệ test mục tiêu 20\%. Nhóm gồm các quan sát cùng định danh theo nguồn và các tin nghi trùng được nối bằng bằng chứng mạnh sau rà soát. Cách chia này giữ các tin trong cùng nhóm ở một phía, nhằm giảm khả năng mô hình gặp lại nội dung rao tương tự khi đánh giá. Việc lập nhóm không đồng nghĩa với xóa các tin nghi trùng khỏi tập dữ liệu, cũng không xác nhận chúng thuộc cùng một xe.
+
+Tập train dùng để phân tích hồi quy, huấn luyện và lựa chọn cấu hình dự đoán. Trong train, GroupKFold tạo năm fold: mỗi lượt dùng bốn fold để fit và fold còn lại để validation, với nhóm không giao nhau \cite{group}. Validation cho phép so sánh cấu hình trên các phần dữ liệu chưa được dùng trong lượt fit tương ứng; test được giữ ngoài các lượt fit và validation để đánh giá sau lựa chọn. Tuy nhiên, test trong nghiên cứu đã được xem và phép chia được điều chỉnh sau khi xem bằng chứng liên quan phép chia cũ, nên kết quả test cần được hiểu là đánh giá thăm dò, không phải xác nhận độc lập mới.
+
+\subsection{Đặc trưng đầu vào và tiền xử lý}
+Các mô hình dự đoán sử dụng tuổi xe, kilomet đủ điều kiện, hãng, dòng, nhiên liệu, hộp số, kiểu dáng và xuất xứ; cấu hình không kilomet loại cả kilomet và chỉ báo thiếu tương ứng. Các đặc trưng này mô tả xe và có thể được cung cấp khi ước lượng giá. Giá là biến mục tiêu; mã tin, URL và nguồn không được dùng làm đặc trưng trực tiếp. Giá trị kilomet ước lượng phục vụ EDA không đưa vào mô hình.
+
+Với cấu hình điền trung vị, giá trị thiếu được xử lý bằng thống kê học từ phần fit và có chỉ báo thiếu khi phù hợp; biến phân loại được mã hóa one-hot. Ridge còn chuẩn hóa biến số. HGB giữ NaN sử dụng cách xử lý thiếu ở nhánh số, còn HGB không kilomet khảo sát khả năng dự đoán khi không sử dụng thông tin này. Các phương án cho phép xem xét ảnh hưởng của cách sử dụng kilomet, nhưng không khẳng định sự khác biệt chỉ do một thao tác điền thiếu.
+
+\subsection{Chiến lược huấn luyện và lựa chọn mô hình}
+Baseline dựa trên trung vị theo nhóm xe tạo mốc so sánh; Ridge và các mô hình tăng cường cây học log giá, sau đó đổi ngược về thang giá để đánh giá. Mỗi cấu hình được đánh giá trên cùng năm fold. Tiêu chí so sánh và lựa chọn cho RQ2 là MAE trung bình trên validation: chỉ số này đo sai số tuyệt đối theo đơn vị giá và phù hợp mục tiêu ước lượng giá rao. Sau lựa chọn, các chỉ số test mô tả hiệu năng; riêng H2 được đối chiếu bằng MAPE test theo phát biểu tại Section 1. Lựa chọn cho Dashboard còn xét khả năng tiếp nhận kilomet do người dùng nhập, vì vậy không nhất thiết trùng cấu hình có MAE validation thấp nhất.
+
+\subsection{Chỉ số đánh giá}
+Với giá rao $y_i>0$ và dự đoán $\widehat y_i$, các chỉ số được tính như sau:
 \begin{align*}
 \mathrm{MAE}&=\frac1n\sum|y_i-\widehat y_i|,&\mathrm{RMSE}&=\sqrt{\frac1n\sum(y_i-\widehat y_i)^2},\\
 \mathrm{MAPE}&=\frac{100}{n}\sum\left|\frac{y_i-\widehat y_i}{y_i}\right|,&\mathrm{MdAPE}&=100\,\mathrm{median}_i\left|\frac{y_i-\widehat y_i}{y_i}\right|.
 \end{align*}
-MAE/RMSE báo bằng triệu đồng; MAPE/MdAPE là phần trăm. RMSE nhạy với sai số lớn; MAPE nhạy với mẫu giá thấp; MdAPE là trung vị sai số tương đối. Không có một chỉ số bảo đảm mô hình tốt nhất ở mọi phân khúc.
+MAE và RMSE được báo bằng triệu đồng; RMSE nhạy hơn với sai số lớn. MAPE và MdAPE tính bằng phần trăm: MAPE dùng để đánh giá H2 nhưng nhạy với sai số tương đối lớn ở tin giá thấp, còn MdAPE mô tả sai số tương đối trung vị. Tỷ lệ tin có APE dưới một ngưỡng bổ sung góc nhìn về mức độ chính xác trên từng tin. Các thước đo có thể xếp hạng mô hình khác nhau.
 
-\section{RQ1 và H1: tuổi, kilomet và giá rao}
-\subsection{OLS gốc và đối chiếu}
-OLS fit trên 31.604 tin train có kilomet đủ điều kiện và hãng có ít nhất 300 tin train. Đặc tả dùng log giá, tuổi, $\log(1+\mathrm{km})$, cùng biến phân loại hãng, nhiên liệu, hộp số, kiểu dáng và xuất xứ. Khoảng tin cậy dùng HC3. Không có đầy đủ phiên bản, tai nạn và tình trạng thực tế trong mô hình.
+\subsection{Kiểm soát data leakage}
+Nhóm tin nghi trùng được thiết lập trước phép chia đang báo cáo và được giữ nguyên khi chia train--test cũng như các fold. Bộ điền thiếu, mã hóa và thống kê của baseline chỉ học từ phần fit của từng lượt, tránh sử dụng thông tin validation để tiền xử lý. Kiểm tra membership đã lưu không phát hiện ID hoặc nhóm xuất hiện ở cả hai phía train--test hay ở hai phía của một fold; mỗi ID train xuất hiện đúng một lần ở validation.
+
+Trong 72 cặp ưu tiên rà soát giữa train và test của phép chia cũ, 33 cặp có bằng chứng mạnh về nội dung rao được dùng lại. Các cặp này hỗ trợ việc lập nhóm, không đại diện cho tỷ lệ trùng toàn bộ dữ liệu. GroupKFold không tự phát hiện tin đăng lại chưa biết; việc đã xem test, điều chỉnh nhóm và rà soát giá qua nhiều vòng cũng hạn chế tính độc lập của đánh giá. Chỉ riêng việc xem test không chứng minh đã xảy ra rò rỉ nhãn; cần dữ liệu thu thập sau và quy trình chốt trước để xác nhận kết quả.
+
+\section{RQ1 và H1: mối liên hệ giữa tuổi xe và giá rao}
+\subsection{Phương pháp phân tích hồi quy}
+Để trả lời RQ1, nghiên cứu dùng OLS trên 31.604 tin train có kilomet đủ điều kiện và thuộc hãng có ít nhất 300 tin train. Log giá làm biến phụ thuộc cho phép diễn giải hệ số tuổi theo chênh lệch tương đối về giá; các biến kiểm soát giúp so sánh tin có đặc điểm quan sát được tương tự. Đặc tả gồm tuổi, $\log(1+\mathrm{km})$, hãng, nhiên liệu, hộp số, kiểu dáng và xuất xứ:
 \[
 \log(\mathrm{giá})=\beta_0+\beta_a\,\mathrm{tuổi}+\beta_k\log(1+\mathrm{km})+\text{biến kiểm soát}.
 \]
-Ước lượng tuổi là $\beta_a=-0,077771$, tương ứng $100(e^{\beta_a}-1)=-7,482\%$ mỗi năm. Hệ số kilomet là $-0,018775$; tăng từ 60.000 lên 66.000 km tương ứng $-0,179\%$ trong đặc tả này. Khoảng tin cậy HC3 ở đặc tả gốc cần thận trọng do các điểm leverage gần 1. Đây là liên hệ giữa các tin, giữ các biến đã đưa vào mô hình, không đo trực tiếp mức mất giá của một xe.
+Với đặc tả tuyến tính này, chênh lệch giá tương ứng một năm tuổi được chuyển từ hệ số bằng $100(e^{\beta_a}-1)\%$. Khoảng tin cậy HC3 được dùng để xem xét bất định khi phương sai sai số có thể không đồng nhất. Mẫu và các biến kiểm soát không bao quát đầy đủ phiên bản, tai nạn hay tình trạng thực tế; vì vậy hệ số thể hiện liên hệ có điều kiện giữa các tin, không phải tác động nhân quả.
 
-\subsection{Kiểm tra dạng hàm và độ nhạy}
+\subsection{Kết quả hồi quy}
+Hệ số tuổi ước lượng $\beta_a=-0,077771$, tương ứng giá rao thấp hơn khoảng 7,48\% giữa hai tin chênh nhau một năm tuổi khi các biến khác trong mô hình giữ cố định. Đây là chênh lệch ước tính giữa các quan sát, không phải mức khấu hao theo thời gian của một chiếc xe. Hệ số kilomet là $-0,018775$; trong đặc tả này, tăng từ 60.000 lên 66.000 km tương ứng chênh lệch giá khoảng $-0,179\%$, khi giữ các biến còn lại cố định.
+
 \begin{table}[H]\centering\footnotesize\begin{tabular}{lrrlr}\toprule Đặc tả & $n$ & Liên hệ tuổi & KTC 95\% HC3 & $R^2$ train\\\midrule
 Tuyến tính gốc & 31.604 & $-7,48\%$ & Chưa tin cậy & 0,774088\\
 Tuổi bình phương & 31.604 & Theo tuổi & -- & 0,774094\\
 Bỏ 4 điểm leverage gần 1 & 31.600 & $-7,48\%$ & [$-7,65\%$; $-7,31\%$] & 0,774077\\
 Thêm nhóm hãng--dòng & 31.604 & $-8,68\%$ & Chưa tin cậy & 0,877334\\\bottomrule\end{tabular}
-\caption{Liên hệ theo một năm với đặc tả tuyến tính; $R^2$ trong mẫu. KTC ở đặc tả có leverage gần 1 không được coi là đáng tin; bỏ điểm chỉ để phân tích độ nhạy.}\label{tab:ols}\end{table}
-Với đặc tả có tuổi bình phương, liên hệ từ tuổi $a$ sang $a+1$ là $100\{e^{\beta_1+(2a+1)\beta_2}-1\}$. Trong mô hình này, ước lượng theo một năm từ tuổi 2 là $-7,56\%$, từ tuổi 5 là $-7,54\%$, từ tuổi 10 là $-7,49\%$ và từ tuổi 15 là $-7,45\%$. $R^2$ tăng khoảng 0,000006 và AIC tăng khoảng 1,14 so với tuyến tính; mức cải thiện $R^2$ trong mẫu là rất nhỏ. Đây là so sánh mô tả hai dạng hàm, không phải kiểm định xác nhận tuyến tính trong mọi khoảng hay mọi nhóm xe.
+\caption{Liên hệ theo một năm trong các đặc tả tuyến tính; $R^2$ tính trên mẫu train. Bỏ bốn điểm chỉ nhằm phân tích độ nhạy.}\label{tab:ols}\end{table}
 
-Bốn điểm có leverage gần 1 được lưu riêng để kiểm tra và không bị xóa khỏi dữ liệu gốc; bỏ tạm cả bốn khi fit lại cho hệ số tuổi gần như không đổi ở độ chính xác trình bày. Các ma trận thiết kế đều đủ hạng và hệ số hữu hạn; tuy vậy bốn leverage gần 1 khiến mẫu số HC3 gần 0, một số giá trị tính được vượt 1 do sai số số học. Vì thế KTC ở đặc tả gốc và thêm nhóm không đủ tin cậy. Sau khi bỏ tạm bốn điểm, leverage lớn nhất còn 0,2514 và KTC HC3 của tuổi là [$-7,65\%$; $-7,31\%$]. Hệ số và hai cận tính được gần giống nhau không tự chứng minh KTC gốc ổn định. Phép thêm dòng xe giữ nguyên mẫu và các biến khác, tạo 89 nhóm hãng--dòng có ít nhất 100 tin OLS, còn lại gộp \texttt{OTHER}; liên hệ tuổi đổi từ $-7,48\%$ sang $-8,68\%$. Kiểm soát dòng xe thay đổi so sánh giữa xe khác tuổi trong cùng nhóm; đây là giải thích theo đặc tả, không khẳng định nguyên nhân. Hai đặc tả trả lời câu hỏi có điều kiện khác nhau. $R^2$ train của mô hình nhiều nhóm không phải bằng chứng dự báo tốt ngoài mẫu.
+\subsection{Kiểm tra độ tin cậy và phân tích bổ trợ}
+Bốn quan sát có leverage gần 1 làm khoảng tin cậy HC3 của đặc tả gốc không đáng tin cậy. Khi tạm bỏ chúng và ước lượng lại, hệ số tuổi gần như không đổi; khoảng tin cậy 95\% cho chênh lệch tương đối là từ $-7,65\%$ đến $-7,31\%$. Khoảng này thuộc phân tích độ nhạy trên 31.600 tin, không phải khoảng tin cậy đã được xác nhận của mẫu gốc; nó cũng không tự điều chỉnh sự phụ thuộc do tin trùng còn sót. Khi bổ sung nhóm hãng--dòng trên mẫu gốc, liên hệ tuổi là $-8,68\%$, cho thấy kết quả phụ thuộc tập biến kiểm soát; khoảng HC3 của đặc tả này cũng chưa đáng tin cậy.
 
-\subsection{PDP và kết luận RQ1/H1}
-\begin{figure}[H]\centering\includegraphics[width=\linewidth]{hinh/pdp_hgb_48607.pdf}\caption{PDP hai HGB trên train: nền tuổi 38.879 tin, nền kilomet 32.635 tin quan sát; lưới phân vị 5--95\%.}\label{fig:pdp}\end{figure}
-Hình \ref{fig:pdp}: ở HGB trung vị, dự đoán trung bình theo lưới tuổi là khoảng 962,96 triệu tại tuổi 1 và 229,52 triệu tại tuổi 18; theo lưới kilomet là 809,27 triệu tại 8.000 km và 658,71 triệu tại 179.000 km. Các đường nhìn chung giảm nhưng có đoạn dao động. Đây là trung bình dự đoán trên các tập nền khác nhau sau đổi ngược từ log; PDP phụ thuộc mô hình và không phải kiểm định dạng hàm OLS. Đặc trưng tương quan có thể tạo cấu hình ít thực tế \cite{molnar}.
+Phân tích kilomet giúp đặt liên hệ tuổi trong bối cảnh sử dụng xe, chứ không tạo mục tiêu nghiên cứu riêng. Đặc tả thêm tuổi bình phương chỉ tăng $R^2$ trong mẫu rất nhỏ so với tuyến tính (Bảng~\ref{tab:ols}); so sánh này không xác lập dạng hàm phổ quát. PDP của HGB ở Hình~\ref{fig:pdp} bổ trợ bằng cách mô tả dự đoán trung bình theo tuổi và kilomet; các đường nhìn chung giảm nhưng phụ thuộc mô hình và tập nền, có thể chứa tổ hợp đặc trưng ít thực tế, nên không kiểm định dạng hàm OLS hoặc chứng minh nhân quả \cite{molnar}.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{hinh/pdp_hgb_48607.pdf}\caption{PDP của hai HGB trên train; tập nền tuổi gồm 38.879 tin, tập nền kilomet gồm 32.635 tin quan sát.}\label{fig:pdp}\end{figure}
 
-\textbf{Trả lời RQ1:} tuổi và kilomet có liên hệ âm có điều kiện theo OLS, nhưng mức liên hệ phụ thuộc đặc tả và mẫu quan sát. \textbf{H1:} xu hướng âm được hỗ trợ trên mẫu OLS; so sánh tuyến tính--bình phương chỉ cải thiện $R^2$ trong mẫu rất nhỏ, chưa đủ để kết luận tuyến tính phổ quát hoặc quan hệ nhân quả. Khoảng tin cậy HC3 không tự điều chỉnh sự phụ thuộc giữa tin trùng còn sót.
+\subsection{Trả lời câu hỏi nghiên cứu RQ1}
+Trong mẫu và đặc tả OLS được xét, tin về xe nhiều hơn một năm tuổi có giá rao ước tính thấp hơn khoảng 7,48\% khi giữ các biến kiểm soát cố định. Khoảng tin cậy của phân tích độ nhạy nằm hoàn toàn dưới 0, do đó bằng chứng ủng hộ chiều liên hệ âm của H1 trên mẫu nghiên cứu. Kết luận có điều kiện theo đặc tả, chưa chứng minh quan hệ nhân quả hay mức khấu hao của từng xe.
 
-\section{RQ2: đánh giá khả năng dự đoán}
-Baseline lấy trung vị giá theo hãng--dòng--năm nếu có ít nhất 10 tin fit, rồi lùi về hãng--dòng, hãng, trung vị chung. Ridge là hồi quy có phạt L2; HGB và XGBoost là các phương pháp tăng cường cây. Các mô hình ML học log giá và đổi ngược bằng hàm mũ để tính sai số. HGB trung vị và HGB bỏ kilomet có cùng tham số cây và cùng cột phân loại; phương án bỏ kilomet chỉ dùng tuổi ở nhánh số, không có cờ thiếu kilomet. HGB NaN thay cả cách xử lý số, nên chênh lệch của nó không quy riêng cho thao tác điền thiếu.
+\section{RQ2 và H2: đánh giá khả năng dự đoán}
+\subsection{Các mô hình và cấu hình thực nghiệm}
+Baseline dự đoán trung vị giá theo hãng--dòng--năm, rồi lùi về hãng--dòng, hãng và trung vị chung nếu nhóm chưa đủ 10 tin fit. Ridge là đối chứng tuyến tính có phạt L2; HistGradientBoosting (HGB) và XGBoost dùng cây tăng cường để biểu diễn quan hệ phi tuyến \cite{friedman,xgb}. Ba cấu hình HGB lần lượt điền trung vị kilomet, giữ NaN và bỏ kilomet cùng chỉ báo thiếu. HGB trung vị và không kilomet dùng cùng tham số cây và cột phân loại; HGB NaN thay cả cách xử lý nhánh số, vì vậy khác biệt không thể quy riêng cho kilomet.
 
-\subsection{Cấu hình thực nghiệm}
 \begin{table}[H]\centering\footnotesize\begin{tabularx}{\linewidth}{lY}\toprule Cấu hình & Thiết lập chính\\\midrule
-Baseline & Trung vị hãng--dòng--năm, hãng--dòng, hãng; mỗi nhóm tối thiểu 10 tin fit, sau đó trung vị toàn cục.\\
-Ridge & Hệ số phạt $\alpha=10$; nhánh số điền trung vị, chỉ báo thiếu và chuẩn hóa.\\
-HGB trung vị / NaN / không km & 120 vòng, tối đa 25 lá, L2 bằng 1; không km loại kilomet và cờ tương ứng; NaN giữ thiếu ở nhánh số.\\
+Baseline & Trung vị theo nhóm phân cấp; tối thiểu 10 tin fit mỗi nhóm.\\
+Ridge & $\alpha=10$; điền trung vị, chỉ báo thiếu và chuẩn hóa biến số.\\
+HGB trung vị / NaN / không km & 120 vòng, tối đa 25 lá, L2 bằng 1; xử lý kilomet theo ba phương án nêu trên.\\
 XGBoost & 160 cây, sâu tối đa 6, tốc độ học 0,08.\\
-Các mô hình ML & One-hot theo fold, nhóm hiếm dưới 20 và tối đa 80 nhóm/trường; dự đoán log được chặn trong [0; 30] trước hàm mũ.\\\bottomrule\end{tabularx}
-\caption{Cấu hình lưu của các mô hình; phép lùi của baseline học từ phần fit.}\end{table}
-\subsection{Validation trên train}
+Các mô hình ML & One-hot theo fold, nhóm hiếm dưới 20 và tối đa 80 nhóm/trường; dự đoán log chặn trong [0; 30] trước khi đổi ngược.\\\bottomrule\end{tabularx}
+\caption{Các cấu hình thực nghiệm đã lưu.}\end{table}
+
+\subsection{So sánh hiệu năng và lựa chọn mô hình}
 \begin{table}[H]\centering\footnotesize\begin{tabular}{lrrrr}\toprule Phương án & MAE & RMSE & MAPE & MdAPE\\\midrule
 Baseline & $183,73\pm10,39$ & $641,02\pm136,71$ & $35,79\pm3,36$ & $9,33\pm0,15$\\
 Ridge & $185,82\pm13,48$ & $641,09\pm187,13$ & $22,86\pm1,20$ & $12,69\pm0,20$\\
@@ -144,14 +325,10 @@ HGB trung vị & $156,88\pm11,90$ & $551,00\pm197,22$ & $19,32\pm1,16$ & $10,92\
 HGB NaN & $157,05\pm11,52$ & $552,18\pm194,38$ & $19,27\pm1,16$ & $10,90\pm0,15$\\
 HGB không km & $156,06\pm11,16$ & $544,58\pm188,31$ & $19,38\pm1,13$ & $10,77\pm0,20$\\
 XGBoost & $165,77\pm10,64$ & $575,67\pm194,57$ & $20,53\pm0,95$ & $12,27\pm0,14$\\\bottomrule\end{tabular}
-\caption{Trung bình không trọng số $\pm$ độ lệch chuẩn mẫu của 5 fold; MAE/RMSE triệu đồng, MAPE/MdAPE phần trăm. SD mô tả giữa fold, không là khoảng tin cậy.}\label{tab:cv}\end{table}
-\begin{table}[H]\centering\small\begin{tabular}{lrrrrr}\toprule Chênh lệch MAE & Fold 1 & 2 & 3 & 4 & 5\\\midrule
-Không km $-$ HGB trung vị & $-1,49$ & $-1,36$ & $+0,61$ & $-0,79$ & $-1,06$\\
-NaN $-$ HGB trung vị & $-1,21$ & $-0,25$ & $-0,12$ & $+1,36$ & $+1,09$\\\bottomrule\end{tabular}
-\caption{Chênh lệch MAE cặp fold (triệu đồng); số âm nghĩa là phương án ở đầu hàng có MAE thấp hơn.}\label{tab:pair}\end{table}
-\needspace{8\baselineskip}Trong sáu cấu hình, HGB không dùng quãng đường đạt MAE trung bình thấp nhất trên 5 fold (156,06 triệu đồng), thấp hơn HGB điền trung vị khoảng 0,82 triệu đồng và có MAE thấp hơn ở 4/5 fold. Nếu xét MAPE, HGB giữ NaN đạt mức thấp nhất (19,27\%). Dashboard dùng HGB điền trung vị làm mặc định để hỗ trợ người dùng nhập quãng đường. Nhóm dùng MAE trên validation để so sánh mô hình và dùng MAPE để đánh giá ngưỡng H2. Việc mở rộng so sánh lên sáu cấu hình mang tính thăm dò. Nhóm không dùng kết quả test để chọn lại mô hình.
+\caption{Trung bình không trọng số $\pm$ độ lệch chuẩn mẫu của năm fold; MAE/RMSE triệu đồng, MAPE/MdAPE phần trăm. Độ lệch chuẩn giữa fold không phải khoảng tin cậy.}\label{tab:cv}\end{table}
+HGB không km có MAE validation trung bình thấp nhất trong sáu cấu hình: 156,06 triệu đồng, so với 156,88 triệu của HGB trung vị; nó thấp hơn ở 4/5 fold. Theo quy tắc MAE này, HGB không km là cấu hình được dùng để trả lời RQ2 và đánh giá H2. Nếu thay tiêu chí bằng MAPE validation, HGB NaN đứng đầu; sự khác biệt phản ánh trọng số khác nhau mà các chỉ số đặt lên sai số. Việc mở rộng so sánh sáu cấu hình mang tính thăm dò, chưa có bằng chứng quy tắc này được chốt trước. Không dùng kết quả test để chọn lại mô hình.
 
-\subsection{Test đã xem và phân phối sai số}
+\subsection{Đánh giá hiệu năng trên tập test}
 \begin{table}[H]\centering\small\begin{tabular}{lrrrrrr}\toprule Phương án & MAE & RMSE & MAPE & MdAPE & APE$<10\%$ & APE$<20\%$\\\midrule
 Baseline & 162,34 & 549,12 & 34,31 & 8,70 & 54,19\% & 75,25\%\\
 Ridge & 180,52 & 560,78 & 23,77 & 12,57 & 42,17\% & 68,13\%\\
@@ -159,40 +336,54 @@ HGB trung vị & 152,82 & 497,72 & 19,81 & 10,59 & 47,70\% & 74,12\%\\
 HGB NaN & 153,24 & 488,56 & 19,81 & 10,64 & 47,84\% & 73,74\%\\
 HGB không km & 153,34 & 494,80 & 20,08 & 10,64 & 47,97\% & 73,63\%\\
 XGBoost & 162,04 & 475,32 & 21,12 & 12,00 & 43,02\% & 70,79\%\\\bottomrule\end{tabular}
-\caption{9.728 tin test đã xem; đơn vị MAE/RMSE triệu đồng, MAPE/MdAPE phần trăm. APE là sai số tương đối tuyệt đối; ngưỡng là nhỏ hơn nghiêm ngặt.}\label{tab:test}\end{table}
-Tỷ lệ APE dưới 30\% của baseline, Ridge, HGB trung vị, HGB NaN, HGB không km và XGBoost lần lượt là 83,44\%, 81,71\%, 85,66\%, 85,57\%, 85,61\% và 83,88\%. HGB trung vị có MAE và MAPE trung bình thấp hơn nhưng MdAPE cao hơn baseline. Độ phân tán và đuôi sai số khác nhau giải thích việc trung bình và trung vị không nhất thiết cùng xếp hạng; bảng không chứng minh một mô hình luôn tốt hơn cho từng tin.
-\begin{figure}[H]\centering\includegraphics[width=\linewidth]{hinh/sai_so_test.pdf}\caption{Phân phối sai số tuyệt đối và tương đối trên test đã xem; cả hai biểu đồ cắt trục để quan sát vùng chính.}\label{fig:errors}\end{figure}
-Ở Hình \ref{fig:errors}, trung vị sai số tuyệt đối baseline là 41,00 triệu so với 47,19 triệu của HGB, trong khi phân vị 90 lần lượt là 315,00 và 290,84 triệu. Các phân vị tính trên toàn test; hình cắt trục không thể hiện toàn bộ đuôi sai số.
-\begin{figure}[H]\centering\includegraphics[width=.85\linewidth]{hinh/phan_bo_tich_luy_ape.pdf}\caption{Tỷ lệ test có APE không quá ngưỡng; trục ngang cắt tại 100\%. Các ngưỡng $<$ trong bảng dùng phép so sánh nghiêm ngặt.}\label{fig:ape}\end{figure}
-Ở ngưỡng 10\%, Hình \ref{fig:ape} cho thấy baseline có tỷ lệ tin sai số nhỏ cao hơn; ở ngưỡng 30\%, HGB có tỷ lệ cao hơn. Trên toàn test, HGB trung vị gần giá rao hơn baseline ở 46,40\% tin và kém hơn ở 53,60\%; tỷ lệ thắng không đồng nghĩa MAE trung bình tốt hơn vì độ lớn thắng/thua khác nhau.
+\caption{Hiệu năng trên 9.728 tin test đã xem; MAE/RMSE triệu đồng, MAPE/MdAPE phần trăm. APE dùng ngưỡng nhỏ hơn nghiêm ngặt.}\label{tab:test}\end{table}
+HGB không km có MAE và MAPE test thấp hơn baseline; tuy nhiên baseline có MdAPE thấp hơn và tỷ lệ tin có APE dưới 10\% cao hơn. Do trung bình chịu ảnh hưởng của các sai số lớn khác với trung vị, kết quả không hàm ý HGB tốt hơn trên từng tin. HGB trung vị được trình bày để đối chiếu với Dashboard, không được chọn lại theo test. Vì test đã được xem và thiết kế đã điều chỉnh, các kết quả này chưa phải xác nhận độc lập.
 
-\subsection{Sai số theo nhóm và baseline fallback}
-\begin{table}[H]\centering\small\begin{tabular}{lrrrrr}\toprule Khoảng giá & $n$ & MAE base & MAE HGB & HGB thắng & Đóng góp\\\midrule
-Dưới 500 triệu & 5.001 & 81,90 & 46,38 & 52,25\% & $+18,26$\\
-500 triệu--dưới 1 tỷ & 2.969 & 101,57 & 94,46 & 39,98\% & $+2,17$\\
-1--dưới 2 tỷ & 1.047 & 243,26 & 259,33 & 40,50\% & $-1,73$\\
-Từ 2 tỷ & 711 & 862,69 & 988,38 & 40,79\% & $-9,19$\\\bottomrule\end{tabular}
-\caption{Test đã xem; MAE và đóng góp tính bằng triệu đồng. Đóng góp là tổng (lỗi baseline $-$ lỗi HGB) của nhóm chia cho 9.728; cộng bốn nhóm được chênh lệch tổng khoảng 9,51 triệu.}\label{tab:bands}\end{table}
-\begin{figure}[H]\centering\includegraphics[width=.86\linewidth]{hinh/mae_phan_khuc.pdf}\caption{MAE test đã xem theo phân khúc giá rao; các nhóm có cơ cấu xe khác nhau.}\label{fig:band}\end{figure}
-Theo Bảng \ref{tab:bands} và Hình \ref{fig:band}, cải thiện chung chủ yếu đến từ nhóm dưới 500 triệu; ở hai nhóm từ 1 tỷ HGB có MAE cao hơn baseline. Gộp 4.727 tin từ 500 triệu trở lên, MAE có trọng số là 247,44 triệu cho baseline và 265,44 triệu cho HGB. Các phân khúc được chia theo giá rao thực sau dự đoán, không phải thông tin đầu vào khi dự đoán. Tổng đóng góp tính từ số chưa làm tròn là 9,5148 triệu, trong khi 162,34 trừ 152,82 cho 9,52 do làm tròn từng số. Hai kết quả này không mâu thuẫn. Có 30/30 tin có sai số tuyệt đối HGB lớn nhất thuộc nhóm giá từ 2 tỷ; 4/30 tin thiếu kilomet đủ điều kiện. Chúng là trường hợp cần xem xét, không tự chứng minh giá sai hoặc một nguyên nhân duy nhất.
+\subsection{Phân tích sai số dự đoán}
+Phân tích phân khúc dưới đây là bổ trợ, sử dụng HGB trung vị để đối chiếu với cấu hình Dashboard; không suy rộng trực tiếp các con số đó cho HGB không km đã chọn. Theo giá rao thực tế trên test, HGB trung vị có MAE 46,38 triệu so với 81,90 triệu của baseline ở nhóm dưới 500 triệu; ở nhóm từ 2 tỷ, hai mức lần lượt là 988,38 và 862,69 triệu. Cải thiện MAE chung của HGB trung vị chủ yếu đến từ nhóm dưới 500 triệu; phân khúc được xác định sau dự đoán, không phải thông tin có sẵn để chọn mô hình khi sử dụng.
+\begin{figure}[H]\centering\includegraphics[width=.86\linewidth]{hinh/mae_phan_khuc.pdf}\caption{MAE test đã xem theo phân khúc giá rao của baseline và HGB trung vị.}\label{fig:band}\end{figure}
+Khác biệt cũng xuất hiện theo nhóm tuổi, nguồn và hãng: chẳng hạn ở xe 0--2 năm, MAE baseline/HGB trung vị là 145,80/164,42 triệu; ở xe 16--25 năm là 237,62/64,07 triệu. Với Bonbanh hai mức là 190,81/168,08 triệu, còn Oto.com.vn là 210,63/263,63 triệu; với Toyota là 99,66/93,24 triệu, còn VinFast là 42,69/78,22 triệu. Đây là so sánh mô tả các nhóm có thành phần khác nhau; cơ cấu tin có thể liên quan đến sai số nhưng các kết quả không xác định nguyên nhân.
 
-Khôi phục cấp fallback từ baseline đã lưu và kiểm tra dự đoán khớp: 7.662 tin dùng hãng--dòng--năm, trong nhóm này baseline MAE 75,30 triệu so với HGB 108,71; 1.755 tin lùi về hãng--dòng, baseline 429,95 so với HGB 265,99. Nhóm lùi về hãng có 277 tin, toàn cục 34 tin. Cấu trúc nhóm cụ thể và các đuôi sai số góp phần giải thích khác biệt; cần tránh kết luận chỉ một yếu tố gây ra kết quả.
-
-Ở nhóm tuổi 0--2 năm ($n=1.872$), MAE baseline/HGB là 145,80/164,42 triệu; nhóm 16--25 năm ($n=921$) là 237,62/64,07 triệu. Theo nguồn, Bonbanh ($n=4.466$) là 190,81/168,08 triệu; Oto.com.vn ($n=1.210$) là 210,63/263,63 triệu. Theo hãng, Toyota ($n=2.087$) là 99,66/93,24 triệu, còn VinFast ($n=552$) là 42,69/78,22 triệu. Nhóm lưu các bảng theo từng nhóm và 30 trường hợp sai số lớn trong hồ sơ kết quả phân tích; sự khác biệt có thể liên quan cơ cấu tin, không suy ra nguyên nhân từ so sánh mô tả.
-
-\subsection{Kết luận RQ2 và H2}
-\textbf{RQ2:} trên tập test đã xem, các mô hình có mức sai số khác nhau theo thước đo và phân khúc. HGB trung vị có MAE 152,82 triệu so với baseline 162,34 triệu, nhưng baseline có MdAPE và tỷ lệ APE dưới 10\% tốt hơn. \textbf{H2:} khi xét cả sáu cấu hình theo MAE validation, HGB không km có MAE trung bình thấp nhất; MAPE test của nó thấp hơn baseline khoảng 14,22 điểm phần trăm, tính từ số chưa làm tròn. HGB trung vị mặc định cho chênh lệch khoảng 14,50 điểm phần trăm. Cả hai vượt ngưỡng 5 điểm trong phép thử đã xem, nhưng là kết quả thăm dò; không khẳng định quy tắc chọn sáu cấu hình đã được chốt trước. Việc xác nhận giả thuyết cần tập độc lập được giữ riêng trước khi tiếp tục lựa chọn mô hình.
+\subsection{Trả lời câu hỏi nghiên cứu RQ2}
+Theo tiêu chí MAE validation, HGB không km được chọn; trên test đã xem, MAE của nó là 153,34 triệu đồng so với 162,34 triệu của baseline. MAPE tương ứng là 20,08\% và 34,31\%, nên kết quả quan sát phù hợp với H2 như phát biểu ở Section 1: mô hình học máy có MAPE test thấp hơn baseline. Tuy nhiên, do phép so sánh cấu hình mang tính thăm dò và test đã được xem, đây là bằng chứng thực nghiệm chưa được xác nhận trên tập độc lập mới. Baseline vẫn tốt hơn theo MdAPE và tỷ lệ APE dưới 10\%.
 
 \section{Dashboard và khả năng tái lập}
-\begin{figure}[H]\centering\includegraphics[width=\linewidth]{hinh/dashboard_20261223.png}\caption{Ảnh chụp thực tế trang kết quả dashboard ngày 23/12/2026. Bộ chọn phía trên hiển thị dataset gốc 48.664 tin; khối RQ1/RQ2 bên dưới ghi rõ tập giá đã rà soát 48.607 tin.}\label{fig:dash}\end{figure}
-Hình \ref{fig:dash} ghi lại giao diện ngày 23/12/2026. Khoảng tin cậy hiển thị trên ảnh thuộc mô hình gốc với 31.604 tin. Do bốn quan sát có leverage gần 1, nhóm chỉ sử dụng khoảng tin cậy HC3 95\% từ $-7,65\%$ đến $-7,31\%$ để diễn giải kết quả phân tích độ nhạy trên 31.600 tin sau khi tạm loại bốn quan sát này (Bảng \ref{tab:ols}). Dashboard cho phép chọn các cấu hình đã lưu khi dữ liệu và phiên bản khớp. Giá hiển thị là giá rao ước tính; các lựa chọn lịch sử cần được phân biệt với tập chính.
+\subsection{Dashboard hỗ trợ phân tích và dự đoán giá}
+Dashboard hỗ trợ khám phá dữ liệu và tham khảo giá rao, kết nối hai mục tiêu: xem kết quả phân tích liên hệ tuổi--giá của RQ1 và sử dụng mô hình dự đoán trong RQ2. Người dùng chọn dữ liệu và cấu hình đã lưu phù hợp, nhập đặc điểm xe, trong đó có thể nhập kilomet, rồi xem giá rao dự đoán cùng các kết quả phân tích trên giao diện. Giá dự đoán là giá rao tham khảo, không phải giá giao dịch thực tế; kết quả phụ thuộc dữ liệu, đặc điểm được cung cấp và phạm vi mẫu nghiên cứu.
 
-Môi trường phân tích gồm Python 3.11.9, pandas 3.1.2, scikit-learn 1.9.1, statsmodels 0.15.0 và XGBoost 3.2.0. Các script phân tích dùng dữ liệu và split cũ ở chế độ đọc; kết quả lưu vào thư mục riêng cùng bảng theo fold, phân khúc, mẫu OLS, leverage và dấu vết hash. Mô hình cũ, dataset gốc và dashboard không được thay đổi. Nhóm lưu lệnh tái lập, phiên bản thư viện, danh mục đầu vào và giới hạn trong hồ sơ kỹ thuật của đồ án. Kết quả mới trong báo cáo gồm EDA, OLS độ nhạy và phân tích lại dự đoán; bảng CV và PDP kế thừa các mô hình, split đã lưu và được đối chiếu.
+Dashboard mặc định dùng HGB điền trung vị để hỗ trợ đầu vào kilomet, trong khi HGB không km có MAE validation thấp nhất và được dùng cho kết luận RQ2/H2 ở Section 6. Do tiêu chí ứng dụng và tiêu chí lựa chọn nghiên cứu khác nhau, hiệu năng Dashboard không nên được đồng nhất với hiệu năng cấu hình được chọn cho RQ2. Hình~\ref{fig:dash} hiển thị bộ chọn dataset gốc 48.664 tin, còn khối RQ1/RQ2 ghi tập đã rà soát giá gồm 48.607 tin. Khoảng tin cậy trên ảnh thuộc OLS gốc 31.604 tin; khoảng được dùng để diễn giải trong báo cáo thuộc phân tích độ nhạy trên 31.600 tin ở Bảng~\ref{tab:ols}. Các khác biệt phiên bản và mẫu này cần được lưu ý khi đối chiếu kết quả.
+\begin{figure}[H]\centering\includegraphics[width=.90\linewidth]{hinh/dashboard_20261223.png}\caption{Giao diện Dashboard ngày 23/12/2026; bộ chọn và khối kết quả có thể chỉ các phiên bản dữ liệu khác nhau.}\label{fig:dash}\end{figure}
 
-\clearpage\section{Hạn chế và kết luận}
-Dữ liệu là tin rao trong khoảng thời gian ngắn, còn xe có thể đăng lại và các biến tình trạng, tai nạn, phiên bản chưa đầy đủ. Các quy tắc giá và kilomet mang tính rà soát; 57 tin bị tạm loại không chứng minh tập còn lại hoàn toàn sạch. Phân tích OLS chịu thiên lệch chọn mẫu và nhạy theo biến kiểm soát; đồ thị nhóm xe và PDP là mô tả, không xác lập nguyên nhân. Cấu hình mô hình không trải qua tìm kiếm toàn diện, và test đã được xem không thể coi là phép xác nhận mới.
+\subsection{Khả năng tái lập kết quả nghiên cứu}
+Quy trình bắt đầu từ dữ liệu đã chuẩn hóa và tập giá được rà soát, sau đó sử dụng membership nhóm và phép chia đã lưu để lập train, test và các fold. Các script phân tích tạo EDA và mẫu hồi quy, ước lượng OLS cùng phân tích độ nhạy; các script mô hình dùng cấu hình đã lưu để huấn luyện, so sánh validation và tính chỉ số test. Bảng theo fold, phân khúc, mẫu OLS và kết quả mô hình được lưu để đối chiếu với báo cáo. Việc dùng đúng phiên bản dữ liệu và split là cần thiết khi đối chiếu.
 
-Trên mẫu OLS, mỗi năm tuổi tăng thêm gắn với mức giá rao thấp hơn khoảng 7,48\% khi giữ các biến trong mô hình cố định. Khi bổ sung nhóm hãng--dòng, mức chênh lệch ước tính là 8,68\%. Kết quả ủng hộ xu hướng âm của H1, còn dạng hàm mới được đối chiếu giữa hai đặc tả tuyến tính và bậc hai theo tuổi. Trên tập test đã xem, HGB điền trung vị giảm MAE khoảng 9,51 triệu đồng so với baseline, chủ yếu ở nhóm dưới 500 triệu đồng. Baseline lại có tỷ lệ tin đạt sai số dưới 10\% cao hơn (54,19\% so với 47,70\%). HGB không dùng quãng đường, cấu hình có MAE validation thấp nhất, vượt ngưỡng cải thiện MAPE của H2 trên tập này. Cần một tập đánh giá độc lập để xác nhận kết quả. Bước tiếp theo là chốt trước quy trình, thu thập tập đánh giá sau theo thời gian và kiểm tra lại sai số theo phân khúc.
+Cấu hình, random seed, lệnh chạy và phiên bản thư viện được lưu trong mã hoặc hồ sơ kỹ thuật; seed hỗ trợ lặp lại các bước có tính ngẫu nhiên, còn phiên bản thư viện ảnh hưởng đến cách thực thi. Môi trường được ghi nhận gồm Python 3.11.9, pandas 3.1.2, scikit-learn 1.9.1, statsmodels 0.15.0 và XGBoost 3.2.0. Các kết quả CV và PDP kế thừa mô hình và split đã lưu và đã được đối chiếu; thông tin hiện có chưa chứng minh toàn bộ quy trình có thể tái lập hoàn toàn trong một môi trường độc lập.
+
+\section{Kết luận và hướng phát triển}
+
+\subsection{Kết luận nghiên cứu}
+
+Đối với RQ1, kết quả hồi quy cho thấy mối liên hệ âm giữa tuổi xe và giá rao bán khi giữ cố định các đặc điểm khác trong mô hình. Trong đặc tả OLS gốc, hai tin có tuổi xe chênh lệch một năm được ước tính có giá rao chênh lệch khoảng 7,48\%. Khi bổ sung nhóm hãng--dòng làm biến kiểm soát, mức chênh lệch ước tính là 8,68\%, cho thấy độ lớn của mối liên hệ phụ thuộc vào đặc tả. Trong phân tích độ nhạy loại bốn quan sát có leverage gần 1, ước lượng gần như không đổi và khoảng tin cậy nằm hoàn toàn dưới 0. Các kết quả này ủng hộ chiều liên hệ âm của H1 trong mẫu nghiên cứu, nhưng không chứng minh quan hệ nhân quả hoặc mức khấu hao thực tế của từng xe. Việc so sánh đặc tả tuyến tính và bậc hai theo tuổi cũng chưa đủ để xác lập dạng hàm phổ quát của mối liên hệ.
+
+Đối với RQ2, HGB không sử dụng quãng đường được chọn theo MAE trung bình thấp nhất trên validation. Trên tập test đã xem, cấu hình này đạt MAE 153,34 triệu đồng và MAPE 20,08\%, thấp hơn mức 162,34 triệu đồng và 34,31\% của baseline. Kết quả quan sát do đó ủng hộ H2 theo tiêu chí MAPE đã phát biểu, nhưng chưa được xác nhận trên một tập đánh giá độc lập mới. Baseline có MdAPE thấp hơn và tỷ lệ tin có sai số tương đối dưới 10\% cao hơn; vì vậy, mức giảm sai số trung bình không đồng nghĩa mô hình học máy dự đoán tốt hơn trên mọi tin.
+
+Hiệu quả dự đoán cũng khác nhau giữa các phân khúc giá. Trong phân tích bổ trợ, HGB điền trung vị quãng đường, là cấu hình mặc định của Dashboard, có MAE thấp hơn baseline ở nhóm giá dưới 500 triệu đồng nhưng cao hơn ở nhóm từ 2 tỷ đồng. Kết quả theo phân khúc này thuộc cấu hình HGB trung vị và không thể suy rộng trực tiếp cho HGB không dùng quãng đường được chọn cho RQ2. Sự khác biệt giữa các chỉ số và phân khúc cho thấy việc đánh giá cần xét cả độ lớn sai số theo giá trị tuyệt đối, sai số tương đối và phân bố sai số giữa các tin.
+
+\subsection{Hạn chế nghiên cứu}
+
+\textbf{Phạm vi, tính đại diện và chất lượng dữ liệu.} Dữ liệu gồm các tin rao thu thập từ ba nguồn trong một khoảng thời gian ngắn, không được chọn theo thiết kế lấy mẫu xác suất và không bao quát toàn bộ thị trường. Giá rao không đồng nhất với giá giao dịch; một xe có thể xuất hiện trong nhiều tin, trong khi thông tin về tình trạng, tai nạn và phiên bản còn chưa đầy đủ. Các bước rà soát giúp phát hiện một số vấn đề nhưng không bảo đảm toàn bộ dữ liệu còn lại đã được xác minh. Những đặc điểm này giới hạn khả năng khái quát kết quả và diễn giải kết quả cho từng phương tiện hoặc giao dịch.
+
+\textbf{Phương pháp phân tích thống kê.} Mẫu OLS là tập con được chọn theo điều kiện dữ liệu và khác với phần train còn lại, nên mối liên hệ ước lượng trước hết áp dụng cho mẫu được phân tích. Kết quả còn phụ thuộc vào biến kiểm soát và dạng hàm; các đặc điểm chưa được quan sát đầy đủ có thể ảnh hưởng đến diễn giải. Khoảng tin cậy HC3 của đặc tả gốc chưa đáng tin cậy do các điểm có leverage gần 1, còn khoảng tin cậy trong phân tích độ nhạy không tự điều chỉnh sự phụ thuộc có thể còn tồn tại giữa các tin. Do đó, bằng chứng hiện có chưa đủ để kết luận về tác động nhân quả của tuổi xe.
+
+\textbf{Xây dựng, lựa chọn và đánh giá mô hình dự đoán.} Các cấu hình được khảo sát chưa trải qua tìm kiếm toàn diện, còn việc mở rộng so sánh cấu hình mang tính thăm dò. Tập test đã được xem và phép chia đã được điều chỉnh sau khi xem bằng chứng liên quan đến phép chia cũ; vì vậy, kết quả test không phải là phép xác nhận độc lập mới. Sai số tổng hợp cũng có thể che khuất khác biệt giữa các phân khúc, trong khi phân tích theo giá rao thực tế chỉ có thể thực hiện sau khi đã biết giá.
+
+\subsection{Hướng phát triển}
+
+Nghiên cứu tiếp theo có thể mở rộng phạm vi nguồn và thời gian thu thập, đồng thời tăng cường đối chiếu các tin nghi trùng và kiểm tra thông tin về tình trạng, phiên bản và quãng đường. Khi có điều kiện tiếp cận dữ liệu phù hợp, việc bổ sung giá giao dịch và thông tin đã xác minh về xe sẽ giúp đánh giá mức độ khác biệt giữa giá rao và giá thực tế, cũng như cải thiện khả năng diễn giải.
+
+Về phân tích thống kê, cần xem xét ảnh hưởng của cách chọn mẫu, bổ sung các biến kiểm soát có chất lượng phù hợp và kiểm tra độ nhạy với các đặc tả khác nhau. Việc áp dụng phương pháp suy luận có xét đến sự phụ thuộc giữa các tin nghi trùng và khảo sát thêm các dạng hàm phù hợp sẽ giúp đánh giá độ ổn định của mối liên hệ tuổi--giá.
+
+Về dự đoán, cần xác định trước tập cấu hình, tiêu chí lựa chọn và quy trình đánh giá, sau đó kiểm tra mô hình trên tập dữ liệu độc lập được thu thập ở thời điểm tiếp theo. Việc báo cáo đồng thời các thước đo sai số và phân tích theo phân khúc sẽ giúp xác định phạm vi sử dụng phù hợp của mô hình và những nhóm cần được cải thiện.
 
 \begin{thebibliography}{9}\addcontentsline{toc}{section}{Tài liệu tham khảo}
 \bibitem{friedman} J. H. Friedman (2001), ``Greedy Function Approximation: A Gradient Boosting Machine,'' \textit{Annals of Statistics}, 29(5), 1189--1232. \url{https://doi.org/10.1214/aos/1013203451}.
