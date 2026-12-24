@@ -1,0 +1,1092 @@
+﻿[
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\ban_nop\\BAO_CAO_IT4930_NHOM16.pdf",
+        "Bytes":  448209,
+        "SHA256":  "868ACDECF8B144C34B9D1F53D161C48714E5830E3F754F8C7ED8D0546AA379C5"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ban_nop.txt",
+        "Bytes":  51554,
+        "SHA256":  "6E553236FF4B4FBF1CAE1BBDBF1108A5C9144FAE601EDB58B55D8BC502FB1846"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\bien_dich_cuoi_1.txt",
+        "Bytes":  11832,
+        "SHA256":  "6E28E8861D447E800E18C3D858A7444852FE17FE4E2B1CDBC6A0BB090BF174D0"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\bien_dich_cuoi_2.txt",
+        "Bytes":  11832,
+        "SHA256":  "6E28E8861D447E800E18C3D858A7444852FE17FE4E2B1CDBC6A0BB090BF174D0"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\compile1.txt",
+        "Bytes":  16736,
+        "SHA256":  "ACDE63D70A3B0B7BB261BE7B9F094A468537D3C6C28DF0AB2BAE4C6F61D7702E"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\compile2.txt",
+        "Bytes":  11832,
+        "SHA256":  "6E28E8861D447E800E18C3D858A7444852FE17FE4E2B1CDBC6A0BB090BF174D0"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\compile3.txt",
+        "Bytes":  11832,
+        "SHA256":  "6E28E8861D447E800E18C3D858A7444852FE17FE4E2B1CDBC6A0BB090BF174D0"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\git_sau.txt",
+        "Bytes":  2908,
+        "SHA256":  "EFC4E1E23378182FED6C6330AC53FAA28539DBB3B3DB1FFA292E47B44D9BD7DA"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\git_truoc.txt",
+        "Bytes":  2911,
+        "SHA256":  "039887A0BBE4CB992AD0613FD0DE5F71D1D824140489FF61328088BE09A5799D"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\hash_nguon_sau.json",
+        "Bytes":  18115,
+        "SHA256":  "615A3A4F305281840D264DB0D349F1C484B2CFBDDD73E3110920F3DFB1B97C0A"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\hash_nguon_truoc.json",
+        "Bytes":  17320,
+        "SHA256":  "F25074E6BB6633A20939D759F2B1D34D75D55EDBAD8237464BD3943C72784A57"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\HUONG_DAN_TAI_LAP.md",
+        "Bytes":  3403,
+        "SHA256":  "CA4D0D04AF60B1344EE0DD0DFFE0F6D9BC80EF9B76F318AC18F54A7340842BF8"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\phan_tich.log",
+        "Bytes":  524,
+        "SHA256":  "D1FB594ED03AC7B56CCD95B4DC19F0EB84A9C9A70ACA650E2D6024E10F8AD995"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\phan_tich_final.py",
+        "Bytes":  24915,
+        "SHA256":  "F57CF709A013C9A7F582636E8ED70036FD02A8D3892F8C98BF9401E54541348A"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\tai_bien_dich_sach.txt",
+        "Bytes":  51554,
+        "SHA256":  "6E553236FF4B4FBF1CAE1BBDBF1108A5C9144FAE601EDB58B55D8BC502FB1846"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\THAY_DOI_VA_GIOI_HAN.md",
+        "Bytes":  5618,
+        "SHA256":  "A43C2DB2C0D116FB3C198446B2BCC0B48C9087B17216BF24EBD3C8DC30CC2AED"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\build\\BAO_CAO_IT4930_NHOM16.aux",
+        "Bytes":  10280,
+        "SHA256":  "FE2C65E5198A49839D678990058B8D8DBAE42726256AC80A85DA0ED87AC7D83C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\build\\BAO_CAO_IT4930_NHOM16.log",
+        "Bytes":  29074,
+        "SHA256":  "598478909F94E42D87F88BD1C8C73C92E5B7F24F3A021CECC6C75C99CB813BB4"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\build\\BAO_CAO_IT4930_NHOM16.out",
+        "Bytes":  5020,
+        "SHA256":  "F05B9A6D2C72545F57C63F1E027747B4CA34401607451C594247D6427BEF0B9B"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\build\\BAO_CAO_IT4930_NHOM16.pdf",
+        "Bytes":  448209,
+        "SHA256":  "868ACDECF8B144C34B9D1F53D161C48714E5830E3F754F8C7ED8D0546AA379C5"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\build\\BAO_CAO_IT4930_NHOM16.toc",
+        "Bytes":  2254,
+        "SHA256":  "5EFD892C3B8FB1F9029CDA220723E420771660F6F6EFD46831DD19C8E0EE7324"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\hinh\\gia_theo_dong.pdf",
+        "Bytes":  25656,
+        "SHA256":  "EFD5542ECE0A44BB05DCD3D6203FEB897CCF144EECB9EDC03BE8E78E23C0FD46"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\hinh\\gia_theo_dong.png",
+        "Bytes":  140203,
+        "SHA256":  "3965957339061D7DD910CA43C6C0A4F3E5AD235AD807F9A7F4E9EDD92847C6BA"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\hinh\\km_theo_nguon.pdf",
+        "Bytes":  22578,
+        "SHA256":  "5DE08824B26A8A758225F5203FE7899E27354BED4EE4ABCA9F7DFB168429A801"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\hinh\\km_theo_nguon.png",
+        "Bytes":  73579,
+        "SHA256":  "307D51DD50F98069D7C75E63AC1EFDBDE8808A4AE7742AF8FDD2A564F3BDF6A0"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\hinh\\mae_phan_khuc.pdf",
+        "Bytes":  21192,
+        "SHA256":  "F4E85C461BA16D71CF043B0CEA5342BFD201B2495270DF39510D1A48B56FEA17"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\hinh\\mae_phan_khuc.png",
+        "Bytes":  44394,
+        "SHA256":  "4CC12157229B6313BF995BF8B6BA57FBBF32940C238DAADCF9F95D318A08AE7B"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\hinh\\phan_bo_gia_log.pdf",
+        "Bytes":  22710,
+        "SHA256":  "357DFACF8977789C66730059EB6219EA9F91D4974D9F13DA5AE5F61E94FE3519"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\hinh\\phan_bo_gia_log.png",
+        "Bytes":  47249,
+        "SHA256":  "4D86599D4C06854ECF6BE96D069067741EBF707516CAB5F6F40A9AD79A92F552"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\hinh\\phan_bo_tich_luy_ape.pdf",
+        "Bytes":  30295,
+        "SHA256":  "6B3F3D80A9CC12652E8654AD97052D3ED6CA3AE06A547C430304EB8B3F2DE612"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\hinh\\phan_bo_tich_luy_ape.png",
+        "Bytes":  65145,
+        "SHA256":  "A647685E7090E6663E071D9036C8C458497007EA6BF430512306A7ECB9E05D8F"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\hinh\\sai_so_test.pdf",
+        "Bytes":  21711,
+        "SHA256":  "B7173A14AF854BA30090AC9F60EE61032C6B351F2AB3727173A22E13857B6924"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\hinh\\sai_so_test.png",
+        "Bytes":  70072,
+        "SHA256":  "FFFCBA86E3C4E4AFD1039250FB3DD012148775A1566DEF6381F466CDD97C1DE2"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\bao_toan.json",
+        "Bytes":  321,
+        "SHA256":  "D9741A70A4458E2898CF7B9FD0BEACC7C0B06A0270245889384100BB6D559C2C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\cv_5fold_chi_tiet.csv",
+        "Bytes":  2722,
+        "SHA256":  "9A975180DCCE183D70CFE1600F8E802B753457D6AA0A78EAF261A65A5715CA85"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\cv_chenh_lech_mae_tung_fold.csv",
+        "Bytes":  1260,
+        "SHA256":  "618E1076CF06A1A17BD115A359D261132064A522E6A9AF897A44AEF233FCBDC8"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\cv_trung_binh_do_lech_chuan.csv",
+        "Bytes":  1122,
+        "SHA256":  "50482A524066A440106FBCCA546F09232BA2874C27BA665C9ECE4840027CFC8A"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\gia_theo_dong_train.csv",
+        "Bytes":  1640,
+        "SHA256":  "CDEB3202DBE972A672A68C40046B45B52C42B33C4094321C6BF7EABF4F46A448"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\kiem_tra_dau_vao.json",
+        "Bytes":  1001,
+        "SHA256":  "5C2CFA9AB73619B85007A98CDE4B485003E39DF85BC7316645F00FF315476F8C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\kiem_tra_fold.csv",
+        "Bytes":  825,
+        "SHA256":  "E86A4D60964CBCF54E78ECA1BCFCA9127A54228E2EE4048C6D705533310C9068"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\kiem_tra_giao_nhom_truc_tiep.csv",
+        "Bytes":  196,
+        "SHA256":  "5726434FB618A8A0559073D3329A3DDCE60B55492BFE0D53193F450005A83F8B"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\nguon_du_lieu_va_ma_sha256.json",
+        "Bytes":  4695,
+        "SHA256":  "3F1C850AFB2C1AE360F70A5EADD4D121DDDDCFCCEEB279E014231AB63AD2802C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\ols_diagnostics_hc3.csv",
+        "Bytes":  826,
+        "SHA256":  "5CCB62F4F9899F778331897487B18EE9EF70B8732370B68AE822626812135747"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\ols_do_doc_tuoi.csv",
+        "Bytes":  136,
+        "SHA256":  "58E7F9DB82249AAF2BD89D5CDCB6F97EA826E5547D537F98878843D2BB3CDAA3"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\ols_leverage_cao.csv",
+        "Bytes":  966,
+        "SHA256":  "D68F05DB6E905D2FDD14FF84EC7F13ACD57F8DAE0E861B36D6CB3E15EF2B33AB"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\ols_mau_duoc_giu.csv",
+        "Bytes":  145,
+        "SHA256":  "60746531BBC22214F1BE3922036AC1F98216456BFD5DF08F41D6466659849B2C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\ols_sensitivity.csv",
+        "Bytes":  896,
+        "SHA256":  "608183C259179B847F37D9AD75F41CCE6D9A5CED4CE5B7B774B82A990CAC719F"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\ols_summary.json",
+        "Bytes":  487,
+        "SHA256":  "F617040DB9CE0CB331CA97CAFF4D9C48981E79A454C279694203CE792F5CF904"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\phien_ban_va_nguon.json",
+        "Bytes":  1649,
+        "SHA256":  "BE9A1ED923AFFE6357BABE3628F82008C607DDA0C261AFF593AF667F9BCD49CF"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\test_30_sai_so_lon.csv",
+        "Bytes":  8299,
+        "SHA256":  "B9D8DBAC877A52EBC32E640EB133553F7B0A061F6ECAFCCFF6289840C508F548"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\test_baseline_fallback.csv",
+        "Bytes":  425,
+        "SHA256":  "EA3827C540772EEC435DE208DB990E41694F85DEC82CC27FB09DC148F6D35BA6"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\test_gia_tu_500_trieu.json",
+        "Bytes":  172,
+        "SHA256":  "EA0907011D3FA0981A0BD7ADA55A7303137D847A85E3642E710AE49AFA28A16C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\test_phan_phoi_sai_so.csv",
+        "Bytes":  1420,
+        "SHA256":  "036F049D1FBADC1E1B851E00E7842DA5E0B360E0DE246BA1A1F35E740F7D3793"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\test_sai_so_phan_nhom.csv",
+        "Bytes":  5295,
+        "SHA256":  "8F59AF96309ADBA175684363B5193B745CBE19822A6AC5FDF9D9A9E65510DFEB"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\test_summary.json",
+        "Bytes":  300,
+        "SHA256":  "F0159D8CBCEEF7E8D7F3062D56C051406183BFF4B29CDD82B8A17F9EE1F041AC"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\thieu_km_nguon_tuoi.csv",
+        "Bytes":  448,
+        "SHA256":  "BF8E0E1D7C158C3931CE75F3AFCE768D4B25F68A1BD481775E6CC5AEBF64310C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\ket_qua\\thong_ke_mo_ta.csv",
+        "Bytes":  289,
+        "SHA256":  "18EE26121717145CF1A0244F7F617B42313438826187CFF48B09FDABAE205567"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\mpl-cache\\fontlist-v3.11.0.json",
+        "Bytes":  150824,
+        "SHA256":  "DD32A24320A01EB82960D3BDE70F9108E8082DB1751FB4C925B01A5F2CEDC77D"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\compile1.txt",
+        "Bytes":  16836,
+        "SHA256":  "D14E9525610885B782F2636EC5183B633881FEA852DEF6CED7BC85821CCEAAB8"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\compile2.txt",
+        "Bytes":  12060,
+        "SHA256":  "64883E85733DE583873F3606388F4147F86BE438B334A7448F26BC77CC219E87"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\compile3.txt",
+        "Bytes":  12060,
+        "SHA256":  "64883E85733DE583873F3606388F4147F86BE438B334A7448F26BC77CC219E87"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\build\\BAO_CAO_IT4930_NHOM16.aux",
+        "Bytes":  10280,
+        "SHA256":  "FE2C65E5198A49839D678990058B8D8DBAE42726256AC80A85DA0ED87AC7D83C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\build\\BAO_CAO_IT4930_NHOM16.log",
+        "Bytes":  29171,
+        "SHA256":  "CFD276449EB39994F50CB6276024AF59621FC27363D2CDAC4F5FB8EC3667F0C9"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\build\\BAO_CAO_IT4930_NHOM16.out",
+        "Bytes":  5020,
+        "SHA256":  "F05B9A6D2C72545F57C63F1E027747B4CA34401607451C594247D6427BEF0B9B"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\build\\BAO_CAO_IT4930_NHOM16.pdf",
+        "Bytes":  448214,
+        "SHA256":  "BBBDC81C853EAEB9941D54BABB2E51D401A2124E73D7585E24B818DE1368CD46"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\build\\BAO_CAO_IT4930_NHOM16.toc",
+        "Bytes":  2254,
+        "SHA256":  "5EFD892C3B8FB1F9029CDA220723E420771660F6F6EFD46831DD19C8E0EE7324"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\nguon\\BAO_CAO_IT4930_NHOM16.tex",
+        "Bytes":  36096,
+        "SHA256":  "2320C0B6A884B1F9B7C4CE7A0B4FE9A63CD76CDB8B3190BFECB786C392203B90"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\nguon\\assets\\hust_logo.png",
+        "Bytes":  19399,
+        "SHA256":  "E34CC79011C2B2A3091AAAEDC6525DAEF57BA7A94144F8474C6AFD999ED23FAE"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\nguon\\hinh\\dashboard_20261223.png",
+        "Bytes":  109350,
+        "SHA256":  "C13085AA78C54399D7D89B168766640667D63AFE8F557A7AE7D36855F1A25C66"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\nguon\\hinh\\gia_theo_dong.pdf",
+        "Bytes":  25656,
+        "SHA256":  "EFD5542ECE0A44BB05DCD3D6203FEB897CCF144EECB9EDC03BE8E78E23C0FD46"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\nguon\\hinh\\gia_theo_dong.png",
+        "Bytes":  140203,
+        "SHA256":  "3965957339061D7DD910CA43C6C0A4F3E5AD235AD807F9A7F4E9EDD92847C6BA"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\nguon\\hinh\\km_theo_nguon.pdf",
+        "Bytes":  22578,
+        "SHA256":  "5DE08824B26A8A758225F5203FE7899E27354BED4EE4ABCA9F7DFB168429A801"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\nguon\\hinh\\km_theo_nguon.png",
+        "Bytes":  73579,
+        "SHA256":  "307D51DD50F98069D7C75E63AC1EFDBDE8808A4AE7742AF8FDD2A564F3BDF6A0"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\nguon\\hinh\\mae_phan_khuc.pdf",
+        "Bytes":  21192,
+        "SHA256":  "F4E85C461BA16D71CF043B0CEA5342BFD201B2495270DF39510D1A48B56FEA17"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\nguon\\hinh\\mae_phan_khuc.png",
+        "Bytes":  44394,
+        "SHA256":  "4CC12157229B6313BF995BF8B6BA57FBBF32940C238DAADCF9F95D318A08AE7B"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\nguon\\hinh\\pdp_hgb_48607.pdf",
+        "Bytes":  26148,
+        "SHA256":  "94E53FDC298E12E4B998B0CB20120002A878688D6C5E0A75A0EA047E4B6974C1"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\nguon\\hinh\\phan_bo_gia_log.pdf",
+        "Bytes":  22710,
+        "SHA256":  "357DFACF8977789C66730059EB6219EA9F91D4974D9F13DA5AE5F61E94FE3519"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\nguon\\hinh\\phan_bo_gia_log.png",
+        "Bytes":  47249,
+        "SHA256":  "4D86599D4C06854ECF6BE96D069067741EBF707516CAB5F6F40A9AD79A92F552"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\nguon\\hinh\\phan_bo_tich_luy_ape.pdf",
+        "Bytes":  30295,
+        "SHA256":  "6B3F3D80A9CC12652E8654AD97052D3ED6CA3AE06A547C430304EB8B3F2DE612"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\nguon\\hinh\\phan_bo_tich_luy_ape.png",
+        "Bytes":  65145,
+        "SHA256":  "A647685E7090E6663E071D9036C8C458497007EA6BF430512306A7ECB9E05D8F"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\nguon\\hinh\\sai_so_test.pdf",
+        "Bytes":  21711,
+        "SHA256":  "B7173A14AF854BA30090AC9F60EE61032C6B351F2AB3727173A22E13857B6924"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_ban_nop\\nguon\\hinh\\sai_so_test.png",
+        "Bytes":  70072,
+        "SHA256":  "FFFCBA86E3C4E4AFD1039250FB3DD012148775A1566DEF6381F466CDD97C1DE2"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\compile1.txt",
+        "Bytes":  16824,
+        "SHA256":  "4B916E7FEA770B2001A8B580FE93D40ECE039DE21987023AA5972BB629E4A6C2"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\compile2.txt",
+        "Bytes":  12032,
+        "SHA256":  "A0B77B39017A8426322576B78911D77EEF5D66E0DCF298D4C6F651F0A0E1FB52"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\compile3.txt",
+        "Bytes":  12032,
+        "SHA256":  "A0B77B39017A8426322576B78911D77EEF5D66E0DCF298D4C6F651F0A0E1FB52"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\build\\BAO_CAO_IT4930_NHOM16.aux",
+        "Bytes":  10280,
+        "SHA256":  "3C6D7BA59930E54E2DEF44D1B825B47A707DBF36256AF5083DE21093798AED11"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\build\\BAO_CAO_IT4930_NHOM16.log",
+        "Bytes":  29157,
+        "SHA256":  "227B93C2EBA1620C5401B78D464F42AA9FCB65E2E4F8407992ADE989E3CCA1F2"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\build\\BAO_CAO_IT4930_NHOM16.out",
+        "Bytes":  5020,
+        "SHA256":  "F05B9A6D2C72545F57C63F1E027747B4CA34401607451C594247D6427BEF0B9B"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\build\\BAO_CAO_IT4930_NHOM16.pdf",
+        "Bytes":  445985,
+        "SHA256":  "EC972BFBA200F5C566E12CCB97310CCED8E87629E1BFD3122217715441C2B3D3"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\build\\BAO_CAO_IT4930_NHOM16.toc",
+        "Bytes":  2254,
+        "SHA256":  "B0AF79E5CFF2BF8C024C7E3AA6A466424FAF11751AC47AF478F4973F86B03896"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\nguon\\BAO_CAO_IT4930_NHOM16.tex",
+        "Bytes":  35852,
+        "SHA256":  "C473DCAC74BBC099266ABDE0789790E4AE4412BB7504C3BC47534772B138B4AA"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\nguon\\assets\\hust_logo.png",
+        "Bytes":  19399,
+        "SHA256":  "E34CC79011C2B2A3091AAAEDC6525DAEF57BA7A94144F8474C6AFD999ED23FAE"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\nguon\\hinh\\dashboard_20261223.png",
+        "Bytes":  109350,
+        "SHA256":  "C13085AA78C54399D7D89B168766640667D63AFE8F557A7AE7D36855F1A25C66"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\nguon\\hinh\\gia_theo_dong.pdf",
+        "Bytes":  25656,
+        "SHA256":  "EFD5542ECE0A44BB05DCD3D6203FEB897CCF144EECB9EDC03BE8E78E23C0FD46"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\nguon\\hinh\\gia_theo_dong.png",
+        "Bytes":  140203,
+        "SHA256":  "3965957339061D7DD910CA43C6C0A4F3E5AD235AD807F9A7F4E9EDD92847C6BA"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\nguon\\hinh\\km_theo_nguon.pdf",
+        "Bytes":  22578,
+        "SHA256":  "5DE08824B26A8A758225F5203FE7899E27354BED4EE4ABCA9F7DFB168429A801"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\nguon\\hinh\\km_theo_nguon.png",
+        "Bytes":  73579,
+        "SHA256":  "307D51DD50F98069D7C75E63AC1EFDBDE8808A4AE7742AF8FDD2A564F3BDF6A0"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\nguon\\hinh\\mae_phan_khuc.pdf",
+        "Bytes":  21192,
+        "SHA256":  "F4E85C461BA16D71CF043B0CEA5342BFD201B2495270DF39510D1A48B56FEA17"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\nguon\\hinh\\mae_phan_khuc.png",
+        "Bytes":  44394,
+        "SHA256":  "4CC12157229B6313BF995BF8B6BA57FBBF32940C238DAADCF9F95D318A08AE7B"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\nguon\\hinh\\pdp_hgb_48607.pdf",
+        "Bytes":  26148,
+        "SHA256":  "94E53FDC298E12E4B998B0CB20120002A878688D6C5E0A75A0EA047E4B6974C1"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\nguon\\hinh\\phan_bo_gia_log.pdf",
+        "Bytes":  22710,
+        "SHA256":  "357DFACF8977789C66730059EB6219EA9F91D4974D9F13DA5AE5F61E94FE3519"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\nguon\\hinh\\phan_bo_gia_log.png",
+        "Bytes":  47249,
+        "SHA256":  "4D86599D4C06854ECF6BE96D069067741EBF707516CAB5F6F40A9AD79A92F552"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\nguon\\hinh\\phan_bo_tich_luy_ape.pdf",
+        "Bytes":  30295,
+        "SHA256":  "6B3F3D80A9CC12652E8654AD97052D3ED6CA3AE06A547C430304EB8B3F2DE612"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\nguon\\hinh\\phan_bo_tich_luy_ape.png",
+        "Bytes":  65145,
+        "SHA256":  "A647685E7090E6663E071D9036C8C458497007EA6BF430512306A7ECB9E05D8F"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\nguon\\hinh\\sai_so_test.pdf",
+        "Bytes":  21711,
+        "SHA256":  "B7173A14AF854BA30090AC9F60EE61032C6B351F2AB3727173A22E13857B6924"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_clean\\nguon\\hinh\\sai_so_test.png",
+        "Bytes":  70072,
+        "SHA256":  "FFFCBA86E3C4E4AFD1039250FB3DD012148775A1566DEF6381F466CDD97C1DE2"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\compile1.txt",
+        "Bytes":  16824,
+        "SHA256":  "69F4847373EC5B9A0E6176C4CED553FFF36E1577D8A0E3BFACE7FEB46AE7785A"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\compile2.txt",
+        "Bytes":  12032,
+        "SHA256":  "7282FF2B8BB1256F1576F8BC31AE6469D359FADC4575501A539F445FE4EC8CA5"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\compile3.txt",
+        "Bytes":  12032,
+        "SHA256":  "7282FF2B8BB1256F1576F8BC31AE6469D359FADC4575501A539F445FE4EC8CA5"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\build\\BAO_CAO_IT4930_NHOM16.aux",
+        "Bytes":  10280,
+        "SHA256":  "A3FE5DC6DBBD907EAA228B1192E02BBE972C977488F45CC8CC2C3B5D00074C31"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\build\\BAO_CAO_IT4930_NHOM16.log",
+        "Bytes":  29157,
+        "SHA256":  "948E743BF9180FB16CA2E9B32A5AF544527207FC4DE6C367EFCBAC8DAD9FBC56"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\build\\BAO_CAO_IT4930_NHOM16.out",
+        "Bytes":  5020,
+        "SHA256":  "F05B9A6D2C72545F57C63F1E027747B4CA34401607451C594247D6427BEF0B9B"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\build\\BAO_CAO_IT4930_NHOM16.pdf",
+        "Bytes":  448125,
+        "SHA256":  "05197598DC39FA6452ADA88917C8EDA844C5C588EE9A52C4E3C15E22DA5DF26C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\build\\BAO_CAO_IT4930_NHOM16.toc",
+        "Bytes":  2254,
+        "SHA256":  "B0AF79E5CFF2BF8C024C7E3AA6A466424FAF11751AC47AF478F4973F86B03896"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\nguon\\BAO_CAO_IT4930_NHOM16.tex",
+        "Bytes":  36086,
+        "SHA256":  "1F62096BFC9EB72FD86F3EA1C78613787F29B1F0BBE996E6134C5C6CB3F32450"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\nguon\\assets\\hust_logo.png",
+        "Bytes":  19399,
+        "SHA256":  "E34CC79011C2B2A3091AAAEDC6525DAEF57BA7A94144F8474C6AFD999ED23FAE"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\nguon\\hinh\\dashboard_20261223.png",
+        "Bytes":  109350,
+        "SHA256":  "C13085AA78C54399D7D89B168766640667D63AFE8F557A7AE7D36855F1A25C66"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\nguon\\hinh\\gia_theo_dong.pdf",
+        "Bytes":  25656,
+        "SHA256":  "EFD5542ECE0A44BB05DCD3D6203FEB897CCF144EECB9EDC03BE8E78E23C0FD46"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\nguon\\hinh\\gia_theo_dong.png",
+        "Bytes":  140203,
+        "SHA256":  "3965957339061D7DD910CA43C6C0A4F3E5AD235AD807F9A7F4E9EDD92847C6BA"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\nguon\\hinh\\km_theo_nguon.pdf",
+        "Bytes":  22578,
+        "SHA256":  "5DE08824B26A8A758225F5203FE7899E27354BED4EE4ABCA9F7DFB168429A801"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\nguon\\hinh\\km_theo_nguon.png",
+        "Bytes":  73579,
+        "SHA256":  "307D51DD50F98069D7C75E63AC1EFDBDE8808A4AE7742AF8FDD2A564F3BDF6A0"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\nguon\\hinh\\mae_phan_khuc.pdf",
+        "Bytes":  21192,
+        "SHA256":  "F4E85C461BA16D71CF043B0CEA5342BFD201B2495270DF39510D1A48B56FEA17"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\nguon\\hinh\\mae_phan_khuc.png",
+        "Bytes":  44394,
+        "SHA256":  "4CC12157229B6313BF995BF8B6BA57FBBF32940C238DAADCF9F95D318A08AE7B"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\nguon\\hinh\\pdp_hgb_48607.pdf",
+        "Bytes":  26148,
+        "SHA256":  "94E53FDC298E12E4B998B0CB20120002A878688D6C5E0A75A0EA047E4B6974C1"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\nguon\\hinh\\phan_bo_gia_log.pdf",
+        "Bytes":  22710,
+        "SHA256":  "357DFACF8977789C66730059EB6219EA9F91D4974D9F13DA5AE5F61E94FE3519"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\nguon\\hinh\\phan_bo_gia_log.png",
+        "Bytes":  47249,
+        "SHA256":  "4D86599D4C06854ECF6BE96D069067741EBF707516CAB5F6F40A9AD79A92F552"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\nguon\\hinh\\phan_bo_tich_luy_ape.pdf",
+        "Bytes":  30295,
+        "SHA256":  "6B3F3D80A9CC12652E8654AD97052D3ED6CA3AE06A547C430304EB8B3F2DE612"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\nguon\\hinh\\phan_bo_tich_luy_ape.png",
+        "Bytes":  65145,
+        "SHA256":  "A647685E7090E6663E071D9036C8C458497007EA6BF430512306A7ECB9E05D8F"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\nguon\\hinh\\sai_so_test.pdf",
+        "Bytes":  21711,
+        "SHA256":  "B7173A14AF854BA30090AC9F60EE61032C6B351F2AB3727173A22E13857B6924"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\rebuild_final\\nguon\\hinh\\sai_so_test.png",
+        "Bytes":  70072,
+        "SHA256":  "FFFCBA86E3C4E4AFD1039250FB3DD012148775A1566DEF6381F466CDD97C1DE2"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\ban_nop-01.png",
+        "Bytes":  58837,
+        "SHA256":  "6C36F83D8F7FCF23B8CDB9ADD95FEFCFAC4BEF93B9F96F159D6D2269B06A855F"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\ban_nop-02.png",
+        "Bytes":  110084,
+        "SHA256":  "2ED30F6B8120E387D744E3AAB8F404E95AE09603633D08653103D5F880366E5F"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\ban_nop-03.png",
+        "Bytes":  92344,
+        "SHA256":  "9A7949F0656E7BF8C2C2837EBE42F3C18EB4E4804178CAD74517FF503A242A01"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\ban_nop-04.png",
+        "Bytes":  208402,
+        "SHA256":  "C08994CDB437532A46C873BE9927CD3DDE8167BF6A61A90FF54D268D6F387338"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\ban_nop-05.png",
+        "Bytes":  182503,
+        "SHA256":  "2DE7CDCF4293782805A4982E2B2C6654A2D437EC4F359CA9F1DF9C7F332700BD"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\ban_nop-06.png",
+        "Bytes":  116246,
+        "SHA256":  "7553B98D16CA913D66810AF2BA0CAB1EC14678F4996DCFE8B6B85243860D386E"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\ban_nop-07.png",
+        "Bytes":  227396,
+        "SHA256":  "5244C7563013E59C4A90CC206782189E5056E5E9AB5519849DE78B00A602F60C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\ban_nop-08.png",
+        "Bytes":  178198,
+        "SHA256":  "4AE5D8CFD2D428DAF8ABF257EE55B0DB03C34C0EED4B23D72D8D49939118347F"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\ban_nop-09.png",
+        "Bytes":  204086,
+        "SHA256":  "C75D3E42F29FBB7AACE010ADF4C725857727483FBD8BE8FBFCA335DAE31F6788"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\ban_nop-10.png",
+        "Bytes":  158087,
+        "SHA256":  "AEE2705B6A20FCF5CA608691E1C2EA3A0BC6307150F1AD2B7979804F2141A19C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\ban_nop-11.png",
+        "Bytes":  121917,
+        "SHA256":  "AD4CF47A9D53AB71BACDE3845F3586F86F5DE11CA4863246CF2BC27FB20AB695"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\ban_nop-12.png",
+        "Bytes":  109774,
+        "SHA256":  "B8569E17EE28C90BE875AF8223A3DD50177469277B561CA60A874B3CBC379EE4"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\ban_nop-13.png",
+        "Bytes":  177895,
+        "SHA256":  "465ED9E4D86B5290D8D1BFCAE287A6E8CDEC704ED5CE3030A176FB6FC905C07B"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\ban_nop-14.png",
+        "Bytes":  151986,
+        "SHA256":  "4C447EDAAF5FB89396D4E18D4723E97E3B964072A9E7A24D9528EEB2070F969E"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\ban_nop-15.png",
+        "Bytes":  171104,
+        "SHA256":  "0DD58DE426E054AE2A6C516D2C173497DAFA3973D48CAFD54CC18500D7A46800"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\ban_nop_kiem_01.png",
+        "Bytes":  527936,
+        "SHA256":  "1AAA7956370BDB811CB71140BB8DBAB668D0A560F490E628354E17F002198194"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\ban_nop_kiem_06.png",
+        "Bytes":  729802,
+        "SHA256":  "85F66B5631ADBA66ADA598D8498951F594100AA0FEC634CC5A89440151FB0D05"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\ban_nop_kiem_11.png",
+        "Bytes":  604806,
+        "SHA256":  "76095733FBA35DA44E22A8EFD637B6DB262124BFDE5A60E317CB3B866C88018A"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\chot-01.png",
+        "Bytes":  58837,
+        "SHA256":  "6C36F83D8F7FCF23B8CDB9ADD95FEFCFAC4BEF93B9F96F159D6D2269B06A855F"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\chot-02.png",
+        "Bytes":  110084,
+        "SHA256":  "2ED30F6B8120E387D744E3AAB8F404E95AE09603633D08653103D5F880366E5F"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\chot-03.png",
+        "Bytes":  92229,
+        "SHA256":  "C47807623262EF848AE7A4421EF07B5763CCAAE26CD79D4075307BCB76922EBF"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\chot-04.png",
+        "Bytes":  208402,
+        "SHA256":  "C08994CDB437532A46C873BE9927CD3DDE8167BF6A61A90FF54D268D6F387338"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\chot-05.png",
+        "Bytes":  182503,
+        "SHA256":  "2DE7CDCF4293782805A4982E2B2C6654A2D437EC4F359CA9F1DF9C7F332700BD"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\chot-06.png",
+        "Bytes":  116246,
+        "SHA256":  "7553B98D16CA913D66810AF2BA0CAB1EC14678F4996DCFE8B6B85243860D386E"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\chot-07.png",
+        "Bytes":  227396,
+        "SHA256":  "5244C7563013E59C4A90CC206782189E5056E5E9AB5519849DE78B00A602F60C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\chot-08.png",
+        "Bytes":  178198,
+        "SHA256":  "4AE5D8CFD2D428DAF8ABF257EE55B0DB03C34C0EED4B23D72D8D49939118347F"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\chot-09.png",
+        "Bytes":  204086,
+        "SHA256":  "C75D3E42F29FBB7AACE010ADF4C725857727483FBD8BE8FBFCA335DAE31F6788"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\chot-10.png",
+        "Bytes":  158087,
+        "SHA256":  "AEE2705B6A20FCF5CA608691E1C2EA3A0BC6307150F1AD2B7979804F2141A19C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\chot-11.png",
+        "Bytes":  121917,
+        "SHA256":  "AD4CF47A9D53AB71BACDE3845F3586F86F5DE11CA4863246CF2BC27FB20AB695"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\chot-12.png",
+        "Bytes":  109774,
+        "SHA256":  "B8569E17EE28C90BE875AF8223A3DD50177469277B561CA60A874B3CBC379EE4"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\chot-13.png",
+        "Bytes":  177895,
+        "SHA256":  "465ED9E4D86B5290D8D1BFCAE287A6E8CDEC704ED5CE3030A176FB6FC905C07B"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\chot-14.png",
+        "Bytes":  207227,
+        "SHA256":  "4A44DF872D5D691D907463F5F2C89E18A2BEBAD80F0BB355678B1233FC0DF2E7"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\chot-15.png",
+        "Bytes":  116032,
+        "SHA256":  "16D0B0A20E0EDA5FCA7E63CC21A75C0776978BA97FBBBFD47BA8E4370496CEE0"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\chot_kiem_01.png",
+        "Bytes":  527791,
+        "SHA256":  "D189BC54B7D8281AAB2FCAD3150A4988918D24FB724240B70A358630E04FF4EF"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\chot_kiem_06.png",
+        "Bytes":  729686,
+        "SHA256":  "2BCF8AEF234A891D0246EABC2A152AE7F3BD838E29053F7C8D05619C614498B3"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\chot_kiem_11.png",
+        "Bytes":  605849,
+        "SHA256":  "EDC8F4390FCA93B1D681465CA3ACAB05BB52F958EF4957B672DD52BC03A9C726"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\cuoi-01.png",
+        "Bytes":  58837,
+        "SHA256":  "6C36F83D8F7FCF23B8CDB9ADD95FEFCFAC4BEF93B9F96F159D6D2269B06A855F"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\cuoi-02.png",
+        "Bytes":  110084,
+        "SHA256":  "2ED30F6B8120E387D744E3AAB8F404E95AE09603633D08653103D5F880366E5F"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\cuoi-03.png",
+        "Bytes":  92229,
+        "SHA256":  "C47807623262EF848AE7A4421EF07B5763CCAAE26CD79D4075307BCB76922EBF"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\cuoi-04.png",
+        "Bytes":  208402,
+        "SHA256":  "C08994CDB437532A46C873BE9927CD3DDE8167BF6A61A90FF54D268D6F387338"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\cuoi-05.png",
+        "Bytes":  182503,
+        "SHA256":  "2DE7CDCF4293782805A4982E2B2C6654A2D437EC4F359CA9F1DF9C7F332700BD"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\cuoi-06.png",
+        "Bytes":  116246,
+        "SHA256":  "7553B98D16CA913D66810AF2BA0CAB1EC14678F4996DCFE8B6B85243860D386E"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\cuoi-07.png",
+        "Bytes":  227396,
+        "SHA256":  "5244C7563013E59C4A90CC206782189E5056E5E9AB5519849DE78B00A602F60C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\cuoi-08.png",
+        "Bytes":  172568,
+        "SHA256":  "5CA5C7672D20B3304874E290C8E9E12FB10CB5DA18B3268AF67175489D7F91C5"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\cuoi-09.png",
+        "Bytes":  204086,
+        "SHA256":  "C75D3E42F29FBB7AACE010ADF4C725857727483FBD8BE8FBFCA335DAE31F6788"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\cuoi-10.png",
+        "Bytes":  158006,
+        "SHA256":  "8A990E914ADF4C721AAAA3F887B68F15E1FB19BA0C591E23D5BC90E2918A0C68"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\cuoi-11.png",
+        "Bytes":  121917,
+        "SHA256":  "AD4CF47A9D53AB71BACDE3845F3586F86F5DE11CA4863246CF2BC27FB20AB695"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\cuoi-12.png",
+        "Bytes":  109774,
+        "SHA256":  "B8569E17EE28C90BE875AF8223A3DD50177469277B561CA60A874B3CBC379EE4"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\cuoi-13.png",
+        "Bytes":  177895,
+        "SHA256":  "465ED9E4D86B5290D8D1BFCAE287A6E8CDEC704ED5CE3030A176FB6FC905C07B"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\cuoi-14.png",
+        "Bytes":  209783,
+        "SHA256":  "2C33E67C2F2C7B1384FA05A744B0C3F686571C225E4D69FF625CEFAA4417F8E0"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\cuoi-15.png",
+        "Bytes":  105074,
+        "SHA256":  "BAEF3AD2AF8A3B25C339F35E6B8E17CFD026437CAE21F6FAADB6319EC388741C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\final_01.png",
+        "Bytes":  527748,
+        "SHA256":  "A171993C5DA85310FA58E2681FDE27786AB25156CD9F957431AE83F174B303DC"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\final_06.png",
+        "Bytes":  727981,
+        "SHA256":  "B6C422E8016E265DC6FF600B3437CF1A25A19D02093F3B7917FF0DBF7CF3AAD7"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\final_11.png",
+        "Bytes":  597069,
+        "SHA256":  "A13FE00C25BD0BE9DE9F75334E0C27D91AA020FBC4DA9500B3BB11C8B877A1A0"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\kiem_tra_01.png",
+        "Bytes":  527880,
+        "SHA256":  "922D127B6EFBBA6E1421A62A3FAAD8F21D9F5A5D592563D1064778CDD1C5ED71"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\kiem_tra_06.png",
+        "Bytes":  720954,
+        "SHA256":  "B5816E60F14E66D0B48759F159BC035BAD8858AD9690A369E0B3DE5907BBB8AB"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\kiem_tra_11.png",
+        "Bytes":  590057,
+        "SHA256":  "4D724D7B1D58E5579698A6A6B5CF75AE9E168982AD740342FB9783F44B447C5D"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\trang-01.png",
+        "Bytes":  58837,
+        "SHA256":  "6C36F83D8F7FCF23B8CDB9ADD95FEFCFAC4BEF93B9F96F159D6D2269B06A855F"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\trang-02.png",
+        "Bytes":  110084,
+        "SHA256":  "2ED30F6B8120E387D744E3AAB8F404E95AE09603633D08653103D5F880366E5F"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\trang-03.png",
+        "Bytes":  92229,
+        "SHA256":  "C47807623262EF848AE7A4421EF07B5763CCAAE26CD79D4075307BCB76922EBF"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\trang-04.png",
+        "Bytes":  208402,
+        "SHA256":  "C08994CDB437532A46C873BE9927CD3DDE8167BF6A61A90FF54D268D6F387338"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\trang-05.png",
+        "Bytes":  182503,
+        "SHA256":  "2DE7CDCF4293782805A4982E2B2C6654A2D437EC4F359CA9F1DF9C7F332700BD"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\trang-06.png",
+        "Bytes":  114648,
+        "SHA256":  "55C1649C6008510AC97B98C2158D2ACA3A789315F1D567AE7F893CAF856D725B"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\trang-07.png",
+        "Bytes":  224704,
+        "SHA256":  "8B7233F2E562F40F77A98EF6DC33CB6E8398492C39D8E579A8ECFBB3086B4F98"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\trang-08.png",
+        "Bytes":  172568,
+        "SHA256":  "5CA5C7672D20B3304874E290C8E9E12FB10CB5DA18B3268AF67175489D7F91C5"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\trang-09.png",
+        "Bytes":  204086,
+        "SHA256":  "C75D3E42F29FBB7AACE010ADF4C725857727483FBD8BE8FBFCA335DAE31F6788"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\trang-10.png",
+        "Bytes":  158006,
+        "SHA256":  "8A990E914ADF4C721AAAA3F887B68F15E1FB19BA0C591E23D5BC90E2918A0C68"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\trang-11.png",
+        "Bytes":  121361,
+        "SHA256":  "6F0FD4430FAC2CE17070FADEE386CB94D4F585FD76227FE5613C916DF8CAC332"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\trang-12.png",
+        "Bytes":  106536,
+        "SHA256":  "36F7C8EEAE0EC4FE9101CF843EB2F4C8E04267573D0D3F3EF7DDFBBFB82327FB"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\trang-13.png",
+        "Bytes":  177895,
+        "SHA256":  "465ED9E4D86B5290D8D1BFCAE287A6E8CDEC704ED5CE3030A176FB6FC905C07B"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\trang-14.png",
+        "Bytes":  209783,
+        "SHA256":  "2C33E67C2F2C7B1384FA05A744B0C3F686571C225E4D69FF625CEFAA4417F8E0"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\kiem_tra\\trang\\trang-15.png",
+        "Bytes":  105074,
+        "SHA256":  "BAEF3AD2AF8A3B25C339F35E6B8E17CFD026437CAE21F6FAADB6319EC388741C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\nguon\\BAO_CAO_IT4930_NHOM16.tex",
+        "Bytes":  36096,
+        "SHA256":  "2320C0B6A884B1F9B7C4CE7A0B4FE9A63CD76CDB8B3190BFECB786C392203B90"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\nguon\\assets\\hust_logo.png",
+        "Bytes":  19399,
+        "SHA256":  "E34CC79011C2B2A3091AAAEDC6525DAEF57BA7A94144F8474C6AFD999ED23FAE"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\nguon\\hinh\\dashboard_20261223.png",
+        "Bytes":  109350,
+        "SHA256":  "C13085AA78C54399D7D89B168766640667D63AFE8F557A7AE7D36855F1A25C66"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\nguon\\hinh\\gia_theo_dong.pdf",
+        "Bytes":  25656,
+        "SHA256":  "EFD5542ECE0A44BB05DCD3D6203FEB897CCF144EECB9EDC03BE8E78E23C0FD46"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\nguon\\hinh\\gia_theo_dong.png",
+        "Bytes":  140203,
+        "SHA256":  "3965957339061D7DD910CA43C6C0A4F3E5AD235AD807F9A7F4E9EDD92847C6BA"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\nguon\\hinh\\km_theo_nguon.pdf",
+        "Bytes":  22578,
+        "SHA256":  "5DE08824B26A8A758225F5203FE7899E27354BED4EE4ABCA9F7DFB168429A801"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\nguon\\hinh\\km_theo_nguon.png",
+        "Bytes":  73579,
+        "SHA256":  "307D51DD50F98069D7C75E63AC1EFDBDE8808A4AE7742AF8FDD2A564F3BDF6A0"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\nguon\\hinh\\mae_phan_khuc.pdf",
+        "Bytes":  21192,
+        "SHA256":  "F4E85C461BA16D71CF043B0CEA5342BFD201B2495270DF39510D1A48B56FEA17"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\nguon\\hinh\\mae_phan_khuc.png",
+        "Bytes":  44394,
+        "SHA256":  "4CC12157229B6313BF995BF8B6BA57FBBF32940C238DAADCF9F95D318A08AE7B"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\nguon\\hinh\\pdp_hgb_48607.pdf",
+        "Bytes":  26148,
+        "SHA256":  "94E53FDC298E12E4B998B0CB20120002A878688D6C5E0A75A0EA047E4B6974C1"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\nguon\\hinh\\phan_bo_gia_log.pdf",
+        "Bytes":  22710,
+        "SHA256":  "357DFACF8977789C66730059EB6219EA9F91D4974D9F13DA5AE5F61E94FE3519"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\nguon\\hinh\\phan_bo_gia_log.png",
+        "Bytes":  47249,
+        "SHA256":  "4D86599D4C06854ECF6BE96D069067741EBF707516CAB5F6F40A9AD79A92F552"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\nguon\\hinh\\phan_bo_tich_luy_ape.pdf",
+        "Bytes":  30295,
+        "SHA256":  "6B3F3D80A9CC12652E8654AD97052D3ED6CA3AE06A547C430304EB8B3F2DE612"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\nguon\\hinh\\phan_bo_tich_luy_ape.png",
+        "Bytes":  65145,
+        "SHA256":  "A647685E7090E6663E071D9036C8C458497007EA6BF430512306A7ECB9E05D8F"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\nguon\\hinh\\sai_so_test.pdf",
+        "Bytes":  21711,
+        "SHA256":  "B7173A14AF854BA30090AC9F60EE61032C6B351F2AB3727173A22E13857B6924"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_IT4930_Nhom16_FINAL\\nguon\\hinh\\sai_so_test.png",
+        "Bytes":  70072,
+        "SHA256":  "FFFCBA86E3C4E4AFD1039250FB3DD012148775A1566DEF6381F466CDD97C1DE2"
+    }
+]
