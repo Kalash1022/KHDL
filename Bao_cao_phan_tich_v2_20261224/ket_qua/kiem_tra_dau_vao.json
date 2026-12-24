@@ -1,0 +1,28 @@
+{
+  "dataset": "used-cars-v1-cefc90b244c173b6",
+  "original_rows": 48664,
+  "reviewed_rows": 48607,
+  "excluded": 57,
+  "train": 38879,
+  "test": 9728,
+  "train_km_available": 32635,
+  "hashes": {
+    "dataset_sha256": "8485e7f57efce5b7163676631ad3347f2fc27cc8f69c1f578a38d1b170a65044",
+    "derived_view_sha256": "5cf03423f45e833544ef163a036fa210cbbd24d77a2e78c81af8cfa189e01ae0",
+    "exclusions_sha256": "e31f8c4432391309958193ed5428643f533c1d04378f3b1f2cebb51bf0a114b6",
+    "split_sha256": "8cfbaafe451997b882cd2f8ef7fe1522615509369896c90ef473b4d833a94a96",
+    "membership_sha256": "ab716321ffcc3d2abbbf65b4c10a9c955502c14e0dd5819076c075e90ef52e50"
+  },
+  "same_id_hashes_5fold": true,
+  "same_hgb_model_parameters": true,
+  "no_mileage_numeric_columns": [
+    "car_age"
+  ],
+  "median_numeric_columns": [
+    "car_age",
+    "mileage_for_analysis"
+  ],
+  "native_numeric_preprocessing_differs": true,
+  "test_previously_inspected": true,
+  "folds_unweighted": true
+}

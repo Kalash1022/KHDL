@@ -1,0 +1,10 @@
+{
+  "n_test": 9728,
+  "hgb_win_pct": 46.40213815789473,
+  "baseline_win_pct": 53.59786184210527,
+  "tie_pct": 0.0,
+  "mae_baseline_minus_hgb": 9.514838881463564,
+  "same_holdout_used_for_prior_development": true,
+  "no_model_selection_on_test": true,
+  "threshold_is_strictly_less": true
+}

@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-12-24T08:08:44.423325+00:00",
+  "python": "3.11.9",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "statsmodels": "0.15.0",
+    "matplotlib": "3.11.2",
+    "joblib": "1.6.0",
+    "xgboost": "3.2.0"
+  },
+  "analysis_script_sha256": "cf1d67611a2969fd2d3c5cfe561b17b6304ffbe7b31f375aa907491c7581487b",
+  "result_sources_sha256": {
+    "reports\\filtered_research\\20261221T144206_599471Z\\results.json": "00d0e3bf2a68e32d1edc2e57793f01eb22b8ba2976adc55852a697698772f5b4",
+    "reports\\filtered_model_comparison\\20261222T150612_293292Z\\results.json": "fa1249a34e977462ac0ac9cf7047cba303fbadb2f3270864e7ce62f9e5f9240e",
+    "reports\\filtered_hgb_nan\\20261223T042812_051826Z\\results.json": "9ae1960b9682b203e4a80b0b81f39b27075497f7de1d152690cb66743f90ed95",
+    "reports\\filtered_research\\20261221T144206_599471Z\\paired_test_predictions.csv": "1f138f394df99671d367399de0ae14d67b2a40307d28f754f30ee3c60ddde0f1",
+    "reports\\filtered_model_comparison\\20261222T150612_293292Z\\test_predictions.csv": "619f3856722f01391f3025cb81a2216873bfc46b6fa90528d449b1b1e4937597",
+    "reports\\filtered_hgb_nan\\20261223T042812_051826Z\\test_predictions.csv": "5a8deb8868d25971bb11506852911be6358eb9f1a63890bf3e3f4d8d123f07ee",
+    "reports\\filtered_model_comparison\\20261222T150612_293292Z\\baseline.joblib": "9b6595be1deffebe654c5e1cd79bde2236cc59f8ec1c179d95f63d8aaeba5492"
+  },
+  "interpretation": "Additional descriptive analysis; OLS fits are train-only; test is previously inspected and never used to retune models; original artifacts are read-only."
+}

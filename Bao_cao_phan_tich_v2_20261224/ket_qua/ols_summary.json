@@ -1,0 +1,11 @@
+{
+  "n": 31604,
+  "near_unit_leverage_n": 4,
+  "base_age_beta_reproduced": -0.07777078393257028,
+  "base_mileage_beta_reproduced": -0.018774876185441835,
+  "quadratic_beta": 4.5755516562188015e-05,
+  "model_groups_at_least_100": 89,
+  "model_group_design_note": "brand/model groups n>=100 else OTHER; same rows; include existing brand controls",
+  "quadratic_ols_same_sample": true,
+  "caution": "HC3 near unit leverage unstable; no causal conclusion; in-sample comparison"
+}
