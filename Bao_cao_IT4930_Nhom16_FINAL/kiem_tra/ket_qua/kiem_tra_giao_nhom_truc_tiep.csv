@@ -1,0 +1,7 @@
+﻿split,fit_n,validation_n,id_overlap,group_overlap
+train_test,38879,9728,0,0
+fold_1,31097,7782,0,0
+fold_2,31103,7776,0,0
+fold_3,31104,7775,0,0
+fold_4,31101,7778,0,0
+fold_5,31111,7768,0,0

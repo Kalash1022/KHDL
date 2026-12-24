@@ -1,0 +1,8 @@
+{
+  "original_v2_files_checked": 80,
+  "changed": [],
+  "all_original_v2_hashes_match": true,
+  "git_status_unchanged": true,
+  "source_artifacts_match_v2_provenance": true,
+  "note": "Data, split and code hashes also validated against stored manifests/results during analysis; inventory records current SHA256."
+}

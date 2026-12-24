@@ -1,0 +1,5 @@
+﻿variant,n,n_leverage_near_one,n_leverage_at_least_one,max_leverage,min_one_minus_h,all_params_finite,all_cov_finite,age_ci_low_pct,age_ci_high_pct,design_columns,rank,hc3_warning
+linear,31604,4,2,1.000000000000001,-1.1102230246251565e-15,True,True,-7.650545545211888,-7.3138546224851515,60,60,near-unit leverage: HC3 may be numerically unstable
+quadratic,31604,4,2,1.000000000000001,-1.1102230246251565e-15,True,True,-8.934350678844211,-6.210850053460483,61,61,near-unit leverage: HC3 may be numerically unstable
+remove_near_unit_leverage,31600,0,0,0.25144345171138277,0.7485565482886172,True,True,-7.650545545212216,-7.313854622485476,56,56,
+add_model_group,31604,4,0,0.9999999999999999,1.1102230246251565e-16,True,True,-8.86831149214522,-8.492120597564297,149,149,near-unit leverage: HC3 may be numerically unstable

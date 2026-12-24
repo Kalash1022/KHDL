@@ -1,0 +1,5 @@
+﻿observation_id,source,brand,model,year,car_age,price,mileage_for_analysis,url,leverage
+8d7aff257eaaca01b5be9e41bd018453620c27ee0e2f0f7b00167e44a7defd8e,bonbanh,VinFast,VF3,2025,1,240000000,370000.0,https://bonbanh.com/xe-vinfast-vf3--2025-7111097,0.9999999999999778
+729f39d13a433d2f1f97023b0f12472e3002f6c5788b53a1444e38d58b27c29b,oto,Hyundai,Accent,2025,1,460000000,28000.0,https://oto.com.vn/mua-ban-xe-hyundai-accent-tay-ninh/huyndai-15-at-ban-dac-biet-2025-xe-chinh-chu-aidxc23443039,0.9999999999999746
+d1cbec5d9790462e8ce5de98098844a759d688525b0deb07e8713df3613291ac,oto,Mitsubishi,Triton,2023,3,490000000,70000.0,https://oto.com.vn/mua-ban-xe-mitsubishi-triton-ha-noi/gia-dinh-chinh-chu-can-ban-doi-2023-aidxc23444381,1.0000000000000004
+79023eefc5018c9382a356cf8f3c2cad6af3cafe92de5307facd94fe9830a124,oto,Ford,Focus,2016,10,275000000,100000.0,https://oto.com.vn/mua-ban-xe-ford-focus-ha-noi/2016-titanium-10-van-km-den-aidxc23447428,1.000000000000001

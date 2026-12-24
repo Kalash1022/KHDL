@@ -1,0 +1,482 @@
+[
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\BAO_CAO_KHDL_RASOAT_V2.aux",
+    "bytes": 9772,
+    "sha256": "dc4ffcf84d01fdcacb4c4608e4afc7c1f05f07d2a1b9cc1073c711bb8cde324f",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\BAO_CAO_KHDL_RASOAT_V2.log",
+    "bytes": 28455,
+    "sha256": "d7e621481bc20b2151a964185b45b629f28d91aba0d6453bb01fefb6399544b7",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\BAO_CAO_KHDL_RASOAT_V2.out",
+    "bytes": 4841,
+    "sha256": "82fee34e002e3e2409477ddfcb3809578eacf5286e3f4e0c52af41f13a26547c",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\BAO_CAO_KHDL_RASOAT_V2.pdf",
+    "bytes": 436803,
+    "sha256": "3aca73356bdbc109b448a0d21563da9ead385d928593b70c2f15a30d449fc9b4",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\BAO_CAO_KHDL_RASOAT_V2.tex",
+    "bytes": 32192,
+    "sha256": "dce214174079e340f62561edf8cd5d8a7fe203922bd85e3ec4ea1180f7f1c2dd",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\BAO_CAO_KHDL_RASOAT_V2.toc",
+    "bytes": 2160,
+    "sha256": "9ff44edfc3f37ce9bc17c6d3fb1673086ff97b56acfb51958611f61ed24a6264",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\DOI_CHIEU_VA_PHAN_BIEN.md",
+    "bytes": 7076,
+    "sha256": "52faccc4c71b9777a79f5bbc421368b609d407b38c39d7599855f36ef005bbcc",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\HUONG_DAN_TAI_LAP.md",
+    "bytes": 3933,
+    "sha256": "ded0eb73efb1a2b68b1c201c2008ef143b931167769aed2878294dc71ebb5352",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\kiem_tra_ban_giao.py",
+    "bytes": 3084,
+    "sha256": "64a26431f99438d0d65db04b6fc7ca543a352a9e31df818337622b384fc17a5c",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\kiem_tra_noi_dung.txt",
+    "bytes": 43427,
+    "sha256": "13b623ba16a34a98a76305620cf926ed5e513a8d5c1eb7dadccdbccd2a13c222",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\nhat_ky.txt",
+    "bytes": 524,
+    "sha256": "d1fb594ed03ac7b56ccd95b4dc19f0eb84a9c9a70aca650e2d6024e10f8ad995",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\phan_tich_v2.py",
+    "bytes": 21593,
+    "sha256": "cf1d67611a2969fd2d3c5cfe561b17b6304ffbe7b31f375aa907491c7581487b",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\assets\\hust_logo.png",
+    "bytes": 19399,
+    "sha256": "e34cc79011c2b2a3091aaaedc6525daef57ba7a94144f8474c6afd999ed23fae",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-01.png",
+    "bytes": 63810,
+    "sha256": "633a7ffc6b16274359d5af8e1c939bca57a266dfc9739cf977559b9456a94bf7",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-02.png",
+    "bytes": 116425,
+    "sha256": "bd808c10718078d89889d5f7149f642f521755c44de6e14f92f6cf79e5df6057",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-03.png",
+    "bytes": 95498,
+    "sha256": "37cabdbb0ecf53a3d68924f09624b60f7c69b1458cd2fb2fab1976828054461c",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-04.png",
+    "bytes": 197399,
+    "sha256": "ab6db9941647128453e00a2f419b71b3314481f6cfa2bd458463fe09a275283b",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-05.png",
+    "bytes": 180606,
+    "sha256": "84070c41ebd4ab2dccf2096db215c16216353e0665fd4ebe9dc8199d26b02838",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-06.png",
+    "bytes": 122973,
+    "sha256": "97654c4df0da9439f9a1ef60501ed7f8ede238d64c1b5bcc579a3fb8620e229e",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-07.png",
+    "bytes": 222620,
+    "sha256": "ec302249dd3392b1cfb6ed815ff8d9216ab9ff69582935d5b8a04dba3336759a",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-08.png",
+    "bytes": 196265,
+    "sha256": "d4bfb9b051d161f59dde531e121d328d277fa3ed4f7309b4457f7e5f3c8ffcd5",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-09.png",
+    "bytes": 156520,
+    "sha256": "d6bec75e7639a54b1c59e04b855ab32f28fa0f8b70b11ee2b05e97bacc0dc3e4",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-10.png",
+    "bytes": 187052,
+    "sha256": "66216a143a3c4bc20e1e0e879a082b94435bb3d8bf5fcf3f223b29ff8fe4e865",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-11.png",
+    "bytes": 98277,
+    "sha256": "e981c6ae58be6595bdf1e0a5d2adbad0bc18ca723199781c532d0601671933df",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-12.png",
+    "bytes": 188555,
+    "sha256": "3a33c86b7238b4fc452bfd187425f507cb2778d4beca85433445f7e83564a79f",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-13.png",
+    "bytes": 205719,
+    "sha256": "cf1f572c9577e9c0848cadd97c6e222b98c0e1d527e91cf9b703672e1d2d9328",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-14.png",
+    "bytes": 123427,
+    "sha256": "db83d2c13dbc9afb93911cac365445ccd092e9669242450c47880515d0cdddd0",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\dashboard_20261223.png",
+    "bytes": 109350,
+    "sha256": "c13085aa78c54399d7d89b168766640667d63afe8f557a7ae7d36855f1a25c66",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\gia_theo_dong.pdf",
+    "bytes": 25446,
+    "sha256": "a54063183d077a4f78477220d1da9446d706ca219e419edc758f381a01016b78",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\gia_theo_dong.png",
+    "bytes": 145208,
+    "sha256": "3da44884e8d986c5f1028102b1b95a4b420b37d51dbb4a7dbb421253d231e923",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_cuoi-09.png",
+    "bytes": 193012,
+    "sha256": "781c1677b513458beecc58cfd28b5388cb4315a773191dfb53674ce2ecb2a84a",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_cuoi-10.png",
+    "bytes": 216141,
+    "sha256": "b1c9552564820c5b67cadfc1a88544ce68344b7a4a5693e01fdef03fb1377ded",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_cuoi-11.png",
+    "bytes": 111718,
+    "sha256": "2f4592aeb42714dd508c1d6885212326b06027c81a3591e7fabdd2330129efa8",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_cuoi-12.png",
+    "bytes": 214915,
+    "sha256": "ba11ecc035b14539a2430d92e70ef1a16c617d5dd012772522327440343fbf11",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_cuoi-13.png",
+    "bytes": 235866,
+    "sha256": "68e09d9ac4dcaadacd6b941f1059717c322338f6a9cbab6a215c7060bd2bdcc8",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_cuoi-14.png",
+    "bytes": 142387,
+    "sha256": "aae02a2d66383c7f35af7c445c401fd26b01d642ebecda341f7933144640e7ef",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-01.png",
+    "bytes": 81742,
+    "sha256": "1d4407cd425e85405972620de57d125e8e06222b013a8d9be67e6870018a3796",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-02.png",
+    "bytes": 150042,
+    "sha256": "5290152cae7deb4deb509b079c69ca01e35b7d047a14dd98ec84ec341c040fca",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-03.png",
+    "bytes": 122759,
+    "sha256": "e7fbbc2190cb5f2c790e878bd4670bc77ea120db86fc9f037e983bce5a82e155",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-04.png",
+    "bytes": 253696,
+    "sha256": "be1f6ee64e4c613cf6f9e997589e9fd2fab77bf676059c8fe6452cd92b8e61c5",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-05.png",
+    "bytes": 228088,
+    "sha256": "ca85fec84718eec40832335131c755fd07b415e268018a7e527027bf9ebcaba2",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-06.png",
+    "bytes": 147276,
+    "sha256": "26aabf85aa7b7c6a056081443eec569ad630b03f9dc27b33e4af3cd9cad30323",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-07.png",
+    "bytes": 283676,
+    "sha256": "281d232d3ae4640bd0c4364281d0c210d3b7c0285091eda2ef8d8aac739564a2",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-08.png",
+    "bytes": 250112,
+    "sha256": "41c9ed80324c6aeeef2bb347aa85bc91ac71b0e39064d00f101ca02adc02d019",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-09.png",
+    "bytes": 195494,
+    "sha256": "c407622a1f8f32ec2f62aa968d4181ec9b94f02c50eefaf9082ca34a13d2a063",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-10.png",
+    "bytes": 242562,
+    "sha256": "789c3305ef044a073dae15b571cfbc5f7e94de688d9293fd6e901dfc1970a2b5",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-11.png",
+    "bytes": 145863,
+    "sha256": "4bb59f8c3fd74062c903f1660f37636d9312921c7cdfd663071b2f19a10032fb",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-12.png",
+    "bytes": 190799,
+    "sha256": "eec7d42ae0c402ac3c4d1ecbd38f396b17953129fae87fd381b51c0a925aa5d6",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-13.png",
+    "bytes": 263340,
+    "sha256": "defa35e443026c60052b01c8135bd5964065b4700f63ef4b691b28ffaf50c8ef",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-14.png",
+    "bytes": 105573,
+    "sha256": "82b388df32a6fd4cb8d6a03eba16bfa627c5ed6ccbc27d96213bc12b96c4ce04",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\km_theo_nguon.pdf",
+    "bytes": 20384,
+    "sha256": "2dcdef4251bc19eedc7168f8fd9a0e734d3f3b1c9be1c3234d8c9b4f6fc97be9",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\km_theo_nguon.png",
+    "bytes": 60834,
+    "sha256": "987f2766be20ce107b47443c5704e4f77ae459314f4415c3d4cb3b4dfd8d5fe8",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\mae_phan_khuc.pdf",
+    "bytes": 19491,
+    "sha256": "027d46e883bcc26caf46dbbebfdd267c4c84d8d32f988feab2e30f0cc2df4928",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\mae_phan_khuc.png",
+    "bytes": 32617,
+    "sha256": "44ae160a9ae80d9f05c625d270deeaf2d8e2f376a6b9f83be537674d78b5ba02",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\pdp_hgb_48607.pdf",
+    "bytes": 26148,
+    "sha256": "94e53fdc298e12e4b998b0cb20120002a878688d6c5e0a75a0ea047e4b6974c1",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\phan_bo_gia_log.pdf",
+    "bytes": 22862,
+    "sha256": "77a745bbaa2c781eb714e49f0672c51e6e87d16ab99ff8214bb88150c1291eaa",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\phan_bo_gia_log.png",
+    "bytes": 51837,
+    "sha256": "b9ac9799eedcb1307226c6963c45b25a61d782b8ce3befaec84fb414cd19de03",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\phan_bo_tich_luy_ape.pdf",
+    "bytes": 30751,
+    "sha256": "9916e4332668c89ae3deec668f4d9301607c341682dc28bb0d07c555d19e0a8a",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\phan_bo_tich_luy_ape.png",
+    "bytes": 61044,
+    "sha256": "d001315ee98978aa3ccc24105fb37f5b007023caca34f9a5fdc2b6e0d1e1c8ac",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\sai_so_test.pdf",
+    "bytes": 21476,
+    "sha256": "983775788c83f1f0679c8be95fa1da0723c51959874c260a12451f434da83952",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\sai_so_test.png",
+    "bytes": 62360,
+    "sha256": "37510abdcb49155fc20625b84246806271c8e49fa116a509d1e42acfcf411ca5",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\cv_5fold_chi_tiet.csv",
+    "bytes": 2722,
+    "sha256": "9a975180dcce183d70cfe1600f8e802b753457d6aa0a78eaf261a65a5715ca85",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\cv_chenh_lech_mae_tung_fold.csv",
+    "bytes": 1260,
+    "sha256": "618e1076cf06a1a17bd115a359d261132064a522e6a9af897a44aef233fcbdc8",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\cv_trung_binh_do_lech_chuan.csv",
+    "bytes": 1122,
+    "sha256": "50482a524066a440106fbcca546f09232ba2874c27ba665c9ece4840027cfc8a",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\gia_theo_dong_train.csv",
+    "bytes": 1640,
+    "sha256": "cdeb3202dbe972a672a68c40046b45b52c42b33c4094321c6bf7eabf4f46a448",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\kiem_tra_dau_vao.json",
+    "bytes": 1001,
+    "sha256": "5c2cfa9ab73619b85007a98cde4b485003e39df85bc7316645f00ff315476f8c",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\kiem_tra_fold.csv",
+    "bytes": 825,
+    "sha256": "e86a4d60964cbcf54e78eca1bcfca9127a54228e2ee4048c6d705533310c9068",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\ols_do_doc_tuoi.csv",
+    "bytes": 136,
+    "sha256": "58e7f9db82249aaf2bd89d5cdcb6f97ea826e5547d537f98878843d2bb3cdaa3",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\ols_leverage_cao.csv",
+    "bytes": 966,
+    "sha256": "d68f05db6e905d2fdd14ff84ec7f13acd57f8dae0e861b36d6cb3e15ef2b33ab",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\ols_mau_duoc_giu.csv",
+    "bytes": 145,
+    "sha256": "60746531bbc22214f1be3922036ac1f98216456bfd5df08f41d6466659849b2c",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\ols_sensitivity.csv",
+    "bytes": 896,
+    "sha256": "608183c259179b847f37d9ad75f41cce6d9a5ced4ce5b7b774b82a990cac719f",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\ols_summary.json",
+    "bytes": 487,
+    "sha256": "f617040db9ce0cb331ca97caff4d9c48981e79a454c279694203ce792f5cf904",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\phien_ban_va_nguon.json",
+    "bytes": 1649,
+    "sha256": "566c9fb3053913079c1ef86609edbcc9393ddb415702848c2955edacb4038b4c",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\test_30_sai_so_lon.csv",
+    "bytes": 8299,
+    "sha256": "b9d8dbac877a52ebc32e640eb133553f7b0a061f6ecafccff6289840c508f548",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\test_baseline_fallback.csv",
+    "bytes": 425,
+    "sha256": "ea3827c540772eec435de208db990e41694f85dec82cc27fb09dc148f6d35ba6",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\test_phan_phoi_sai_so.csv",
+    "bytes": 1171,
+    "sha256": "0a154e4d44835cdfa9651c66e81721816e714fb88a4657b90db97ef90e63bd66",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\test_sai_so_phan_nhom.csv",
+    "bytes": 5295,
+    "sha256": "8f59af96309adba175684363b5193b745cbe19822a6ac5fdf9d9a9e65510dfeb",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\test_summary.json",
+    "bytes": 300,
+    "sha256": "f0159d8cbceef7e8d7f3062d56c051406183bff4b29cdd82b8a17f9ee1f041ac",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\thieu_km_nguon_tuoi.csv",
+    "bytes": 448,
+    "sha256": "bf8e0e1d7c158c3931ce75f3afce768d4b25f68a1bd481775e6cc5aebf64310c",
+    "matches_before": true
+  },
+  {
+    "path": "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\thong_ke_mo_ta.csv",
+    "bytes": 289,
+    "sha256": "18ee26121717145cf1a0244f7f617b42313438826187cff48b09fdabae205567",
+    "matches_before": true
+  }
+]

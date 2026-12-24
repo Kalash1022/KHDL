@@ -1,0 +1,70 @@
+## feat/eda-quality-efficient-data...origin/feat/eda-quality-efficient-data
+ M README.md
+ M car_data/dashboard.py
+ M car_data/main.py
+ M dashboard/dist/app.js
+ M dashboard/dist/index.html
+ M dashboard/dist/styles.css
+ M dashboard/package.json
+ M requirements.txt
+ M tests/test_dashboard_jobs.py
+?? Bao_cao_cuoi_ky_Nhom16/
+?? Bao_cao_phan_tich_v2_20261224/
+?? DANH_GIA_KE_HOACH_KHDL.md
+?? car_data/alternative_models.py
+?? car_data/duplicate_mileage_audit.py
+?? car_data/duplicate_scan.py
+?? car_data/duplicate_sensitivity.py
+?? car_data/mileage_rq1_price_sensitivity.py
+?? car_data/mileage_rq1_sensitivity.py
+?? car_data/mileage_rq2_experiment.py
+?? car_data/model_review.py
+?? car_data/modeling.py
+?? car_data/price_policy.py
+?? car_data/rq1_extended.py
+?? car_data/rq2_review.py
+?? car_data/target_price_manual_review.py
+?? dashboard/dist/model-ui.js
+?? dashboard/tests/model-ui-qa.mjs
+?? dashboard/tests/model-ui.test.mjs
+?? data/analysis/used-cars-v1-cefc90b244c173b6/alternative_models/
+?? data/analysis/used-cars-v1-cefc90b244c173b6/duplicate_group_sensitivity/
+?? data/analysis/used-cars-v1-cefc90b244c173b6/mileage_median_models/
+?? data/analysis/used-cars-v1-cefc90b244c173b6/mileage_plan_experiments/
+?? data/analysis/used-cars-v1-cefc90b244c173b6/mileage_rq2_experiments/
+?? data/analysis/used-cars-v1-cefc90b244c173b6/modeling/
+?? data/analysis/used-cars-v1-cefc90b244c173b6/price_policy_preview/
+?? data/analysis/used-cars-v1-cefc90b244c173b6/price_policy_versions/
+?? data/analysis/used-cars-v1-cefc90b244c173b6/price_review_scan/
+?? data/analysis/used-cars-v1-cefc90b244c173b6/rq1_extended/
+?? data/analysis/used-cars-v1-cefc90b244c173b6/rq2_extended/
+?? notebooks/02_Price_Analysis_Modeling.ipynb
+?? reports/BAO_CAO_CHIA_SE_THU_NGHIEM_KILOMET.md
+?? reports/BAO_CAO_PHAN_TICH_MO_HINH.md
+?? reports/BAO_CAO_RQ1.md
+?? reports/BAO_CAO_RQ2.md
+?? reports/BAO_CAO_SO_SANH_TACH_TRUNG.md
+?? reports/BAO_CAO_THU_NGHIEM_KM_RQ2.md
+?? reports/BAO_CAO_THU_NGHIEM_RQ1_KILOMET.md
+?? reports/BAO_CAO_TONG_HOP_THU_NGHIEM_KILOMET.md
+?? reports/HUONG_DAN_QUY_TAC_GIA.md
+?? reports/RA_SOAT_MAU_TIN_NGHI_TRUNG.md
+?? reports/RA_SOAT_TOAN_BO_TIN_NGHI_TRUNG.md
+?? reports/THONG_KE_RA_SOAT_GIA_TOAN_BO.md
+?? reports/XAC_MINH_34_TIN_GIA_THUE_TRA_TRUOC.md
+?? reports/XAC_MINH_72_CAP_TRAIN_TEST.md
+?? reports/compile_price_manual_reviews.py
+?? reports/scan_price_candidates.py
+?? tests/test_alternative_models.py
+?? tests/test_dashboard_supplemental.py
+?? tests/test_duplicate_mileage_audit.py
+?? tests/test_duplicate_scan.py
+?? tests/test_duplicate_sensitivity.py
+?? tests/test_mileage_rq1_price_sensitivity.py
+?? tests/test_mileage_rq1_sensitivity.py
+?? tests/test_mileage_rq2_experiment.py
+?? tests/test_modeling.py
+?? tests/test_price_policy.py
+?? tests/test_rq1_extended.py
+?? tests/test_rq2_review.py
+?? tests/test_target_price_manual_review.py

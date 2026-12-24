@@ -1,0 +1,402 @@
+﻿[
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\BAO_CAO_KHDL_RASOAT_V2.aux",
+        "Bytes":  9772,
+        "SHA256":  "DC4FFCF84D01FDCACB4C4608E4AFC7C1F05F07D2A1B9CC1073C711BB8CDE324F"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\BAO_CAO_KHDL_RASOAT_V2.log",
+        "Bytes":  28455,
+        "SHA256":  "D7E621481BC20B2151A964185B45B629F28D91ABA0D6453BB01FEFB6399544B7"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\BAO_CAO_KHDL_RASOAT_V2.out",
+        "Bytes":  4841,
+        "SHA256":  "82FEE34E002E3E2409477DDFCB3809578EACF5286E3F4E0C52AF41F13A26547C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\BAO_CAO_KHDL_RASOAT_V2.pdf",
+        "Bytes":  436803,
+        "SHA256":  "3ACA73356BDBC109B448A0D21563DA9EAD385D928593B70C2F15A30D449FC9B4"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\BAO_CAO_KHDL_RASOAT_V2.tex",
+        "Bytes":  32192,
+        "SHA256":  "DCE214174079E340F62561EDF8CD5D8A7FE203922BD85E3EC4EA1180F7F1C2DD"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\BAO_CAO_KHDL_RASOAT_V2.toc",
+        "Bytes":  2160,
+        "SHA256":  "9FF44EDFC3F37CE9BC17C6D3FB1673086FF97B56ACFB51958611F61ED24A6264"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\DOI_CHIEU_VA_PHAN_BIEN.md",
+        "Bytes":  7076,
+        "SHA256":  "52FACCC4C71B9777A79F5BBC421368B609D407B38C39D7599855F36EF005BBCC"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\HUONG_DAN_TAI_LAP.md",
+        "Bytes":  3933,
+        "SHA256":  "DED0EB73EFB1A2B68B1C201C2008EF143B931167769AED2878294DC71EBB5352"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\kiem_tra_ban_giao.py",
+        "Bytes":  3084,
+        "SHA256":  "64A26431F99438D0D65DB04B6FC7CA543A352A9E31DF818337622B384FC17A5C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\kiem_tra_noi_dung.txt",
+        "Bytes":  43427,
+        "SHA256":  "13B623BA16A34A98A76305620CF926ED5E513A8D5C1EB7DADCCDBCCD2A13C222"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\nhat_ky.txt",
+        "Bytes":  524,
+        "SHA256":  "D1FB594ED03AC7B56CCD95B4DC19F0EB84A9C9A70ACA650E2D6024E10F8AD995"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\phan_tich_v2.py",
+        "Bytes":  21593,
+        "SHA256":  "CF1D67611A2969FD2D3C5CFE561B17B6304FFBE7B31F375AA907491C7581487B"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\assets\\hust_logo.png",
+        "Bytes":  19399,
+        "SHA256":  "E34CC79011C2B2A3091AAAEDC6525DAEF57BA7A94144F8474C6AFD999ED23FAE"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-01.png",
+        "Bytes":  63810,
+        "SHA256":  "633A7FFC6B16274359D5AF8E1C939BCA57A266DFC9739CF977559B9456A94BF7"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-02.png",
+        "Bytes":  116425,
+        "SHA256":  "BD808C10718078D89889D5F7149F642F521755C44DE6E14F92F6CF79E5DF6057"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-03.png",
+        "Bytes":  95498,
+        "SHA256":  "37CABDBB0ECF53A3D68924F09624B60F7C69B1458CD2FB2FAB1976828054461C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-04.png",
+        "Bytes":  197399,
+        "SHA256":  "AB6DB9941647128453E00A2F419B71B3314481F6CFA2BD458463FE09A275283B"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-05.png",
+        "Bytes":  180606,
+        "SHA256":  "84070C41EBD4AB2DCCF2096DB215C16216353E0665FD4EBE9DC8199D26B02838"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-06.png",
+        "Bytes":  122973,
+        "SHA256":  "97654C4DF0DA9439F9A1EF60501ED7F8EDE238D64C1B5BCC579A3FB8620E229E"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-07.png",
+        "Bytes":  222620,
+        "SHA256":  "EC302249DD3392B1CFB6ED815FF8D9216AB9FF69582935D5B8A04DBA3336759A"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-08.png",
+        "Bytes":  196265,
+        "SHA256":  "D4BFB9B051D161F59DDE531E121D328D277FA3ED4F7309B4457F7E5F3C8FFCD5"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-09.png",
+        "Bytes":  156520,
+        "SHA256":  "D6BEC75E7639A54B1C59E04B855AB32F28FA0F8B70B11EE2B05E97BACC0DC3E4"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-10.png",
+        "Bytes":  187052,
+        "SHA256":  "66216A143A3C4BC20E1E0E879A082B94435BB3D8BF5FCF3F223B29FF8FE4E865"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-11.png",
+        "Bytes":  98277,
+        "SHA256":  "E981C6AE58BE6595BDF1E0A5D2ADBAD0BC18CA723199781C532D0601671933DF"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-12.png",
+        "Bytes":  188555,
+        "SHA256":  "3A33C86B7238B4FC452BFD187425F507CB2778D4BECA85433445F7E83564A79F"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-13.png",
+        "Bytes":  205719,
+        "SHA256":  "CF1F572C9577E9C0848CADD97C6E222B98C0E1D527E91CF9B703672E1D2D9328"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\cuoi_cung-14.png",
+        "Bytes":  123427,
+        "SHA256":  "DB83D2C13DBC9AFB93911CAC365445CCD092E9669242450C47880515D0CDDDD0"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\dashboard_20261223.png",
+        "Bytes":  109350,
+        "SHA256":  "C13085AA78C54399D7D89B168766640667D63AFE8F557A7AE7D36855F1A25C66"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\gia_theo_dong.pdf",
+        "Bytes":  25446,
+        "SHA256":  "A54063183D077A4F78477220D1DA9446D706CA219E419EDC758F381A01016B78"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\gia_theo_dong.png",
+        "Bytes":  145208,
+        "SHA256":  "3DA44884E8D986C5F1028102B1B95A4B420B37D51DBB4A7DBB421253D231E923"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_cuoi-09.png",
+        "Bytes":  193012,
+        "SHA256":  "781C1677B513458BEECC58CFD28B5388CB4315A773191DFB53674CE2ECB2A84A"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_cuoi-10.png",
+        "Bytes":  216141,
+        "SHA256":  "B1C9552564820C5B67CADFC1A88544CE68344B7A4A5693E01FDEF03FB1377DED"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_cuoi-11.png",
+        "Bytes":  111718,
+        "SHA256":  "2F4592AEB42714DD508C1D6885212326B06027C81A3591E7FABDD2330129EFA8"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_cuoi-12.png",
+        "Bytes":  214915,
+        "SHA256":  "BA11ECC035B14539A2430D92E70EF1A16C617D5DD012772522327440343FBF11"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_cuoi-13.png",
+        "Bytes":  235866,
+        "SHA256":  "68E09D9AC4DCAADACD6B941F1059717C322338F6A9CBAB6A215C7060BD2BDCC8"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_cuoi-14.png",
+        "Bytes":  142387,
+        "SHA256":  "AAE02A2D66383C7F35AF7C445C401FD26B01D642EBECDA341F7933144640E7EF"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-01.png",
+        "Bytes":  81742,
+        "SHA256":  "1D4407CD425E85405972620DE57D125E8E06222B013A8D9BE67E6870018A3796"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-02.png",
+        "Bytes":  150042,
+        "SHA256":  "5290152CAE7DEB4DEB509B079C69CA01E35B7D047A14DD98EC84EC341C040FCA"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-03.png",
+        "Bytes":  122759,
+        "SHA256":  "E7FBBC2190CB5F2C790E878BD4670BC77EA120DB86FC9F037E983BCE5A82E155"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-04.png",
+        "Bytes":  253696,
+        "SHA256":  "BE1F6EE64E4C613CF6F9E997589E9FD2FAB77BF676059C8FE6452CD92B8E61C5"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-05.png",
+        "Bytes":  228088,
+        "SHA256":  "CA85FEC84718EEC40832335131C755FD07B415E268018A7E527027BF9EBCABA2"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-06.png",
+        "Bytes":  147276,
+        "SHA256":  "26AABF85AA7B7C6A056081443EEC569AD630B03F9DC27B33E4AF3CD9CAD30323"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-07.png",
+        "Bytes":  283676,
+        "SHA256":  "281D232D3AE4640BD0C4364281D0C210D3B7C0285091EDA2EF8D8AAC739564A2"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-08.png",
+        "Bytes":  250112,
+        "SHA256":  "41C9ED80324C6AEEEF2BB347AA85BC91AC71B0E39064D00F101CA02ADC02D019"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-09.png",
+        "Bytes":  195494,
+        "SHA256":  "C407622A1F8F32EC2F62AA968D4181EC9B94F02C50EEFAF9082CA34A13D2A063"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-10.png",
+        "Bytes":  242562,
+        "SHA256":  "789C3305EF044A073DAE15B571CFBC5F7E94DE688D9293FD6E901DFC1970A2B5"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-11.png",
+        "Bytes":  145863,
+        "SHA256":  "4BB59F8C3FD74062C903F1660F37636D9312921C7CDFD663071B2F19A10032FB"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-12.png",
+        "Bytes":  190799,
+        "SHA256":  "EEC7D42AE0C402AC3C4D1ECBD38F396B17953129FAE87FD381B51C0A925AA5D6"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-13.png",
+        "Bytes":  263340,
+        "SHA256":  "DEFA35E443026C60052B01C8135BD5964065B4700F63EF4B691B28FFAF50C8EF"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\kiem_tra_trang-14.png",
+        "Bytes":  105573,
+        "SHA256":  "82B388DF32A6FD4CB8D6A03EBA16BFA627C5ED6CCBC27D96213BC12B96C4CE04"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\km_theo_nguon.pdf",
+        "Bytes":  20384,
+        "SHA256":  "2DCDEF4251BC19EEDC7168F8FD9A0E734D3F3B1C9BE1C3234D8C9B4F6FC97BE9"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\km_theo_nguon.png",
+        "Bytes":  60834,
+        "SHA256":  "987F2766BE20CE107B47443C5704E4F77AE459314F4415C3D4CB3B4DFD8D5FE8"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\mae_phan_khuc.pdf",
+        "Bytes":  19491,
+        "SHA256":  "027D46E883BCC26CAF46DBBEBFDD267C4C84D8D32F988FEAB2E30F0CC2DF4928"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\mae_phan_khuc.png",
+        "Bytes":  32617,
+        "SHA256":  "44AE160A9AE80D9F05C625D270DEEAF2D8E2F376A6B9F83BE537674D78B5BA02"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\pdp_hgb_48607.pdf",
+        "Bytes":  26148,
+        "SHA256":  "94E53FDC298E12E4B998B0CB20120002A878688D6C5E0A75A0EA047E4B6974C1"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\phan_bo_gia_log.pdf",
+        "Bytes":  22862,
+        "SHA256":  "77A745BBAA2C781EB714E49F0672C51E6E87D16AB99FF8214BB88150C1291EAA"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\phan_bo_gia_log.png",
+        "Bytes":  51837,
+        "SHA256":  "B9AC9799EEDCB1307226C6963C45B25A61D782B8CE3BEFAEC84FB414CD19DE03"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\phan_bo_tich_luy_ape.pdf",
+        "Bytes":  30751,
+        "SHA256":  "9916E4332668C89AE3DEEC668F4D9301607C341682DC28BB0D07C555D19E0A8A"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\phan_bo_tich_luy_ape.png",
+        "Bytes":  61044,
+        "SHA256":  "D001315EE98978AA3CCC24105FB37F5B007023CACA34F9A5FDC2B6E0D1E1C8AC"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\sai_so_test.pdf",
+        "Bytes":  21476,
+        "SHA256":  "983775788C83F1F0679C8BE95FA1DA0723C51959874C260A12451F434DA83952"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\hinh\\sai_so_test.png",
+        "Bytes":  62360,
+        "SHA256":  "37510ABDCB49155FC20625B84246806271C8E49FA116A509D1E42ACFCF411CA5"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\cv_5fold_chi_tiet.csv",
+        "Bytes":  2722,
+        "SHA256":  "9A975180DCCE183D70CFE1600F8E802B753457D6AA0A78EAF261A65A5715CA85"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\cv_chenh_lech_mae_tung_fold.csv",
+        "Bytes":  1260,
+        "SHA256":  "618E1076CF06A1A17BD115A359D261132064A522E6A9AF897A44AEF233FCBDC8"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\cv_trung_binh_do_lech_chuan.csv",
+        "Bytes":  1122,
+        "SHA256":  "50482A524066A440106FBCCA546F09232BA2874C27BA665C9ECE4840027CFC8A"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\gia_theo_dong_train.csv",
+        "Bytes":  1640,
+        "SHA256":  "CDEB3202DBE972A672A68C40046B45B52C42B33C4094321C6BF7EABF4F46A448"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\kiem_tra_dau_vao.json",
+        "Bytes":  1001,
+        "SHA256":  "5C2CFA9AB73619B85007A98CDE4B485003E39DF85BC7316645F00FF315476F8C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\kiem_tra_fold.csv",
+        "Bytes":  825,
+        "SHA256":  "E86A4D60964CBCF54E78ECA1BCFCA9127A54228E2EE4048C6D705533310C9068"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\ols_do_doc_tuoi.csv",
+        "Bytes":  136,
+        "SHA256":  "58E7F9DB82249AAF2BD89D5CDCB6F97EA826E5547D537F98878843D2BB3CDAA3"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\ols_leverage_cao.csv",
+        "Bytes":  966,
+        "SHA256":  "D68F05DB6E905D2FDD14FF84EC7F13ACD57F8DAE0E861B36D6CB3E15EF2B33AB"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\ols_mau_duoc_giu.csv",
+        "Bytes":  145,
+        "SHA256":  "60746531BBC22214F1BE3922036AC1F98216456BFD5DF08F41D6466659849B2C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\ols_sensitivity.csv",
+        "Bytes":  896,
+        "SHA256":  "608183C259179B847F37D9AD75F41CCE6D9A5CED4CE5B7B774B82A990CAC719F"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\ols_summary.json",
+        "Bytes":  487,
+        "SHA256":  "F617040DB9CE0CB331CA97CAFF4D9C48981E79A454C279694203CE792F5CF904"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\phien_ban_va_nguon.json",
+        "Bytes":  1649,
+        "SHA256":  "566C9FB3053913079C1EF86609EDBCC9393DDB415702848C2955EDACB4038B4C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\test_30_sai_so_lon.csv",
+        "Bytes":  8299,
+        "SHA256":  "B9D8DBAC877A52EBC32E640EB133553F7B0A061F6ECAFCCFF6289840C508F548"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\test_baseline_fallback.csv",
+        "Bytes":  425,
+        "SHA256":  "EA3827C540772EEC435DE208DB990E41694F85DEC82CC27FB09DC148F6D35BA6"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\test_phan_phoi_sai_so.csv",
+        "Bytes":  1171,
+        "SHA256":  "0A154E4D44835CDFA9651C66E81721816E714FB88A4657B90DB97EF90E63BD66"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\test_sai_so_phan_nhom.csv",
+        "Bytes":  5295,
+        "SHA256":  "8F59AF96309ADBA175684363B5193B745CBE19822A6AC5FDF9D9A9E65510DFEB"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\test_summary.json",
+        "Bytes":  300,
+        "SHA256":  "F0159D8CBCEEF7E8D7F3062D56C051406183BFF4B29CDD82B8A17F9EE1F041AC"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\thieu_km_nguon_tuoi.csv",
+        "Bytes":  448,
+        "SHA256":  "BF8E0E1D7C158C3931CE75F3AFCE768D4B25F68A1BD481775E6CC5AEBF64310C"
+    },
+    {
+        "Path":  "D:\\DATA\\Bao_cao_phan_tich_v2_20261224\\ket_qua\\thong_ke_mo_ta.csv",
+        "Bytes":  289,
+        "SHA256":  "18EE26121717145CF1A0244F7F617B42313438826187CFF48B09FDABAE205567"
+    }
+]
