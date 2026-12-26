@@ -127,7 +127,7 @@ c.save(1)
 # 2. Bài toán và dữ liệu
 c=Canvas();c.header('1. Bài toán và dữ liệu',2)
 c.text(110,165,1650,60,'Phân tích và ước tính giá rao ô tô cũ',46,DARK,True)
-box(c,110,270,770,230,'RQ1 · Phân tích','Tuổi và quãng đường liên hệ với giá rao như thế nào?')
+box(c,110,270,770,230,'RQ1 · Phân tích','Tuổi liên hệ với giá rao như thế nào?')
 box(c,975,270,835,230,'RQ2 · Dự đoán','Mô hình dự đoán tốt đến đâu so với baseline?')
 c.rect(110,570,1700,190,PALE)
 c.text(150,590,600,90,'48.607 tin',64,RED,True)
