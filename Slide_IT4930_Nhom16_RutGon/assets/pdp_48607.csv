@@ -1,0 +1,51 @@
+feature,value,model,population_n,mean_price_vnd
+car_age,1,Trung vị + cờ thiếu,38879,962959908.6015784
+car_age,1,Giữ NaN,38879,959271556.494888
+car_age,2,Trung vị + cờ thiếu,38879,982842529.6272798
+car_age,2,Giữ NaN,38879,971443001.9922926
+car_age,3,Trung vị + cờ thiếu,38879,968532646.6652207
+car_age,3,Giữ NaN,38879,955188933.5409285
+car_age,4,Trung vị + cờ thiếu,38879,917721916.1680114
+car_age,4,Giữ NaN,38879,919695280.8499562
+car_age,5,Trung vị + cờ thiếu,38879,859424916.6328198
+car_age,5,Giữ NaN,38879,860175926.7962395
+car_age,6,Trung vị + cờ thiếu,38879,819620018.1980654
+car_age,6,Giữ NaN,38879,820030725.4651967
+car_age,7,Trung vị + cờ thiếu,38879,741970725.1184402
+car_age,7,Giữ NaN,38879,743801578.9679594
+car_age,8,Trung vị + cờ thiếu,38879,645920631.86613
+car_age,8,Giữ NaN,38879,651245214.2334448
+car_age,9,Trung vị + cờ thiếu,38879,610241787.5674523
+car_age,9,Giữ NaN,38879,610046049.0587425
+car_age,11,Trung vị + cờ thiếu,38879,487233818.2823388
+car_age,11,Giữ NaN,38879,486847647.89926416
+car_age,14,Trung vị + cờ thiếu,38879,316778434.14634776
+car_age,14,Giữ NaN,38879,318051184.68365073
+car_age,18,Trung vị + cờ thiếu,38879,229524040.25644818
+car_age,18,Giữ NaN,38879,229510264.1151493
+mileage_for_analysis,8000,Trung vị + cờ thiếu,32635,809272798.6850156
+mileage_for_analysis,8000,Giữ NaN,32635,819751718.2032256
+mileage_for_analysis,16000,Trung vị + cờ thiếu,32635,814746806.3869138
+mileage_for_analysis,16000,Giữ NaN,32635,817467472.9128836
+mileage_for_analysis,26000,Trung vị + cờ thiếu,32635,801455969.9982811
+mileage_for_analysis,26000,Giữ NaN,32635,799257916.8131214
+mileage_for_analysis,35000,Trung vị + cờ thiếu,32635,796607630.6340001
+mileage_for_analysis,35000,Giữ NaN,32635,795246719.6369032
+mileage_for_analysis,45000,Trung vị + cờ thiếu,32635,775889828.8763635
+mileage_for_analysis,45000,Giữ NaN,32635,774896182.4040765
+mileage_for_analysis,55000,Trung vị + cờ thiếu,32635,760655258.7040722
+mileage_for_analysis,55000,Giữ NaN,32635,758710336.4807388
+mileage_for_analysis,65000,Trung vị + cờ thiếu,32635,727397858.6095917
+mileage_for_analysis,65000,Giữ NaN,32635,740859951.8705755
+mileage_for_analysis,75000,Trung vị + cờ thiếu,32635,727343415.2116241
+mileage_for_analysis,75000,Giữ NaN,32635,716451887.1444966
+mileage_for_analysis,83000,Trung vị + cờ thiếu,32635,712704124.1256212
+mileage_for_analysis,83000,Giữ NaN,32635,705821319.8432306
+mileage_for_analysis,95000,Trung vị + cờ thiếu,32635,712032087.3665684
+mileage_for_analysis,95000,Giữ NaN,32635,705250465.2056696
+mileage_for_analysis,110000,Trung vị + cờ thiếu,32635,692728277.7355324
+mileage_for_analysis,110000,Giữ NaN,32635,692208097.7478591
+mileage_for_analysis,130000,Trung vị + cờ thiếu,32635,681931607.4027507
+mileage_for_analysis,130000,Giữ NaN,32635,684875231.0893943
+mileage_for_analysis,179000,Trung vị + cờ thiếu,32635,658714646.7919649
+mileage_for_analysis,179000,Giữ NaN,32635,656895673.6545367

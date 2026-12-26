@@ -1,0 +1,15 @@
+{
+  "source": "observations.csv",
+  "dataset": "used-cars-v1-cefc90b244c173b6",
+  "price_policy": "price-policy-v1-29aa9dcabe7fe87e",
+  "source_sha256": "5cf03423f45e833544ef163a036fa210cbbd24d77a2e78c81af8cfa189e01ae0",
+  "rows": 48607,
+  "median_vnd": 490000000.0,
+  "bin_width_million_vnd": 50,
+  "range_million_vnd": [
+    0,
+    2000
+  ],
+  "inside_range": 45068,
+  "outside_range": 3539
+}
