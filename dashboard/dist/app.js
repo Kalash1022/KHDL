@@ -5,6 +5,7 @@ import {fetchJson} from './data-loader.js';
 import {reviewFlags,qualityFlagLabel} from './data-utils.js';
 import {mountChartInteractions} from './chart-interactions.js';
 import {ModelUI} from './model-ui.js';
+import {RESEARCH_DATASET,TREND_COLORS,verifyResearchCohort,vehicleOptions,trendSeries,trendChart} from './eda-trend.js';
 import {validatePriceCohort,scopedRows} from './price-cohort.js';
 import {reviewBrands} from './brand-review.js';
 
@@ -19,7 +20,7 @@ const datetime=v=>{if(!v)return 'Chưa xác định';const d=new Date(v);return 
 const labels={overview:'Tổng quan',explore:'Khám phá dữ liệu',eda:'Phân tích EDA',quality:'Chất lượng dữ liệu',model:'Mô hình và kết quả',crawl:'Thu thập dữ liệu'};
 const modelUI=new ModelUI();
 const initialFilters=()=>({brand:'',model:'',location:'',fuel:'',yearFrom:'',yearTo:'',priceMin:'',priceMax:'',q:''});
-const state={page:labels[location.hash.slice(1)]?location.hash.slice(1):'overview',index:null,data:null,filters:initialFilters(),filtersExpanded:!window.matchMedia('(max-width: 600px)').matches,sort:'price',direction:'asc',tablePage:1,pageSize:12,qualityTab:'review',excludedPage:1,excludedReason:'',edaTab:'price',scatterField:'car_age',showMileageEstimates:false,priceCohort:null,boxField:'brand',priceFocus:false,drawer:null,loading:false};
+const state={page:labels[location.hash.slice(1)]?location.hash.slice(1):'overview',index:null,data:null,filters:initialFilters(),filtersExpanded:!window.matchMedia('(max-width: 600px)').matches,sort:'price',direction:'asc',tablePage:1,pageSize:12,qualityTab:'review',excludedPage:1,excludedReason:'',edaTab:'price',scatterField:'car_age',showMileageEstimates:false,priceCohort:null,boxField:'brand',priceFocus:false,drawer:null,loading:false,trendScope:'all',trendSelected:null,trendCandidate:'',trendStatus:'idle',trendIds:null,trendError:'',trendExportScope:''};
 const cache=new Map();let loadSequence=0,toastTimer,inputTimer,lastFocus=null,datasetController=null,disposeCharts=()=>{};
 const crawlerUI=new CrawlerUI({
  onDatasetReady:async(id,index,result)=>{await refreshDatasetIndex();toast(result?.accepted===0?'Đã xử lý xong nhưng chưa có tin hợp lệ. Xem lý do loại trong Chất lượng dữ liệu.':`Dataset đã sẵn sàng: ${id}`);},
@@ -69,12 +70,81 @@ function vehicleTable(rows,{review=false}={}){
 function renderExplore(rows){return heading('ĐỌC VÀ KIỂM TRA BẢN GHI','Khám phá dữ liệu','Lọc, sắp xếp và mở từng tin để xem thông tin chi tiết. Giá được hiển thị theo triệu đồng.')+
  `<section class="panel"><div class="table-toolbar"><div class="search-wrap">${icon('search')}<input class="search-input" id="table-search" type="search" data-search placeholder="Tìm hãng, dòng xe, khu vực hoặc ID tin…" aria-label="Tìm kiếm tin rao" value="${e(state.filters.q)}"></div><div class="inline-actions"><label class="page-size-label" for="page-size">Số dòng</label><select id="page-size" data-page-size>${[12,25,50].map(v=>`<option value="${v}" ${state.pageSize===v?'selected':''}>${v}</option>`).join('')}</select><button class="button button-secondary" type="button" data-action="export-csv">${icon('download')}Tải CSV</button></div></div><div class="table-description">${int(rows.length)} tin phù hợp · Tìm kiếm cũng áp dụng cho thống kê và biểu đồ ở các trang khác.</div>${vehicleTable(rows)}</section><p class="chart-caption">Các dataset đã đóng phiên bản được giữ nguyên. Bộ lọc và tệp tải về không làm thay đổi dữ liệu nguồn.</p>`;}
 function numericTable(rows){const fields=['price','year','car_age','mileage','engine_capacity_l','seats'];return `<div class="table-wrap"><table class="data-table"><thead><tr><th>Trường dữ liệu</th><th class="text-right">Có dữ liệu</th><th class="text-right">Thiếu / trống</th><th class="text-right">Nhỏ nhất</th><th class="text-right">Trung vị</th><th class="text-right">Trung bình</th><th class="text-right">Lớn nhất</th></tr></thead><tbody>${fields.map(f=>{const v=numericValues(rows,f),factor=f==='price'?1e6:1;return `<tr><td>${e(FIELD_LABELS[f])}${f==='price'?' · triệu':f==='engine_capacity_l'?' · lít':''}</td><td class="text-right">${int(v.length)}</td><td class="text-right">${int(rows.length-v.length)}</td><td class="text-right">${v.length?num(Math.min(...v)/factor):'—'}</td><td class="text-right">${v.length?num(median(v)/factor):'—'}</td><td class="text-right">${v.length?num(mean(v)/factor):'—'}</td><td class="text-right">${v.length?num(Math.max(...v)/factor):'—'}</td></tr>`;}).join('')}</tbody></table></div>`;}
+async function ensureTrendCohort(){
+ const data=state.data, sequence=loadSequence;
+ if(!data||data.id!==RESEARCH_DATASET||state.trendStatus==='loading'||state.trendStatus==='ready')return;
+ state.trendStatus='loading';state.trendError='';
+ try{
+  const record=await fetchJson('./data/eda-train-'+encodeURIComponent(data.id)+'.json');
+  const ids=await verifyResearchCohort(record,data);
+  if(state.data!==data||loadSequence!==sequence)return;
+  state.trendIds=ids;state.trendStatus='ready';
+ }catch(error){
+  if(state.data!==data||loadSequence!==sequence)return;
+  state.trendIds=null;state.trendStatus='error';state.trendError=error.message;
+ }
+ if(state.page==='eda'&&state.edaTab==='trend')render();
+}
+function trendLegend(series){
+ return '<div class="trend-legend">'+series.map((item,index)=>
+  '<span><i style="background:'+TREND_COLORS[index%TREND_COLORS.length]+'"></i>'+
+  e(item.brand+' '+item.model)+' <small>('+int(item.total)+' tin có km đủ điều kiện)</small></span>').join('')+'</div>';
+}
+function trendTable(series){
+ if(!series.length)return '';
+ const header=series.map(item=>'<th scope="col">'+e(item.brand+' '+item.model)+'</th>').join('');
+ const rows=series[0].bins.map((bin,index)=>'<tr><th scope="row">'+e(bin.label)+'</th>'+
+  series.map(item=>{const cell=item.bins[index];return '<td>'+ (cell.medianVnd===null?'—':num(cell.medianVnd/1e6)+' triệu')+' <small>(n='+int(cell.count)+')</small></td>';}).join('')+'</tr>').join('');
+ return '<details class="trend-details"><summary>Xem số liệu và số tin từng khoảng</summary><div class="table-wrap"><table class="data-table trend-table"><thead><tr><th scope="col">Khoảng</th>'+header+'</tr></thead><tbody>'+rows+'</tbody></table></div></details>';
+}
+function renderTrend(rows){
+ const research=state.data.id===RESEARCH_DATASET;
+ const scopeControl='<div class="field trend-scope"><label for="trend-scope">Phạm vi dữ liệu</label><select id="trend-scope" data-trend-scope>'+
+  (research?option('train','Train đã rà soát giá · như báo cáo',state.trendScope):'')+
+  option('all','Theo bộ lọc giá phía trên',state.trendScope)+'</select></div>';
+ if(research&&state.trendScope==='train'&&state.trendStatus!=='ready'){
+  const message=state.trendStatus==='error'?'Không thể xác minh tập train: '+e(state.trendError)+'. Bạn có thể chọn dataset hiện tại hoặc thử lại.':'Đang xác minh tập train của báo cáo…';
+  return '<div class="trend-controls">'+scopeControl+'</div><div class="callout" role="status"><p>'+message+'</p>'+
+   (state.trendStatus==='error'?'<button class="button button-secondary" type="button" data-action="trend-retry">Thử lại</button>':'')+'</div>';
+ }
+ const selectedRows=research&&state.trendScope==='train'?rows.filter(r=>state.trendIds.has(r.observation_id)):rows;
+ const options=vehicleOptions(selectedRows),keys=new Set(options.map(x=>x.key));
+ if(state.trendSelected===null)state.trendSelected=options.slice(0,3).map(x=>x.key);
+ const available=options.filter(x=>!state.trendSelected.includes(x.key));
+ if(!available.some(x=>x.key===state.trendCandidate))state.trendCandidate=available[0]?.key||'';
+ const choices=available.map(item=>option(item.key,item.brand+' '+item.model+' · '+int(item.count)+' tin',state.trendCandidate)).join('');
+ const selected=state.trendSelected.map((key,index)=>{
+  let name;try{name=JSON.parse(key).join(' ');}catch{name='Không rõ';}
+  return '<span class="trend-chip"><i style="background:'+TREND_COLORS[index%TREND_COLORS.length]+'"></i>'+e(name)+' <button type="button" data-action="trend-remove" data-trend-index="'+index+'" aria-label="Bỏ '+e(name)+'">×</button></span>';
+ }).join('');
+ const controls='<div class="trend-controls">'+scopeControl+'<div class="field trend-vehicle"><label for="trend-vehicle">Chọn dòng xe để so sánh</label><select id="trend-vehicle" data-trend-candidate '+(!available.length?'disabled':'')+'>'+
+  (choices||'<option>Không có dòng xe phù hợp</option>')+'</select></div><button class="button button-secondary" type="button" data-action="trend-add" '+(!available.length||state.trendSelected.length>=3?'disabled':'')+'>Thêm xe</button></div>'+
+  '<div class="trend-selection" aria-label="Các dòng xe đã chọn">'+(selected||'<span class="muted">Chưa chọn dòng xe.</span>')+'</div>';
+ const age=trendSeries(selectedRows,state.trendSelected,'age'),km=trendSeries(selectedRows,state.trendSelected,'km');
+ const report=research&&state.trendScope==='train';
+ const scope=report?'Train đã rà soát giá · 38.879 tin trước bộ lọc':state.priceCohort?'Tập đã rà soát giá · '+int(state.priceCohort.retained)+' tin trước bộ lọc':'Dataset gốc · '+int(state.data.rows.length)+' tin trước bộ lọc';
+ state.trendExportScope=scope+' · '+int(selectedRows.length)+' tin sau bộ lọc';
+ const context='<div class="trend-context"><strong>'+e(scope)+'</strong><span>'+int(selectedRows.length)+' tin sau bộ lọc chung · Chọn tối đa 3 dòng xe</span></div>'+
+  '<p class="chart-caption">Cả hai biểu đồ chỉ dùng tin có kilomet quan sát đủ điều kiện; mỗi khoảng hiển thị khi có ít nhất 20 tin. Điểm là giá rao trung vị; không dùng kilomet ước lượng.</p>';
+ const hasAge=age.some(item=>item.bins.some(bin=>bin.medianVnd!==null));
+ const hasKm=km.some(item=>item.bins.some(bin=>bin.medianVnd!==null));
+ const emptyVehicles=age.filter(item=>item.total===0);
+ const emptyNotice=emptyVehicles.length?'<div class="callout callout-warning" role="status"><p><strong>Không có tin đủ điều kiện cho '+emptyVehicles.map(item=>e(item.brand+' '+item.model)).join(', ')+'.</strong> Bộ lọc chung hoặc dữ liệu kilomet quan sát có thể làm số tin bằng 0. Hãy kiểm tra bộ lọc và phạm vi dữ liệu.</p>'+((state.filters.brand||state.filters.model)?'<button class="button button-secondary" type="button" data-action="trend-clear-vehicle-filters">Bỏ lọc hãng và dòng xe</button>':'')+'</div>':'';
+ const intro=trendLegend(age);
+ const a=panel('Giá theo tuổi xe','Giá rao trung vị · triệu đồng',trendChart(age,'age'),{id:'eda-trend-age',download:hasAge,scope:'trend'})+trendTable(age);
+ const k=panel('Giá theo kilomet','Quãng đường tính theo nghìn km',trendChart(km,'km'),{id:'eda-trend-km',download:hasKm,scope:'trend'})+trendTable(km);
+ return controls+context+emptyNotice+intro+'<div class="trend-charts">'+a+k+'</div><div class="callout">'+icon('info')+'<p>Đường biểu diễn mô tả các nhóm tin khác nhau; chưa chứng minh tuổi hoặc kilomet là nguyên nhân làm giá thay đổi.</p></div>';
+}
+
+
 function renderEda(rows){
- const tabs=[['price','Phân bố giá'],['relations','Mối liên hệ'],['groups','So sánh nhóm'],['coverage','Độ phủ']].map(([k,v])=>`<button class="tab-button" type="button" role="tab" aria-selected="${state.edaTab===k}" data-action="eda-tab" data-tab="${k}">${v}</button>`).join('');let body='';
+ const tabs=[['price','Phân bố giá'],['relations','Mối liên hệ'],['groups','So sánh nhóm'],['trend','Xu hướng theo dòng xe'],['coverage','Độ phủ']].map(([k,v])=>`<button class="tab-button" type="button" role="tab" aria-selected="${state.edaTab===k}" data-action="eda-tab" data-tab="${k}">${v}</button>`).join('');let body='';
  if(state.edaTab==='price'){
   const visible=state.priceFocus?rows.filter(r=>r.price<=2e9):rows,hidden=rows.length-visible.length;
   body=panel('Giá rao bán phân bố như thế nào?',`${int(visible.length)} tin được vẽ${hidden?` · ${int(hidden)} tin trên 2 tỷ đang nằm ngoài khoảng phóng to`:''}`,histogramChart(rows,{focus:state.priceFocus}),{id:'eda-histogram',download:true})+
    `<div class="chart-controls"><label class="checkbox-label"><input type="checkbox" data-price-focus ${state.priceFocus?'checked':''}> Phóng to khoảng giá đến 2 tỷ đồng</label><div class="legend"><span><i class="legend-line crimson"></i> Trung vị</span><span><i class="legend-line dashed"></i> Trung bình</span></div></div><div class="callout">${icon('info')}<p>${state.priceFocus?'Biểu đồ và hai đường thống kê chỉ tính trên các tin trong khoảng phóng to. Bảng thống kê bên dưới vẫn tính trên toàn bộ phần đang lọc.':'Hai đường thể hiện trung vị và trung bình của phần dữ liệu đang lọc. Giá cao có thể kéo trung bình lên; nên đọc cùng trung vị và phân bố đầy đủ.'}</p></div>`;
+ }else if(state.edaTab==='trend'){
+  body=renderTrend(rows);
  }else if(state.edaTab==='relations'){
   const mileage=state.scatterField==='mileage', points=mileage?mileageScatterPoints(rows,{includeEstimated:state.showMileageEstimates}):[], estimated=points.filter(p=>p.estimated).length;
   const count=mileage?points.length:rows.filter(r=>typeof r.car_age==='number'&&Number.isFinite(r.car_age)&&typeof r.price==='number'&&Number.isFinite(r.price)).length;
@@ -137,7 +207,7 @@ async function exportChart(id){
   const ctx=canvas.getContext('2d');ctx.scale(2,2);ctx.fillStyle='white';ctx.fillRect(0,0,box.width,box.height+90);
   ctx.fillStyle='#073563';ctx.font='bold 17px Arial';ctx.fillText(container.dataset.title||'Car Data Lab',24,29,box.width-48);
   ctx.drawImage(img,0,45,box.width,box.height);ctx.fillStyle='#617184';ctx.font='11px Arial';
-  const scope=container.dataset.scope==='dataset'?`${state.data.manifest.excluded} quan sát bị loại · toàn bộ dataset`:`${currentRows().length} tin đang lọc · Giá rao bán`;
+  const scope=container.dataset.scope==='trend'?state.trendExportScope:container.dataset.scope==='dataset'?`${state.data.manifest.excluded} quan sát bị loại · toàn bộ dataset`:`${currentRows().length} tin đang lọc · Giá rao bán`;
   ctx.fillText(`${state.data.id} · ${scope}`,24,box.height+71,box.width-48);
   const png=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
   if(!png)throw new Error('Không tạo được PNG');
@@ -177,7 +247,7 @@ function descriptionNotice(row){
 async function loadDataset(id){
  datasetController?.abort();datasetController=new AbortController();const signal=datasetController.signal;
  const sequence=++loadSequence;clearTimeout(inputTimer);state.loading=true;state.data=null;closeDrawer();$('#dataset-select').value=id;$('#dataset-meta').textContent='';$('#filter-panel').hidden=true;$('#page-content').innerHTML='<div class="loading-state"><div class="loading-spinner" aria-hidden="true"></div><h2>Đang đọc dataset</h2><p>Chuẩn bị bảng dữ liệu và thống kê…</p></div>';document.querySelectorAll('[data-action="export-csv"]').forEach(b=>{b.disabled=true;});
- try{let data=cache.get(id);if(!data){data=await fetchJson(`./data/${encodeURIComponent(id)}.json`,{signal});if(!Array.isArray(data.rows)||data.id!==id)throw new Error('Dataset không đúng định dạng.');data=reviewBrands(data);cache.set(id,data);}if(sequence!==loadSequence)return;state.data=data;state.priceCohort=null;state.filters=initialFilters();state.tablePage=1;state.excludedPage=1;state.excludedReason='';state.loading=false;render();}catch(err){if(sequence!==loadSequence)return;state.loading=false;$('#page-content').innerHTML=`<div class="error-state" role="alert"><h1>Chưa mở được dataset</h1><p>${e(err.message)}</p><button class="button button-primary" data-action="retry-dataset" data-id="${e(id)}">Thử lại</button></div>`;}
+ try{let data=cache.get(id);if(!data){data=await fetchJson(`./data/${encodeURIComponent(id)}.json`,{signal});if(!Array.isArray(data.rows)||data.id!==id)throw new Error('Dataset không đúng định dạng.');data=reviewBrands(data);cache.set(id,data);}if(sequence!==loadSequence)return;state.data=data;state.priceCohort=null;state.trendScope=id===RESEARCH_DATASET?'train':'all';state.trendSelected=null;state.trendCandidate='';state.trendStatus='idle';state.trendIds=null;state.trendError='';if(state.page==='eda'&&state.edaTab==='trend')ensureTrendCohort();state.filters=initialFilters();state.tablePage=1;state.excludedPage=1;state.excludedReason='';state.loading=false;render();}catch(err){if(sequence!==loadSequence)return;state.loading=false;$('#page-content').innerHTML=`<div class="error-state" role="alert"><h1>Chưa mở được dataset</h1><p>${e(err.message)}</p><button class="button button-primary" data-action="retry-dataset" data-id="${e(id)}">Thử lại</button></div>`;}
 }
 async function refreshDatasetIndex(){
  const data=await fetchJson('./data/index.json',{cache:'no-store'});
@@ -211,7 +281,11 @@ document.addEventListener('click',event=>{
  else if(action==='sort'){const key=control.dataset.key;if(state.sort===key)state.direction=state.direction==='asc'?'desc':'asc';else{state.sort=key;state.direction='asc';}render();}
  else if(action==='table-page'){state.tablePage=Number(control.dataset.page);render();}
  else if(action==='excluded-page'){state.excludedPage=Number(control.dataset.page);render();}
- else if(action==='eda-tab'){state.edaTab=control.dataset.tab;render();}
+ else if(action==='eda-tab'){state.edaTab=control.dataset.tab;if(state.edaTab==='trend')ensureTrendCohort();render();}
+ else if(action==='trend-add'){if(state.trendCandidate&&state.trendSelected.length<3&&!state.trendSelected.includes(state.trendCandidate)){state.trendSelected.push(state.trendCandidate);state.trendCandidate='';render();}}
+ else if(action==='trend-remove'){state.trendSelected.splice(Number(control.dataset.trendIndex),1);render();}
+ else if(action==='trend-clear-vehicle-filters'){state.filters.brand='';state.filters.model='';applyFilters();}
+ else if(action==='trend-retry'){state.trendStatus='idle';ensureTrendCohort();render();}
  else if(action==='quality-tab'){state.qualityTab=control.dataset.tab;state.tablePage=1;render();}
  else if(action==='detail'||action==='excluded-detail'){const row=(action==='detail'?state.data.rows:state.data.excluded_rows).find(r=>r.observation_id===control.dataset.id);if(row)openDrawer(row,action==='excluded-detail');}
  else if(action==='close-drawer')closeDrawer();
@@ -229,6 +303,8 @@ document.addEventListener('click',event=>{
 document.addEventListener('change',event=>{
  const el=event.target;if(crawlerUI.handleInput(el))return;if(el.id==='dataset-select')loadDataset(el.value);
  else if(el.dataset.filter){state.filters[el.dataset.filter]=el.value;if(el.dataset.filter==='brand')state.filters.model='';applyFilters();}
+ else if(el.hasAttribute('data-trend-scope')){state.trendScope=el.value;state.trendSelected=null;state.trendCandidate='';if(el.value==='train')ensureTrendCohort();render();}
+ else if(el.hasAttribute('data-trend-candidate')){state.trendCandidate=el.value;render();}
  else if(el.hasAttribute('data-page-size')){state.pageSize=Number(el.value);state.tablePage=1;render();}
  else if(el.hasAttribute('data-scatter-field')){state.scatterField=el.value;render();}
  else if(el.hasAttribute('data-mileage-estimates')){state.showMileageEstimates=el.checked;render();}

@@ -18,6 +18,20 @@ Vào **Thu thập dữ liệu** để chọn **Cả 3 nguồn · chạy đồng 
 
 Giữ terminal chạy trong suốt tác vụ. Mỗi lúc chỉ chạy một tác vụ trong thư mục dữ liệu; dừng crawl sẽ lưu checkpoint sau khi yêu cầu mạng hiện tại kết thúc. Crawl không tự chạy khi mở trang. Nếu tạo dataset bằng terminal khác, khởi động lại dashboard để xuất lại danh sách và JSON. `--export-only` chỉ xuất dữ liệu; `--port 8502` đổi cổng.
 
+## Xu hướng giá theo dòng xe
+
+Trong **Phân tích EDA → Xu hướng theo dòng xe**, chọn tối đa ba dòng xe để xem giá rao trung vị theo khoảng tuổi và quãng đường. Bộ lọc chung áp dụng cho cả hai biểu đồ; điểm chỉ hiện nếu khoảng đó có ít nhất 20 tin có kilomet quan sát đủ điều kiện. Bảng bên dưới từng biểu đồ cho biết số tin trong từng khoảng. Biểu đồ có thể phóng to, mở rộng và tải PNG.
+
+Với dataset `used-cars-v1-cefc90b244c173b6`, phạm vi mặc định là tập train đã rà soát giá của báo cáo: 38.879 tin trước bộ lọc. Dữ liệu đủ điều kiện mặc định hiển thị Ford Ranger, Toyota Innova và Toyota Fortuner như báo cáo. Có thể chuyển sang dataset hiện tại theo bộ lọc rà soát giá; phạm vi và số tin được ghi ngay trên biểu đồ. Với dataset khác, chỉ có phạm vi dataset hiện tại. Kilomet ước lượng không được coi là giá trị quan sát.
+
+Phạm vi train được tải riêng khi mở tab và kiểm tra hash dataset, thứ tự ID và bitmap. Khi tệp xác minh không có hoặc không khớp, giao diện báo lỗi và vẫn cho phép chọn phạm vi dataset hiện tại. Để tạo lại tệp nhỏ này từ dataset, chính sách giá và split đã lưu đúng phiên bản:
+
+```powershell
+& '.\.venv\Scripts\python.exe' -m car_data.eda_trend_cohort
+```
+
+Lệnh chỉ ghi `dashboard/dist/data/eda-train-used-cars-v1-cefc90b244c173b6.json`, không huấn luyện hay chỉnh sửa dataset. Cần đủ file đầu vào và hash khớp; lệnh dừng khi phát hiện không khớp.
+
 ## Cấu trúc
 
 - `dist/index.html`: khung giao diện.
